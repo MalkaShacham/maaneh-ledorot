@@ -13,6 +13,7 @@ on:
       - 'scripts/evaluate_answer_quality.py'
       - 'scripts/test_answer_*.mjs'
       - 'scripts/test_question_specificity_gate.mjs'
+      - 'scripts/test_unseen_question_generalization.mjs'
       - 'scripts/reconcile_metrics.py'
       - 'scripts/status_normalization.py'
       - 'scripts/test_reconcile_status.py'
@@ -48,10 +49,15 @@ jobs:
           node-version: '22'
       - name: Test conservative status normalization
         run: python scripts/test_reconcile_status.py
+      - name: Test reconciliation audit input compatibility
+        run: python scripts/test_reconciliation_inputs.py
       - name: Generate evidence index for this exact source revision
         run: python scripts/reconcile_metrics.py
       - name: Test question-specific retrieval
         run: node scripts/test_question_specificity_gate.mjs
+
+      - name: Test unseen questions, paraphrases and abstention
+        run: node scripts/test_unseen_question_generalization.mjs
       - name: Test answer synthesis
         run: node scripts/test_answer_synthesis.mjs
       - name: Test citation integrity

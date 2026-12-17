@@ -2,8 +2,8 @@
   "batch_id": "156",
   "batch_file": "data/items/content-research-batch-156-2026-11-21.json",
   "reviewed_at": "2026-11-21T14:16:47+02:00",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 10,
   "source_bodies_inspected": 9,
   "source_body_pages_opened": 18,
@@ -33,7 +33,12 @@
     "answer_eligible_propositions": 3971
   },
   "metrics_expected_after_source": "Projection only after reinspection: +8 unique Evidence Families and +27 source-grounded proposition entries (23 on the eight new identities, 4 in-place additions to existing AID 2282999); all eight new identities remain Parsed, the existing identity remains Verified, and no independent witness or Verified source was added. Full-index reconciliation is still pending.",
-  "metrics_actual_after": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1568,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3968,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 8,
     "content_verified_unique_sources": 0,
@@ -389,10 +394,24 @@
       "note": "The full committed public-search-index blob (9,122 entries) and the current review queue (1,022 records) were scanned. Pending batches 153–155 were also checked. AID 2282999 was found and enriched in place; all eight new AIDs and source URLs were absent. The adaptation AID 827413 was excluded and not counted as an independent letter identity."
     },
     "full_index_scan_available": true,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_pending_reconciliation": false,
     "canonical_identity_collisions": [],
     "missing_canonical_identities": [],
-    "all_target_identities_answer_eligible": false
+    "all_target_identities_answer_eligible": true,
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 2277173,
+        "evidence_family_id": "igrot-letter-811-28-marcheshvan-5711-aid2277173",
+        "files": [
+          "data/items/content-research-batch-135-2026-11-17.json",
+          "data/items/content-research-batch-156-2026-11-21.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 9
   },
   "retrieval_synthesis": {
     "current_engine_pattern": "cross_family_educational_and_family_guidance",
@@ -1403,5 +1422,35 @@
     "access_control_bypassed": false,
     "full_text_copied": false,
     "scan_only_verification_used": false
+  },
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1561,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3944
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 7,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 24
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 0,
+    "affected_canonical_identity_count": 0,
+    "later_batches_with_in_place_updates": [],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": -3
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:07:02.246287+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   }
 }

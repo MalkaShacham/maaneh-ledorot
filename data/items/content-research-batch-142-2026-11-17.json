@@ -5,8 +5,8 @@
   "generated": "2026-11-17T16:27:55+02:00",
   "reviewed_at": "2026-11-17T16:27:55+02:00",
   "title": "Batch 142 — eleven inspected Hebrew Sicha bodies on dissemination of Chassidus; fifteen new paraphrases and one in-place enrichment",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 12,
   "source_bodies_inspected": 12,
   "source_body_pages_opened": 12,
@@ -85,9 +85,22 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3758
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1440,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3741
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1450,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3754,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 10,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 13
+  },
   "metrics_public_snapshot_before": {
     "generated": "2026-11-15",
     "answer_eligible_unique_sources": 977,
@@ -102,7 +115,7 @@
   "metrics_note": "The batch-141 boundary was corrected from 1446 to 1445 answer-eligible families after AID 2989555 was merged into its pre-existing batch-101 Evidence Family. Batch 142 therefore starts at 1445/854/3742 and its planning boundary is 1456/854/3758; this remains an expected boundary, not a measured result. The prior 2026-11-15 index snapshot was stale.",
   "deduplication_check": {
     "full_index_scan_available": true,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_pending_reconciliation": false,
     "index_generated": "2026-11-15",
     "index_entry_count": 9122,
     "checked_aids": [
@@ -132,9 +145,30 @@
     "review_queue_matches": 0,
     "filename_matches": 0,
     "code_search_matches": 0,
-    "all_target_identities_answer_eligible": null,
-    "post_addition_canonical_scan_pending": true,
-    "note": "The 2026-11-15 index snapshot predated some canonical batch files and missed AID 2989555 in batch101. A later scan found and resolved that collision in batch141. The eleven AIDs in batch142 had no matches in the inspected batch-file, bulk-indexed and mixed-authorized files; full current-index reconciliation remains pending."
+    "all_target_identities_answer_eligible": true,
+    "post_addition_canonical_scan_pending": false,
+    "note": "The 2026-11-15 index snapshot predated some canonical batch files and missed AID 2989555 in batch101. A later scan found and resolved that collision in batch141. The eleven AIDs in batch142 had no matches in the inspected batch-file, bulk-indexed and mixed-authorized files; full current-index reconciliation remains pending.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 2989348,
+        "evidence_family_id": "sicha-5711-yud-tes-kislev-aid2989348",
+        "files": [
+          "data/items/content-research-batch-101-2026-11-15.json",
+          "data/items/content-research-batch-142-2026-11-17.json"
+        ]
+      },
+      {
+        "aid": 2988877,
+        "evidence_family_id": "sicha-5714-beshalach-12-shevat-aid2988877",
+        "files": [
+          "data/items/content-research-batch-100-2026-11-15.json",
+          "data/items/content-research-batch-141-2026-11-17.json"
+        ]
+      }
+    ],
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 12
   },
   "source_body_review": [
     {
@@ -1533,5 +1567,34 @@
       "content_enrichment_batch_id": "142",
       "last_content_enriched_at": "2026-11-17"
     }
-  ]
+  ],
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 25,
+    "affected_canonical_identity_count": 20,
+    "later_batches_with_in_place_updates": [
+      "143",
+      "144",
+      "148",
+      "149",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -6,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": -4
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:57.147233+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

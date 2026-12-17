@@ -4,8 +4,8 @@
   "generated": "2026-11-16",
   "reviewed_at": "2026-11-16T04:58:08+02:00",
   "title": "Batch 112 — Hebrew/Yiddish Hayom Yom entries 20–27 Adar I 5703, a Hebrew letter, and in-place Sicha enrichment",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 10,
   "source_bodies_inspected": 10,
   "source_body_pages_opened": 10,
@@ -39,8 +39,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3147
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1075,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3153,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 6
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 9,
     "content_verified_unique_sources": 0,
@@ -100,10 +109,27 @@
     "translations_counted_as_independent_witnesses": 0,
     "scan_only_verification_used": 0,
     "checked_against": "Current 1,022-record content-review queue; all 12 bulk-indexed files; GitHub repository search for AIDs 6101–6108 and 2989411. No matching AID was found in those checks. Full canonical identity/Evidence Family collision scan remains the reconciliation job's responsibility.",
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "existing_identity_updates_unique": true,
-    "same_family_memberships": 0
+    "same_family_memberships": 0,
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 2989411,
+        "evidence_family_id": "letter-5711-5-elul-yeshiva-students-aid2989411",
+        "files": [
+          "data/items/content-research-batch-112-2026-11-16.json",
+          "data/items/content-research-batch-140-2026-11-17.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 10,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true
   },
   "blocked_candidates": [
     {
@@ -1204,5 +1230,57 @@
       "note": "נפתח גוף השיחה העברי AID 5959845, סעיפים ז–ח, שורות 214–224 ו־233–244. נוספה פרפרזה על ההבחנה שבשיחה בין תלמידים שלא הבינו מחמת קושי לבין תלמידים שהתרשלו בלימוד. הזהות, משפחת הראיות והסטטוס Parsed נשמרו."
     }
   ],
-  "metrics_attribution_note": "תשעה פריטים חדשים: שמונה ערכי היום יום נפרדים (AIDs 6101–6108; חמש עברית ושלוש יידיש) ומכתב עברי אחד (AID 2989411); הערת השוליים מציינת שנכתב ונשלח גם נוסח יידי, שלא נבדק ולא נספר כעד נוסף. בנוסף הועשרה אותה זהות של שיחה קיימת (AID 5959845) בפרפרזה אחת מסעיפים ז–ח. תרגום לא נספר כעד עצמאי. AID 6105 נפתח דרך דף הלימוד היומי המקביל לאחר שהנתיב העברי הישיר הופנה לעמוד אחר. כל הרשומות נשארו Parsed; אין קידום ל-Verified. המדדים בפועל ממתינים ל-reconciliation."
+  "metrics_attribution_note": "תשעה פריטים חדשים: שמונה ערכי היום יום נפרדים (AIDs 6101–6108; חמש עברית ושלוש יידיש) ומכתב עברי אחד (AID 2989411); הערת השוליים מציינת שנכתב ונשלח גם נוסח יידי, שלא נבדק ולא נספר כעד נוסף. בנוסף הועשרה אותה זהות של שיחה קיימת (AID 5959845) בפרפרזה אחת מסעיפים ז–ח. תרגום לא נספר כעד עצמאי. AID 6105 נפתח דרך דף הלימוד היומי המקביל לאחר שהנתיב העברי הישיר הופנה לעמוד אחר. כל הרשומות נשארו Parsed; אין קידום ל-Verified. המדדים בפועל ממתינים ל-reconciliation.",
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1066,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3139
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 9,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 14
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 51,
+    "affected_canonical_identity_count": 14,
+    "later_batches_with_in_place_updates": [
+      "113",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120",
+      "121",
+      "124",
+      "125",
+      "130",
+      "131",
+      "132",
+      "133",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:46.172454+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

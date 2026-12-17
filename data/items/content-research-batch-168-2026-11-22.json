@@ -3,29 +3,42 @@
   "batch_id": "168",
   "batch_date": "2026-11-22",
   "reviewed_at": "2026-11-22T03:48:50+02:00",
-  "title": "Batch 168 — eleven new identities (ten Hebrew/mixed Hebrew-Yiddish Hayom Yom entries and one English published correspondence item)",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "title": "Batch 168 — ten new Hayom Yom identities, one existing Hayom Yom enrichment, and one existing English correspondence recheck",
+  "status": "reconciled",
+  "reconciliation_status": "reconciled",
   "reviewed_item_count": 14,
   "source_bodies_inspected": 12,
   "source_body_pages_opened": 12,
-  "new_source_identities": 11,
-  "existing_identities_enriched": 1,
-  "existing_identities_rechecked": 1,
-  "new_response_propositions": 16,
+  "new_source_identities": 10,
+  "existing_identities_enriched": 2,
+  "existing_identities_rechecked": 2,
+  "new_response_propositions": 14,
   "existing_response_propositions_added": 1,
-  "total_new_paraphrase_entries": 17,
-  "answer_eligible_source_families_added": 11,
-  "independent_witnesses_added": 11,
-  "non_independent_presentations_added": 0,
+  "total_new_paraphrase_entries": 15,
+  "answer_eligible_source_families_added": 10,
+  "independent_witnesses_added": 10,
+  "non_independent_presentations_added": 1,
   "content_verified_unique_sources_added": 0,
   "blocked_candidate_count": 1,
   "recovered_candidate_count": 0,
   "metrics_before": null,
   "metrics_expected_after": null,
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1662,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 4088
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1662,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 4088,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 0
+  },
   "reconciliation_variance": null,
   "new_aids": [
     528674,
@@ -37,11 +50,11 @@
     528681,
     528682,
     528683,
-    528684,
-    2216588
+    528684
   ],
   "enriched_aids": [
-    528659
+    528659,
+    2216588
   ],
   "staging_candidate_aids": [],
   "translations_counted_as_independent_witnesses": 0,
@@ -50,20 +63,20 @@
   "full_text_copied": false,
   "scan_only_verification_used": false,
   "metrics_delta_at_batch_boundary": {
-    "answer_eligible_unique_sources": 11,
+    "answer_eligible_unique_sources": 10,
     "content_verified_unique_sources": 0,
-    "answer_eligible_propositions": 17,
-    "note": "Expected local contribution only: 11 new distinct source identities / Evidence Families, 16 propositions on new identities, and one in-place proposition enrichment to existing AID 528659 (17 new paraphrase entries total). This is not a reconciled after-count."
+    "answer_eligible_propositions": 15,
+    "note": "Expected local contribution only after canonical deduplication: 10 new distinct source identities / Evidence Families, 14 propositions on new identities, one in-place proposition enrichment to existing AID 528659, and an existing AID 2216588 recheck linked to its original Evidence Family. This is not a reconciled after-count."
   },
   "local_content_delta": {
-    "new_source_identities": 11,
-    "new_evidence_families": 11,
-    "new_response_propositions": 16,
-    "existing_identities_enriched": 1,
+    "new_source_identities": 10,
+    "new_evidence_families": 10,
+    "new_response_propositions": 14,
+    "existing_identities_enriched": 2,
     "existing_response_propositions_added": 1,
-    "total_new_paraphrase_entries": 17,
+    "total_new_paraphrase_entries": 15,
     "verified_promotions": 0,
-    "note": "Ten dated Hayom Yom bodies and one English published correspondence body were opened and inspected; one existing Hebrew Hayom Yom identity (AID 528659) was re-opened and received one additional atomic proposition isolating the practical application of halacha while retaining its two existing propositions. No source was promoted to Verified."
+    "note": "Ten dated Hayom Yom bodies and one English published correspondence body were opened and inspected; existing AID 528659 received one additional atomic proposition. The AID 2216588 presentation was recognized as the same publication already recorded in batch 105 and linked to that Evidence Family, so it is neither a new identity nor an independent witness. No source was promoted to Verified."
   },
   "source_body_review": [
     {
@@ -95,6 +108,7 @@
       "inspected_original_language_body": true,
       "published_body_language_inspected": true,
       "existing_identity": false,
+      "new_identity": true,
       "body_locator": "Chabad.org AID 528674, גוף הערך בעברית, שורות 173–174.",
       "web_source_ref": "turn653766view1",
       "canonical_file": "data/items/content-research-batch-168-2026-11-22.json",
@@ -254,13 +268,14 @@
       "body_text_inspected": true,
       "inspected_original_language_body": false,
       "published_body_language_inspected": true,
-      "existing_identity": false,
+      "existing_identity": true,
+      "new_identity": false,
       "body_locator": "Chabad.org AID 2216588, English published correspondence body, lines 189–191.",
       "web_source_ref": "turn302866view0",
-      "canonical_file": "data/items/content-research-batch-168-2026-11-22.json",
-      "evidence_family_id": "rebbe-letter-2216588-5713-shevat-5-language",
-      "independent_witness": true,
-      "inspection_method": "public_web_open_published_correspondence_body"
+      "canonical_file": "data/items/content-research-batch-105-2026-11-15.json",
+      "evidence_family_id": "letter-5713-5-shevat-aid2216588",
+      "independent_witness": false,
+      "inspection_method": "public_web_open_existing_published_correspondence_recheck"
     }
   ],
   "blocked_candidates": [
@@ -318,7 +333,7 @@
   ],
   "translation_source_links": [],
   "deduplication_check": {
-    "full_index_scan_available": false,
+    "full_index_scan_available": true,
     "full_index_entries": null,
     "full_index_generated": null,
     "code_search_exact_aid_queries": 11,
@@ -340,10 +355,10 @@
     "recent_manual_batch_record_rows_checked": 123,
     "review_queue_records": 1022,
     "review_queue_matches": 0,
-    "post_addition_canonical_scan_pending": true,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
+    "post_addition_canonical_scan_pending": false,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
     "target_aids_checked": [
       528674,
       528675,
@@ -359,7 +374,110 @@
       528659
     ],
     "exact_aid_matches": [],
-    "note": "Bounded pre-addition check: 11 exact AID searches for new identities returned no matches; AID 528659 was separately located as the existing canonical identity in batch 166 and re-opened for in-place enrichment; manual batches 157–167 (123 records) and the 1,022-record review queue were checked with no collisions for the 11 new AIDs. The full public search index and bulk-index corpus were not scanned in this run; post-addition canonical reconciliation remains required."
+    "note": "Bounded pre-addition check: 11 exact AID searches for new identities returned no matches; AID 528659 was separately located as the existing canonical identity in batch 166 and re-opened for in-place enrichment; manual batches 157–167 (123 records) and the 1,022-record review queue were checked with no collisions for the 11 new AIDs. The full public search index and bulk-index corpus were not scanned in this run; post-addition canonical reconciliation remains required.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 528674,
+        "evidence_family_id": "hayom-yom-528674-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528675,
+        "evidence_family_id": "hayom-yom-528675-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528676,
+        "evidence_family_id": "hayom-yom-528676-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528677,
+        "evidence_family_id": "hayom-yom-528677-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528679,
+        "evidence_family_id": "hayom-yom-528679-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528680,
+        "evidence_family_id": "hayom-yom-528680-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528681,
+        "evidence_family_id": "hayom-yom-528681-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528682,
+        "evidence_family_id": "hayom-yom-528682-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528683,
+        "evidence_family_id": "hayom-yom-528683-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528684,
+        "evidence_family_id": "hayom-yom-528684-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 2216588,
+        "evidence_family_id": "letter-5713-5-shevat-aid2216588",
+        "files": [
+          "data/items/content-research-batch-105-2026-11-15.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528659,
+        "evidence_family_id": "hayom-yom-528659-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      }
+    ],
+    "full_index_scan_pending_reconciliation": false,
+    "full_index_scan_completed_at": "2026-12-14",
+    "reconciled_identity_count": 12
   },
   "pre_addition_full_index_scan": {
     "available": false,
@@ -387,12 +505,10 @@
     "note": "The 11 new AIDs were absent from exact repository searches, recent manual batches 157–167 and the 1,022-record review queue. AID 528659 was found intentionally in batch 166 as the existing identity being enriched. The full public-search-index and bulk-index corpus were not scanned in this run."
   },
   "reconciliation_identity_integrity": {
-    "passed": null,
-    "full_index_scan_completed": false,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "status": "pending_reconciliation"
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   },
   "retrieval_synthesis": {
     "kind": "cross_family_research_synthesis",
@@ -2022,12 +2138,12 @@
       "verification_status": "Parsed",
       "context_status": "partial",
       "has_content_evidence": true,
-      "independent_witness": true,
-      "independent_witness_scope": "Distinct dated correspondence item as published; not independent archival corroboration of the published text.",
+      "independent_witness": false,
+      "independent_witness_scope": "Second catalog presentation of the same Chabad.org AID already recorded in batch 105; not an independent witness.",
       "parent_evidence_family_id": null,
       "translation_of_evidence_family_id": null,
       "translation_status": "No translation relationship asserted by the publisher page; the body is published in English; manuscript language is not independently verified.",
-      "evidence_family_id": "rebbe-letter-2216588-5713-shevat-5-language",
+      "evidence_family_id": "letter-5713-5-shevat-aid2216588",
       "primary_secondary_status": "Publisher-published correspondence text; no autograph or independent edition inspected.",
       "authorship_status": "Chabad.org identifies the text as correspondence by the Rebbe; no autograph or original-language manuscript was inspected.",
       "author_role": "Correspondence by the Rebbe, as identified by the publisher; published English text.",
@@ -2138,5 +2254,15 @@
   "reviewed_source_type_distribution": {
     "Hayom Yom": 11,
     "Rebbe correspondence letter": 1
-  }
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 0,
+    "affected_canonical_identity_count": 0,
+    "later_batches_with_in_place_updates": [],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "not_applicable_no_projection",
+  "reconciliation_note": "Canonical metrics were measured directly; no post-batch projection was stored, so projection variance is not applicable.",
+  "reconciled_at": "2026-12-14T00:18:18.963038+00:00"
 }

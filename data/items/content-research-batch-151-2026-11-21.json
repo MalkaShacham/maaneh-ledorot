@@ -5,8 +5,8 @@
   "generated": "2026-11-21T02:59:07+02:00",
   "reviewed_at": "2026-11-21T02:59:07+02:00",
   "title": "Batch 151 — three new Yechidus translation identities, six in-place enrichments, two rechecks; ten-family claim-located synthesis",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 12,
   "source_bodies_inspected": 11,
   "source_body_pages_opened": 11,
@@ -56,9 +56,22 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3858
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1515,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3850
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1518,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3859,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 3,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 9
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 3,
     "content_verified_unique_sources": 0,
@@ -701,8 +714,8 @@
   "new_metadata_only_identities": 0,
   "duplicate_alias_identities": 0,
   "deduplication_check": {
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "candidate_aids_found": [],
     "existing_aids_found": [
       2498908,
@@ -717,17 +730,21 @@
     "new_aids_unique": true,
     "source_urls_unique": true,
     "evidence_family_ids_unique": true,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
     "recent_manual_batch_files_checked": 92,
     "recent_manual_batch_range": "055–150, all available content-research batch files",
     "bulk_indexed_files_checked": 5,
     "bulk_indexed_files_unavailable": 7,
     "review_queue_records": 1022,
     "review_queue_matches": 0,
-    "post_addition_canonical_scan_pending": true,
-    "note": "Preflight: all 92 available manual content-research batches 055–150 were checked for the three proposed new AIDs; none appeared. Seven of the ten Yechidus pages were found in existing canonical batches/bulk records and are being enriched or rechecked in place. Eight existing AIDs are not new identities. The 1,022-item review queue had no matches for the three new AIDs. Full canonical identity scan remains pending reconciliation."
+    "post_addition_canonical_scan_pending": false,
+    "note": "Preflight: all 92 available manual content-research batches 055–150 were checked for the three proposed new AIDs; none appeared. Seven of the ten Yechidus pages were found in existing canonical batches/bulk records and are being enriched or rechecked in place. Eight existing AIDs are not new identities. The 1,022-item review queue had no matches for the three new AIDs. Full canonical identity scan remains pending reconciliation.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 11
   },
   "fallback_source_results": {
     "source": "Chabad.org/TheRebbe.org / Sichos in English Collection",
@@ -807,5 +824,30 @@
   ],
   "note": "The expected metric boundary is a planning chain from batch 150, not an actual measurement. Reconciliation must calculate actual before/after counts and detect any canonical collisions or missing identities.",
   "metrics_note": "Planning only: batch 150 expected boundary 1513/854/3849; batch 151 expects +3 answer-eligible Evidence Families and +9 propositions (three new plus six in-place). Actual counts are null until reconciliation.",
-  "metrics_expected_after_planned": true
+  "metrics_expected_after_planned": true,
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 9,
+    "affected_canonical_identity_count": 5,
+    "later_batches_with_in_place_updates": [
+      "152",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 1
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:07:00.511111+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

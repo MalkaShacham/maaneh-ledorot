@@ -5,8 +5,8 @@
   "generated_at": "2026-11-15T20:00:00+02:00",
   "batch_file": "data/items/content-research-batch-101-2026-11-15.json",
   "title": "Manual source-body review — fourteen new Hebrew Sicha, Q&A and event-report texts",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "review_method": "Manual public web/search/open inspection of fourteen accessible item-level Hebrew body pages at he.chabad.org. Search was used only for candidate discovery; all response propositions derive from opened body passages, not titles or search extracts. One existing identity (AID 2989588) was rechecked but not duplicated. A separate existing identity (AID 2989585) was enriched in-place in batch 100 during the same run.",
   "records_reviewed": 21,
   "reviewed_item_count": 21,
@@ -187,17 +187,56 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3000
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1001,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3002,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 2
+  },
   "deduplication_check": {
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "preflight_exact_aid_search": "GitHub code search returned no matches for the fourteen candidate AIDs; this is not a substitute for a full filesystem scan.",
     "candidate_aids_found": [],
-    "same_family_duplicate_presentations": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 4304430,
+        "evidence_family_id": "sicha-5724-yud-beis-tammuz-aid4304430",
+        "files": [
+          "data/items/content-research-batch-101-2026-11-15.json",
+          "data/items/content-research-batch-146-2026-11-17.json"
+        ]
+      },
+      {
+        "aid": 2989386,
+        "evidence_family_id": "torat-menachem-5711-18-nissan-3rd-day-pesach-aid2989386",
+        "files": [
+          "data/items/content-research-batch-101-2026-11-15.json",
+          "data/items/content-research-batch-141-2026-11-17.json"
+        ]
+      },
+      {
+        "aid": 2989348,
+        "evidence_family_id": "sicha-5711-yud-tes-kislev-aid2989348",
+        "files": [
+          "data/items/content-research-batch-101-2026-11-15.json",
+          "data/items/content-research-batch-142-2026-11-17.json"
+        ]
+      }
+    ],
     "canonical_identity_collisions": [],
     "missing_canonical_identities": [],
-    "translations_counted_as_independent_witnesses": 0
+    "translations_counted_as_independent_witnesses": 0,
+    "canonical_identity_collision_details": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 16,
+    "all_target_identities_answer_eligible": true
   },
   "limitations": [
     "המדדים ב-metrics_before הם הערכים הצפויים לאחר באץ׳ 100; בפועל באץ׳ 100 עדיין pending reconciliation, ולכן אין להציגם כמדדים שנמדדו לאחר ריצה מלאה.",
@@ -1612,5 +1651,46 @@
   "metrics_chain_adjustment": {
     "adjusted_by_batch": "102",
     "reason": "AID 2989585 received one later in-place proposition in its original batch-100 file; the batch-100 snapshot and batch-101 baseline/expected-after values therefore shift by +1 proposition, without changing source or Verified counts."
+  },
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 986,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 2972
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 15,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 30
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 31,
+    "affected_canonical_identity_count": 12,
+    "later_batches_with_in_place_updates": [
+      "106",
+      "113",
+      "118",
+      "119",
+      "120",
+      "121",
+      "135",
+      "136",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:42.750828+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   }
 }

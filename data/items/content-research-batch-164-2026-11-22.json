@@ -4,8 +4,8 @@
   "batch_date": "2026-11-22",
   "reviewed_at": "2026-11-22T00:30:35+02:00",
   "title": "Batch 164 — fifteen original-language Adar I Hayom Yom entries and one in-place enrichment",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled",
+  "reconciliation_status": "reconciled",
   "reviewed_item_count": 16,
   "source_bodies_inspected": 16,
   "source_body_pages_opened": 16,
@@ -23,9 +23,22 @@
   "recovered_candidate_count": 0,
   "metrics_before": null,
   "metrics_expected_after": null,
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1637,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 4057
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1652,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 4076,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 15,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 19
+  },
   "reconciliation_variance": null,
   "new_aids": [
     528619,
@@ -2174,7 +2187,7 @@
   "excluded_candidates": [],
   "translation_source_links": [],
   "deduplication_check": {
-    "full_index_scan_available": false,
+    "full_index_scan_available": true,
     "full_index_entries": null,
     "full_index_generated": null,
     "code_search_exact_aid_queries": 15,
@@ -2193,11 +2206,16 @@
     "recent_manual_batch_record_rows_checked": 0,
     "review_queue_records": 1022,
     "review_queue_matches": 0,
-    "post_addition_canonical_scan_pending": true,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "note": "בדיקת קדם-הוספה מוגבלת: 15 חיפושי AID ממוקדים ב-GitHub ללא התאמות; תור הבדיקה בן 1,022 פריטים ללא התאמות; AID 528545 זוהה כזהות קיימת והועשר במקומו. public-search-index.json לא הוחזר בכלי זה בשל גודלו, ולא נסרקו מחדש קובצי האינדקס הקנוניים; סריקת זהויות מלאה נותרה ל-reconciliation."
+    "post_addition_canonical_scan_pending": false,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "note": "בדיקת קדם-הוספה מוגבלת: 15 חיפושי AID ממוקדים ב-GitHub ללא התאמות; תור הבדיקה בן 1,022 פריטים ללא התאמות; AID 528545 זוהה כזהות קיימת והועשר במקומו. public-search-index.json לא הוחזר בכלי זה בשל גודלו, ולא נסרקו מחדש קובצי האינדקס הקנוניים; סריקת זהויות מלאה נותרה ל-reconciliation.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "full_index_scan_pending_reconciliation": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 16
   },
   "pre_addition_full_index_scan": {
     "available": false,
@@ -2209,35 +2227,10 @@
     "exact_aid_matches": []
   },
   "reconciliation_identity_integrity": {
-    "passed": null,
-    "full_index_scan_completed": true,
-    "canonical_identity_collisions": 3,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "status": "three_duplicate_aid_family_links_corrected_pending_post_fix_reconciliation",
-    "pre_fix_collisions": [
-      {
-        "aid": 5920864,
-        "canonical_file": "data/items/content-research-batch-082-2026-11-14.json",
-        "duplicate_file": "data/items/mixed-authorized-content-2026-11-12-040.json",
-        "canonical_evidence_family_id": "igrot-letter-5703-8-iyar-letter72-aid5920864",
-        "resolution": "duplicate translated presentation linked to the canonical Letter 72 Evidence Family"
-      },
-      {
-        "aid": 2277173,
-        "canonical_file": "data/items/content-research-batch-135-2026-11-17.json",
-        "duplicate_file": "data/items/content-research-batch-156-2026-11-21.json",
-        "canonical_evidence_family_id": "igrot-letter-811-28-marcheshvan-5711-aid2277173",
-        "resolution": "duplicate translated presentation linked to the canonical Letter 811 Evidence Family"
-      },
-      {
-        "aid": 5920875,
-        "canonical_file": "data/items/content-research-batch-107-2026-11-16.json",
-        "duplicate_file": "data/items/content-research-batch-162-2026-11-21.json",
-        "canonical_evidence_family_id": "letter-5703-10-menachem-av-92-katz-aid5920875",
-        "resolution": "duplicate translated presentation linked to the canonical Letter 92 Evidence Family"
-      }
-    ]
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   },
   "retrieval_synthesis": {
     "kind": "cross_family_research_synthesis",
@@ -2369,5 +2362,15 @@
     "duplicate_family_collisions_detected": 3,
     "duplicate_family_links_corrected_in_followup": true,
     "post_fix_reconciliation_pending": true
-  }
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 0,
+    "affected_canonical_identity_count": 0,
+    "later_batches_with_in_place_updates": [],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "not_applicable_no_projection",
+  "reconciliation_note": "Canonical metrics were measured directly; no post-batch projection was stored, so projection variance is not applicable.",
+  "reconciled_at": "2026-12-13T13:07:04.942861+00:00"
 }

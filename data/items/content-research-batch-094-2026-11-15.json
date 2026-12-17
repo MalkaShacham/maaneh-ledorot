@@ -37,10 +37,19 @@
     "content_verified_unique_sources": 853,
     "answer_eligible_propositions": 2885
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
-  "reconciliation_status": "pending",
-  "status": "manual_public_body_inspection_pending_reconciliation",
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 939,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 2896,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 1,
+    "content_verified_unique_sources": 1,
+    "answer_eligible_propositions": 11
+  },
+  "reconciliation_status": "reconciled_with_variance",
+  "status": "reconciled_with_variance",
   "new_aids": [
     4804686,
     5245755,
@@ -180,7 +189,16 @@
     "new_evidence_family_count": 8,
     "duplicate_aliases_linked": 0,
     "translations_counted_as_independent_witnesses": 0,
-    "note": "The full public-search-index blob was scanned for all eight AIDs and normalized title phrases; no candidate AID or title was already present in the index or review queue. Each item has a distinct AID, publisher URL and Evidence Family. Same-page English translations remain within the same family. AID 4557806 was withheld because it is an adaptation of two distinct talks."
+    "note": "The full public-search-index blob was scanned for all eight AIDs and normalized title phrases; no candidate AID or title was already present in the index or review queue. Each item has a distinct AID, publisher URL and Evidence Family. Same-page English translations remain within the same family. AID 4557806 was withheld because it is an adaptation of two distinct talks.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "full_index_scan_pending_reconciliation": false,
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 9,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true
   },
   "limitations": [
     "All eight new identities remain Parsed; inspection of a published excerpt does not verify a complete source, manuscript or recording.",
@@ -1071,5 +1089,38 @@
     "new_response_propositions": 2,
     "duplicate_evidence_families_created": 0,
     "note": "Both existing identities received a distinct second proposition from a separately inspected original-language passage; same Evidence Families retained."
+  },
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 931,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 2885
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 8,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 11
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 15,
+    "affected_canonical_identity_count": 9,
+    "later_batches_with_in_place_updates": [
+      "135",
+      "136",
+      "144",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:41.801289+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   }
 }

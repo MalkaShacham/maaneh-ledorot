@@ -4,20 +4,20 @@
   "generated": "2026-11-16",
   "reviewed_at": "2026-11-16T10:41:57+02:00",
   "title": "Batch 120 — 17 inspected Hebrew/Yiddish Hayom Yom entries (21 Iyar–8 Sivan 5703), two English letter translations, and three in-place propositions in existing Sicha AID 2989585",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 19,
   "source_bodies_inspected": 19,
   "source_body_pages_opened": 19,
   "metadata_only_items_rechecked": 1,
   "search_extracts_used_as_content": 0,
-  "new_source_identities": 19,
-  "existing_identities_enriched": 1,
-  "existing_identities_rechecked": 0,
-  "new_response_propositions": 25,
+  "new_source_identities": 18,
+  "existing_identities_enriched": 2,
+  "existing_identities_rechecked": 1,
+  "new_response_propositions": 23,
   "existing_response_propositions_added": 3,
-  "total_new_paraphrase_entries": 28,
-  "answer_eligible_source_families_added": 19,
+  "total_new_paraphrase_entries": 26,
+  "answer_eligible_source_families_added": 18,
   "independent_witnesses_added": 17,
   "non_independent_presentations_added": 2,
   "content_verified_unique_sources_added": 0,
@@ -39,11 +39,11 @@
     528745,
     528746,
     528747,
-    3906812,
     5920863
   ],
   "enriched_aids": [
-    2989585
+    2989585,
+    3906812
   ],
   "rechecked_aids": [
     528739
@@ -115,14 +115,23 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3270
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
-  "metrics_delta_at_batch_boundary": {
-    "answer_eligible_unique_sources": 19,
-    "content_verified_unique_sources": 0,
-    "answer_eligible_propositions": 28
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1173,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3274,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
   },
-  "metrics_attribution_note": "Expected delta is 19 new Evidence Families (17 original-language dated entries and two distinct translated letter presentations, each explicitly non-independent relative to any original-language witness) and 28 non-verbatim propositions (25 in new records plus 3 in-place additions to AID 2989585). No content-verified/Verified promotion. Actual unique-family and proposition counts may differ after full canonical reconciliation.",
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 4
+  },
+  "metrics_delta_at_batch_boundary": {
+    "answer_eligible_unique_sources": 18,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 26
+  },
+  "metrics_attribution_note": "Expected delta after canonical deduplication is 18 new Evidence Families and 26 non-verbatim propositions. AID 3906812 was already present in the authorized-content corpus and is rechecked here in the same Evidence Family, not added as a new identity or independent witness. Three propositions were added in place to AID 2989585. No content-verified/Verified promotion.",
   "language_distribution": {
     "Hebrew": 14,
     "Yiddish": 3,
@@ -191,8 +200,9 @@
       "original_language": "Hebrew",
       "body_locator": "he.chabad.org AID 528730, גוף הערך בעברית, שורה 173.",
       "evidence_family_id": "hayom-yom-528730-5703",
-      "canonical_file": "data/items/content-research-batch-120-2026-11-16.json",
-      "existing_identity": false,
+      "canonical_file": "data/items/mixed-authorized-content-2026-11-12-039.json",
+      "existing_identity": true,
+      "new_identity": false,
       "verification_scope": "נפתח ונבדק גוף הפרסום הציבורי המקורי ב-he.chabad.org AID 528730 ביום 16.11.2026. נבדק רק הערך היומי המתוארך המסוים; locator: he.chabad.org AID 528730, גוף הערך בעברית, שורה 173.. לא נבדקו כתב־יד, אוטוגרף, מהדורה ביקורתית או עדים עצמאיים המאמתים מסורות, מנהגים או זיכרונות היסטוריים. הפרופוזיציות הן פרפרזות מחקריות לא־מילוליות של גוף הערך בשפת המקור. ייחוסים פנימיים לדמויות אחרות ולמסורות קודמות נשמרים ואינם הופכים לאמירה ישירה של הרבי. לא הועתק טקסט מוגן במלואו. ההקשר נשאר חלקי.",
       "handling": "גוף הערך בשפת המקור נפתח ונבדק; נוספו פרפרזות מחקריות לא־מילוליות."
     },
@@ -496,10 +506,24 @@
     "translations_counted_as_independent_witnesses": 0,
     "canonical_identity_collisions": [],
     "missing_canonical_identities": [],
-    "all_target_identities_answer_eligible": null,
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
-    "checked_against": "AIDs 528730–528738 and 528740–528747 were absent from the current review queue and prior batches 116–119; English translation AIDs 3906812 and 5920863 were absent from repository search by AID. Translation family IDs are stable at the underlying dated-letter level and the presentations are marked non-independent. Full canonical-index and Evidence Family scan remains pending reconciliation."
+    "all_target_identities_answer_eligible": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
+    "checked_against": "AIDs 528730–528738 and 528740–528747 were absent from the current review queue and prior batches 116–119; English translation AIDs 3906812 and 5920863 were absent from repository search by AID. Translation family IDs are stable at the underlying dated-letter level and the presentations are marked non-independent. Full canonical-index and Evidence Family scan remains pending reconciliation.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 3906812,
+        "evidence_family_id": "igrot-letter-5711-15-sivan-1051",
+        "files": [
+          "data/items/content-research-batch-120-2026-11-16.json",
+          "data/items/mixed-authorized-content-2026-11-12-039.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 20
   },
   "records": [
     {
@@ -2422,5 +2446,42 @@
       "notes": "גוף התרגום האנגלי נפתח ונבדק ב-16.11.2026. Locator: Chabad.org AID 5920863, גוף התרגום האנגלי, שורות 272–288.. המקור בשפתו המקורית לא נבדק; התרגום אינו עד עצמאי. לא נגזר תוכן מכותרת בלבד ולא הועתק טקסט מוגן במלואו.",
       "canonical_file": "data/items/content-research-batch-120-2026-11-16.json"
     }
-  ]
+  ],
+  "metrics_actual_before": null,
+  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
+  "metrics_delta_actual": null,
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 37,
+    "affected_canonical_identity_count": 15,
+    "later_batches_with_in_place_updates": [
+      "121",
+      "122",
+      "124",
+      "125",
+      "130",
+      "131",
+      "132",
+      "133",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T19:36:45.225984+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

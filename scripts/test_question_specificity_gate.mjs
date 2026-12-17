@@ -23,6 +23,8 @@ assert.deepEqual(understandQuestion(naturalHebrewQuestion).subtopic,
  'Hebrew articles and prepositions must not turn ordinary question phrasing into unsupported qualifiers');
 assert.equal(buildAnswerModel([source('האיגרת מציגה לימוד מוסרי על פרה אדומה')],naturalHebrewQuestion).answerable,true,
  'a natural Hebrew question with prefixes must retrieve a proposition that directly supports its terms');
+assert(!understandQuestion(naturalHebrewQuestion).topics.includes('סדר לימוד חסידות למתחיל'),
+ 'one generic learning token must not activate a memorized multi-word Chassidus-study route');
 const naturalGuidanceQuestion='מה הרבי הדריך בנוגע לחינוך ילדים?';
 assert.deepEqual(understandQuestion(naturalGuidanceQuestion).subtopic,[],
  'common Hebrew guidance verbs and connective phrasing must not become evidence requirements');

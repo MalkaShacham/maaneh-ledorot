@@ -4,8 +4,8 @@
   "generated": "2026-11-16",
   "reviewed_at": "2026-11-16T10:07:57+02:00",
   "title": "Batch 119 — 10 inspected Hebrew/Yiddish Hayom Yom entries (10–20 Iyar 5703) and two new propositions in existing Sicha AID 2989585",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 11,
   "source_bodies_inspected": 11,
   "source_body_pages_opened": 11,
@@ -89,8 +89,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3242
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1155,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3248,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 6
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 10,
     "content_verified_unique_sources": 0,
@@ -329,10 +338,15 @@
     "translations_counted_as_independent_witnesses": 0,
     "canonical_identity_collisions": [],
     "missing_canonical_identities": [],
-    "all_target_identities_answer_eligible": null,
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
-    "checked_against": "AID 528719–528724 ו־528726–528729 נבדקו מול אצוות 116–118 ותור הביקורת הנוכחי; חיפוש המאגרים לפי מזהי AID לא החזיר התאמה. סריקה קנונית מלאה והתאמת Evidence Families יבוצעו ב-reconciliation; אין לראות בבדיקת חיפוש מוקדמת תחליף לסריקה זו."
+    "all_target_identities_answer_eligible": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
+    "checked_against": "AID 528719–528724 ו־528726–528729 נבדקו מול אצוות 116–118 ותור הביקורת הנוכחי; חיפוש המאגרים לפי מזהי AID לא החזיר התאמה. סריקה קנונית מלאה והתאמת Evidence Families יבוצעו ב-reconciliation; אין לראות בבדיקת חיפוש מוקדמת תחליף לסריקה זו.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 11
   },
   "records": [
     {
@@ -1339,5 +1353,51 @@
       "notes": "נבדק גוף הערך המקורי ב-16.11.2026. Locators ברמת הפרופוזיציה: he.chabad.org AID 528729, גוף הערך ביידיש, שורה 173. לא נגזר תוכן מכותרת או ממפתח; לא הועתק טקסט מוגן במלואו. ההקשר חלקי.",
       "canonical_file": "data/items/content-research-batch-119-2026-11-16.json"
     }
-  ]
+  ],
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1145,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3235
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 10,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 13
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 40,
+    "affected_canonical_identity_count": 15,
+    "later_batches_with_in_place_updates": [
+      "120",
+      "121",
+      "122",
+      "124",
+      "125",
+      "130",
+      "131",
+      "132",
+      "133",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:48.537450+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

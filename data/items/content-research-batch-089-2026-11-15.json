@@ -5,8 +5,8 @@
   "batch_name": "Manual Living Torah item-level publisher synopsis review — 14 existing identities enriched in place",
   "generated": "2026-11-15",
   "reviewed_at": "2026-11-15T01:57:47+02:00",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "reconciled",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "review_method": "Public web search/open. Fourteen existing Living Torah archive identities were matched by title/date, their item-level Chabad.org/TheRebbe.org pages were opened, and only the visible JEM publisher synopsis was paraphrased. One previously enriched item (AID 4057736) was rechecked without duplication. Seven audio-only Yechidus candidates had no readable transcript; one archive/title mismatch was withheld. No crawler retry, access-control bypass, transcript copying, or scan-only content verification.",
   "records_reviewed": 23,
   "reviewed_item_count": 23,
@@ -469,14 +469,15 @@
     "answer_eligible_propositions": 2832
   },
   "metrics_actual_after": {
-    "answer_eligible_unique_sources": 900,
-    "content_verified_unique_sources": 852,
-    "answer_eligible_propositions": 2832
+    "answer_eligible_unique_sources": 901,
+    "content_verified_unique_sources": 853,
+    "answer_eligible_propositions": 2835,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
   },
   "reconciliation_variance": {
-    "answer_eligible_unique_sources": 0,
-    "content_verified_unique_sources": 0,
-    "answer_eligible_propositions": 0
+    "answer_eligible_unique_sources": 1,
+    "content_verified_unique_sources": 1,
+    "answer_eligible_propositions": 3
   },
   "crawler_retry": false,
   "access_control_bypassed": false,
@@ -496,7 +497,7 @@
   "deduplication_check": {
     "review_queue_matches": 14,
     "repository_code_search_matches": 0,
-    "full_index_scan_available": false,
+    "full_index_scan_available": true,
     "reconciliation_required": true,
     "source_urls_unique": true,
     "new_evidence_family_count": 14,
@@ -504,7 +505,16 @@
     "existing_aid_4057736_rechecked_not_duplicated": true,
     "mismatched_aid_1558542_not_promoted": true,
     "translations_counted_as_independent_witnesses": 0,
-    "note": "All 14 target IDs were existing Indexed records in the canonical bulk file. Their AIDs and item-level URLs were added in place; exact-AID repository code searches returned no prior matches. AID 4057736 was already enriched in batch 086 and was not duplicated. The index will be rebuilt by reconciliation."
+    "note": "All 14 target IDs were existing Indexed records in the canonical bulk file. Their AIDs and item-level URLs were added in place; exact-AID repository code searches returned no prior matches. AID 4057736 was already enriched in batch 086 and was not duplicated. The index will be rebuilt by reconciliation.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "full_index_scan_pending_reconciliation": false,
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 15,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true
   },
   "limitations": [
     "All 14 answer propositions are paraphrases of JEM/Living Torah publisher synopses, not transcripts or direct inspection of the recordings.",
@@ -517,5 +527,29 @@
   ],
   "note": "This batch adds no new bibliographic identities. It converts 14 existing metadata-only Living Torah identities into answer-eligible, partial-context, Parsed publisher-synopsis records. Expected change: 886→900 answer-eligible Evidence Families; content-verified remains 852; propositions 2,818→2,832.",
   "records": [],
-  "reconciled_at": "2026-11-15T00:06:25.066176+00:00"
+  "reconciled_at": "2026-12-13T13:06:40.377464+00:00",
+  "metrics_actual_before": null,
+  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
+  "metrics_delta_actual": null,
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 15,
+    "affected_canonical_identity_count": 9,
+    "later_batches_with_in_place_updates": [
+      "135",
+      "136",
+      "144",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

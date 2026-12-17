@@ -4,8 +4,8 @@
   "generated": "2026-11-21",
   "reviewed_at": "2026-11-21T16:29:47+02:00",
   "title": "Batch 157 — שמונה ערכי היום יום בכסלו י״ט–כ״ו; גופי מקור בעברית/יידיש והצגות אנגליות מקבילות",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 16,
   "source_bodies_inspected": 8,
   "source_body_pages_opened": 16,
@@ -89,9 +89,22 @@
     "answer_eligible_propositions": 3983
   },
   "metrics_expected_after_source": "Projection only: +8 unique dated-entry Evidence Families and +12 non-verbatim propositions. The eight English AID 6009–6016 pages are same-family translations, not additional identities or independent witnesses. All eight new Hebrew/Yiddish records remain Parsed; no new Verified source is claimed.",
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1568,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3968
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1576,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3980,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": -3
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 8,
     "content_verified_unique_sources": 0,
@@ -220,23 +233,28 @@
   ],
   "deduplication_check": {
     "full_index_scan_available": true,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_pending_reconciliation": false,
     "checked_against": [
       "data/content-review-queue.json — לא נמצאו AID 528545–528552 או 6009–6016.",
       "data/public-search-index.json, full blob, generated 2026-11-15: נסרקו כל 9,122 entries; לא נמצאה התאמה לאף אחד מ-16 ה-AIDs (שמונה ערכים עבריים/יידיים ושמונה הצגות אנגליות).",
       "batch 127 — מכיל AID 528832–528845; הטווח אינו חופף לערכי כסלו AID 528545–528552.",
       "הסריקה המלאה היא לפני הוספת batch157; נדרשת סריקה קנונית לאחר ההוספה כדי לוודא שאין התנגשויות ולבדוק answer_eligible."
     ],
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
     "same_family_aliases_linked": 8,
     "translations_counted_as_independent_witnesses": 0,
     "note": "בוצעה סריקה מלאה של public-search-index.json לפני ההוספה: 9,122 רשומות, ללא התאמה ל-16 ה-AIDs. הסריקה היא צילום מצב מ-2026-11-15; reconciliation לאחר ההוספה חייב לסרוק מחדש את כל הקבצים הקנוניים, לאמת זהות אחת לכל AID, לקשר את ההצגות האנגליות לאותה Evidence Family ולחשב כשירות לתשובות.",
     "pre_addition_full_index_scan_available": true,
     "pre_reconciliation_index_generated": "2026-11-15",
     "pre_reconciliation_index_count": 9122,
-    "pre_addition_identity_matches": []
+    "pre_addition_identity_matches": [],
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 8
   },
   "note": "שמונה ערכים יומיים נפרדים לכסלו י״ט–כ״ו תש״ג. לכל AID עברי/יידי נשמרה זהות ומשפחת ראיות משלו. ההצגות האנגליות AID 6009–6016 קושרו כתרגומים לאותן משפחות ולא נספרו כעדים עצמאיים. חלק מהערכים בגוף יידי. כל הרשומות נשארו Parsed.",
   "source_body_review": [
@@ -1481,5 +1499,30 @@
     "Hebrew": 5,
     "Yiddish": 3,
     "English": 8
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 8,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 12
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 5,
+    "affected_canonical_identity_count": 2,
+    "later_batches_with_in_place_updates": [
+      "158",
+      "160",
+      "163",
+      "164"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:07:02.584217+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   }
 }

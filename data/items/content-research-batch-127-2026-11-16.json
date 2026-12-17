@@ -4,8 +4,8 @@
   "generated": "2026-11-16",
   "reviewed_at": "2026-11-16T22:39:42+02:00",
   "title": "Batch 127 — 14 inspected Hebrew/Yiddish Hayom Yom entries, one English translated letter, five same-family aliases, and in-place enrichment of AID 528819",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 24,
   "source_bodies_inspected": 16,
   "source_body_pages_opened": 24,
@@ -125,9 +125,22 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3425
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1255,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3406
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1270,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3430,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 5
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 15,
     "content_verified_unique_sources": 0,
@@ -329,7 +342,7 @@
   ],
   "deduplication_check": {
     "full_index_scan_available": true,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_pending_reconciliation": false,
     "checked_against": [
       "content-review-queue.json — no target AIDs",
       "12 bulk-indexed files — no target AIDs",
@@ -341,10 +354,15 @@
     "missing_canonical_identities": [],
     "same_family_aliases_linked": 5,
     "translations_counted_as_independent_witnesses": 0,
-    "all_target_identities_answer_eligible": null,
+    "all_target_identities_answer_eligible": true,
     "note": "נבדק מראש public-search-index.json המלא (9,122 רשומות, 15.11.2026); אף אחד מ-AIDs החדשים או מכינויי 5903–5907 לא הופיע. הקובץ טרם נבנה מחדש עם batch127 ולכן full_index_scan_pending_reconciliation נשאר true; אין עדיין אישור שכל הזהויות החדשות כשירות אחרי הוספתן.",
     "pre_reconciliation_index_count": 9122,
-    "pre_reconciliation_index_generated": "2026-11-15"
+    "pre_reconciliation_index_generated": "2026-11-15",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 16
   },
   "note": "נבדקו 14 ערכי היום יום לתאריכים א׳–י״ד אלול תש״ג (13 בעברית ואחד ביידיש), תרגום מכתב אחד באנגלית שסומן לא-עצמאי, והועשרה זהות קיימת. חמש הצגות מקבילות 5903–5907 קושרו לאותן משפחות; הנתיבים 5900–5902 נחסמו. כל המקורות נשארו Parsed.",
   "source_body_review": [
@@ -2213,5 +2231,42 @@
     "Hebrew": 13,
     "Yiddish": 1,
     "English": 1
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 15,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 24
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 32,
+    "affected_canonical_identity_count": 14,
+    "later_batches_with_in_place_updates": [
+      "129",
+      "130",
+      "131",
+      "132",
+      "133",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:51.524729+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   }
 }

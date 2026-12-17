@@ -4,8 +4,8 @@
   "generated": "2026-11-21",
   "reviewed_at": "2026-11-21T18:52:02+02:00",
   "title": "Batch 159 — תשעה ערכי היום יום בכסלו–טבת; מנהגי בית, חנוכה, תפילה ועבודת ה׳",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled",
+  "reconciliation_status": "reconciled",
   "reviewed_item_count": 9,
   "source_bodies_inspected": 9,
   "source_body_pages_opened": 9,
@@ -85,8 +85,17 @@
   "metrics_before_source": "Planning chain boundary copied from batch158.metrics_expected_after solely to keep pending batches 153–159 in one reconciliation chain. It is not a measured value; reconcile_metrics.py must calculate metrics_actual_before from the preceding canonical snapshot.",
   "metrics_expected_after": null,
   "metrics_expected_after_source": "No projection stored. The actual post-batch counts must be measured from the full canonical corpus; reconciliation variance is not applicable without a projection.",
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1576,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3982
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1585,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3996,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 9,
     "content_verified_unique_sources": 0,
@@ -283,12 +292,16 @@
     "recent_manual_batch_record_rows_checked": 193,
     "review_queue_records": 1022,
     "review_queue_matches": 0,
-    "post_addition_canonical_scan_pending": true,
+    "post_addition_canonical_scan_pending": false,
     "note": "סריקה מלאה של snapshot האינדקס הציבורי (9,122 רשומות, 15.11.2026) לא מצאה את תשעת ה-AID; נבדקו גם 22 קובצי batch בטווח 137–158 (193 שורות רשומה, כולל כפילויות/העשרות) ותור בדיקה בן 1,022 רשומות ללא התאמה. ה-snapshot ישן, והקבצים הקנוניים שלאחריו טרם נסרקו במלואם; reconciliation חייב להשלים בדיקת כפילויות קנונית לפני פרסום מדדים.",
-    "full_index_scan_pending_reconciliation": true,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null
+    "full_index_scan_pending_reconciliation": false,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 9
   },
   "retrieval_synthesis": {
     "topic": "hayom_yom_chanukah_practices_and_religious_identity",
@@ -1346,5 +1359,31 @@
   ],
   "batch_file": "data/items/content-research-batch-159-2026-11-21.json",
   "note": "נוספו תשע זהויות ערך יומי לאחר בדיקת גוף המקור, כולל קידום מועמד AID 528553 מה-staging לאחר סריקת קדם-כפילות משולבת. כל הרשומות Parsed; אין קידום Verified. המדדים המצטברים ממתינים ל-reconciliation הקנוני.",
-  "quality_gate_followup": "Add a claim-level multi-source Hayom Yom Chanukah overview regression in regular and deep researcher modes; require five distinct entry families, five claims and six claim-local body locators, valid citation entailment and explicit system-synthesis attribution."
+  "quality_gate_followup": "Add a claim-level multi-source Hayom Yom Chanukah overview regression in regular and deep researcher modes; require five distinct entry families, five claims and six claim-local body locators, valid citation entailment and explicit system-synthesis attribution.",
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 9,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 14
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 3,
+    "affected_canonical_identity_count": 2,
+    "later_batches_with_in_place_updates": [
+      "160",
+      "163",
+      "164"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": null,
+  "reconciliation_comparison_status": "not_applicable_no_projection",
+  "reconciliation_note": "Canonical metrics were measured directly; no post-batch projection was stored, so projection variance is not applicable.",
+  "reconciled_at": "2026-12-13T13:07:03.318959+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

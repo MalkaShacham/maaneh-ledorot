@@ -362,7 +362,7 @@
       "volume_he": "כב"
     }
   ],
-  "reconciliation_status": "pending",
+  "reconciliation_status": "reconciled",
   "expected_metrics_after": {
     "answer_eligible_unique_sources": 678,
     "content_verified_unique_sources": 675,
@@ -372,5 +372,31 @@
     "canonical_json_files": 436,
     "content_review_queue_records": 1050
   },
-  "metric_note": "Expected +4 Evidence Families: three new letters plus the already inspected AID 5100487 restored as one canonical item record. Eleven paraphrase entries were added in this run (ten in the three new records and one to existing AID 4812666); four existing AID 5100487 propositions are restored to the search index, not counted as newly authored propositions."
+  "metric_note": "Expected +4 Evidence Families: three new letters plus the already inspected AID 5100487 restored as one canonical item record. Eleven paraphrase entries were added in this run (ten in the three new records and one to existing AID 4812666); four existing AID 5100487 propositions are restored to the search index, not counted as newly authored propositions.",
+  "metrics_actual_before": null,
+  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
+  "metrics_delta_actual": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 702,
+    "content_verified_unique_sources": 672,
+    "answer_eligible_propositions": 2379,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 10,
+    "affected_canonical_identity_count": 7,
+    "later_batches_with_in_place_updates": [
+      "144",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": null,
+  "reconciliation_comparison_status": "not_applicable_no_projection",
+  "reconciliation_note": "Canonical metrics were measured directly; no post-batch projection was stored, so projection variance is not applicable.",
+  "status": "reconciled",
+  "reconciled_at": "2026-12-13T13:06:39.992211+00:00"
 }

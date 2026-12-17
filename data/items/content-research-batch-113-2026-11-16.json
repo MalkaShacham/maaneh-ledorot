@@ -4,8 +4,8 @@
   "generated": "2026-11-16",
   "reviewed_at": "2026-11-16T05:55:17+02:00",
   "title": "Batch 113 — 15 Hebrew/Yiddish Hayom Yom entries (28 Adar I–12 Adar II 5703) and two in-place Sicha enrichments",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 17,
   "source_bodies_inspected": 17,
   "source_body_pages_opened": 17,
@@ -39,8 +39,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3164
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1090,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3170,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 6
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 15,
     "content_verified_unique_sources": 0,
@@ -140,8 +149,138 @@
     "scan_only_verification_used": 0,
     "existing_identity_updates_unique": true,
     "checked_against": "תור הביקורת (1,022 רשומות), 12 קובצי bulk-indexed, אצוות תוכן ידניות 100, 106, 111 ו־112 וחיפוש AID/URL מדויק במאגר. סריקת כל הרשומות הקנוניות והכרעה סופית על כפילויות ומשפחות ראיות תבוצע ב-reconcile_metrics.py.",
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 528645,
+        "evidence_family_id": "hayom-yom-528645-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-165-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528646,
+        "evidence_family_id": "hayom-yom-528646-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-165-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528647,
+        "evidence_family_id": "hayom-yom-528647-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528649,
+        "evidence_family_id": "hayom-yom-528649-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528650,
+        "evidence_family_id": "hayom-yom-528650-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528651,
+        "evidence_family_id": "hayom-yom-528651-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528652,
+        "evidence_family_id": "hayom-yom-528652-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528653,
+        "evidence_family_id": "hayom-yom-528653-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528654,
+        "evidence_family_id": "hayom-yom-528654-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528655,
+        "evidence_family_id": "hayom-yom-528655-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528656,
+        "evidence_family_id": "hayom-yom-528656-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528657,
+        "evidence_family_id": "hayom-yom-528657-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528658,
+        "evidence_family_id": "hayom-yom-528658-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528659,
+        "evidence_family_id": "hayom-yom-528659-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528660,
+        "evidence_family_id": "hayom-yom-528660-5703",
+        "files": [
+          "data/items/content-research-batch-113-2026-11-16.json",
+          "data/items/content-research-batch-166-2026-11-22.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 17,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true
   },
   "blocked_candidates": [
     {
@@ -1700,5 +1839,56 @@
       "canonical_file": "data/items/content-research-batch-113-2026-11-16.json",
       "title": "יב אדר ב׳"
     }
-  ]
+  ],
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1075,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3153
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 15,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 17
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 49,
+    "affected_canonical_identity_count": 14,
+    "later_batches_with_in_place_updates": [
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120",
+      "121",
+      "124",
+      "125",
+      "130",
+      "131",
+      "132",
+      "133",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:46.503821+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

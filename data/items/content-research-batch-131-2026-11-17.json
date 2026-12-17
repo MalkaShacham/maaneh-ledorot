@@ -4,8 +4,8 @@
   "batch_file": "data/items/content-research-batch-131-2026-11-17.json",
   "generated": "2026-11-17",
   "reviewed_at": "2026-11-17T01:29:03+02:00",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 19,
   "source_bodies_inspected": 15,
   "source_body_pages_opened": 15,
@@ -390,17 +390,22 @@
       }
     ],
     "translations_counted_as_independent_witnesses": 0,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "review_queue_records": 1022,
     "review_queue_matches": 0,
     "recent_batches_checked": [
       "130"
     ],
-    "note": "AID 528894 ו-AID 528895 חולקים Evidence Family; סריקה קנונית מלאה עדיין ממתינה."
+    "note": "AID 528894 ו-AID 528895 חולקים Evidence Family; סריקה קנונית מלאה עדיין ממתינה.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 15
   },
   "metrics_before": {
     "answer_eligible_unique_sources": 1317,
@@ -412,14 +417,27 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3514
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1315,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3499
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1328,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3519,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 13,
     "content_verified_unique_sources": 0,
     "answer_eligible_propositions": 20
   },
-  "reconciliation_variance": null,
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 5
+  },
   "records": [
     {
       "id": "hayom-yom-528893-5704",
@@ -1940,5 +1958,39 @@
     "previous_value": "hayom-yom-discourse-5711-lech-lecha-5651-aid528894",
     "corrected_value": "hayom-yom-shared-discourse-aid528894-528895",
     "reason": "AID 528894 dates the cited discourse to Motzaei Shabbat Lech Lecha 5651; AID 528895 explicitly identifies itself as continuation of that same discourse. The family key is neutral and does not encode a possibly incorrect date."
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 13,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 20
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 29,
+    "affected_canonical_identity_count": 13,
+    "later_batches_with_in_place_updates": [
+      "132",
+      "133",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:53.066182+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   }
 }

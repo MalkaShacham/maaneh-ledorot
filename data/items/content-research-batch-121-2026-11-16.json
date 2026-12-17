@@ -4,8 +4,8 @@
   "generated": "2026-11-16",
   "reviewed_at": "2026-11-16T18:04:39+02:00",
   "title": "Batch 121 — 16 inspected Hebrew/Yiddish Hayom Yom entries (9–24 Sivan 5703), one Yechidus audio-only exclusion, and three in-place propositions in Sicha AID 2989585",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 17,
   "source_bodies_inspected": 16,
   "source_body_pages_opened": 17,
@@ -102,8 +102,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3293
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1189,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3297,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 4
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 16,
     "content_verified_unique_sources": 0,
@@ -336,10 +345,15 @@
     "translations_counted_as_independent_witnesses": 0,
     "canonical_identity_collisions": [],
     "missing_canonical_identities": [],
-    "all_target_identities_answer_eligible": null,
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
-    "checked_against": "AID 528748–528763 נבדקו מול אצוות 118–120, מול מזהי AID בתור הביקורת הנוכחי ומול רצף ה-AID האחרון. לא נמצאה התנגשות ברמת AID, URL או Evidence Family בבדיקת האצוות והתור. סריקה קנונית מלאה וקישור למשפחות ראיות יבוצעו ב-reconciliation; אין לראות בבדיקה המוקדמת תחליף לסריקה זו."
+    "all_target_identities_answer_eligible": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
+    "checked_against": "AID 528748–528763 נבדקו מול אצוות 118–120, מול מזהי AID בתור הביקורת הנוכחי ומול רצף ה-AID האחרון. לא נמצאה התנגשות ברמת AID, URL או Evidence Family בבדיקת האצוות והתור. סריקה קנונית מלאה וקישור למשפחות ראיות יבוצעו ב-reconciliation; אין לראות בבדיקה המוקדמת תחליף לסריקה זו.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 17
   },
   "records": [
     {
@@ -1962,5 +1976,49 @@
   "readiness_test_revision": 3,
   "readiness_test_repair_note": "Fixed a missing closing parenthesis in the batch-121 queue-exclusion assertion; duplicate const declaration and latest-batch bindings were already repaired.",
   "validation_trigger_revision": 4,
-  "validation_trigger_note": "Contents-API push to rerun reconcile-metrics, hourly maintenance and answer-quality workflows after the batch-121 readiness assertion syntax fix."
+  "validation_trigger_note": "Contents-API push to rerun reconcile-metrics, hourly maintenance and answer-quality workflows after the batch-121 readiness assertion syntax fix.",
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1173,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3274
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 16,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 23
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 34,
+    "affected_canonical_identity_count": 14,
+    "later_batches_with_in_place_updates": [
+      "122",
+      "124",
+      "125",
+      "130",
+      "131",
+      "132",
+      "133",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:49.259466+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

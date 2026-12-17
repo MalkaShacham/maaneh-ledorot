@@ -5,8 +5,8 @@
   "generated_at": "2026-11-15T19:03:35+02:00",
   "batch_file": "data/items/content-research-batch-099-2026-11-15.json",
   "title": "Manual source-body review — BeitChabad Hebrew Sicha and Maamar texts",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending",
+  "status": "reconciled",
+  "reconciliation_status": "reconciled",
   "review_method": "Manual public web/open inspection of twelve accessible item-level BeitChabad (he.chabad.org) Hebrew body pages. Search was used only for candidate discovery; all response propositions derive from opened body passages, not titles or search extracts.",
   "records_reviewed": 16,
   "reviewed_item_count": 16,
@@ -223,8 +223,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 2952
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 977,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 2952,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 0
+  },
   "deduplication_check": {
     "new_aids_unique": true,
     "new_source_urls_unique": true,
@@ -235,8 +244,8 @@
     "scan_only_verification_used": 0,
     "duplicate_alias_identities": 1,
     "checked_against": "Current content-review queue; batches 090–098; all bulk-indexed item files; all content-verified-batch files. The full canonical item scan is performed by reconcile_metrics.py on this commit.; full-index scan identified a duplicate metadata presentation of AID 553673 in bulk-indexed-2026-09-24-001.json; both presentations are being linked to the existing shared Evidence Family.",
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "same_family_duplicate_presentations": [
       {
         "aid": 553673,
@@ -247,7 +256,13 @@
         ]
       }
     ],
-    "canonical_identity_collisions": []
+    "canonical_identity_collisions": [],
+    "canonical_identity_collision_details": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-16",
+    "reconciled_identity_count": 15,
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true
   },
   "limitations": [
     "ארבעה עמודים מציגים נוסח עברי של שיחות שהוגהו באידית; הנוסח היידי המקורי לא נבדק בנפרד והתרגומים אינם עדים עצמאיים.",
@@ -1352,5 +1367,38 @@
       "independent_witness": true,
       "rights_status": "copyrighted-link-only"
     }
-  ]
+  ],
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 965,
+    "content_verified_unique_sources": 870,
+    "answer_eligible_propositions": 2929
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 12,
+    "content_verified_unique_sources": -16,
+    "answer_eligible_propositions": 23
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 15,
+    "affected_canonical_identity_count": 9,
+    "later_batches_with_in_place_updates": [
+      "135",
+      "136",
+      "144",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-16T07:58:58.999417+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

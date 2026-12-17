@@ -6,8 +6,8 @@
   "reviewed_at": "2026-11-21T11:23:32+02:00",
   "reviewed_by": "manual public web/search/open source-body inspection",
   "purpose": "Add source-grounded, non-verbatim research propositions from accessible public correspondence and a Hebrew secondary adaptation; enrich two existing identities in place; preserve Evidence Family and witness distinctions.",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled",
+  "reconciliation_status": "reconciled",
   "reviewed_item_count": 26,
   "source_bodies_inspected": 13,
   "source_body_pages_opened": 13,
@@ -43,7 +43,12 @@
     "answer_eligible_propositions": 3944
   },
   "metrics_expected_after_source": "Projection only: +11 unique Evidence Families, +0 Verified sources, +24 new source propositions and +2 in-place propositions; not measured.",
-  "metrics_actual_after": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1561,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3944,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 11,
     "content_verified_unique_sources": 0,
@@ -1420,10 +1425,24 @@
       "note": "The complete committed public-search-index.json blob and the current review queue were searched for all candidate AIDs and source URLs. Two existing AIDs were enriched in place; all eleven new AIDs were absent. AID 2377430 is split into two component identities under one Evidence Family."
     },
     "full_index_scan_available": true,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_pending_reconciliation": false,
     "canonical_identity_collisions": [],
     "missing_canonical_identities": [],
-    "all_target_identities_answer_eligible": false
+    "all_target_identities_answer_eligible": true,
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 5920864,
+        "evidence_family_id": "igrot-letter-5703-8-iyar-letter72-aid5920864",
+        "files": [
+          "data/items/content-research-batch-082-2026-11-14.json",
+          "data/items/mixed-authorized-content-2026-11-12-040.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 14
   },
   "retrieval_synthesis": {
     "current_engine_pattern": "cross_family_practical_guidance_letters",
@@ -1973,5 +1992,29 @@
       "secondary_editorial_adaptation": 1
     },
     "notes": "No new Verified status was created. Two existing Verified identities were enriched in place. All new correspondence translations and the Hebrew adaptation remain Parsed and non-independent; the recipient's testimony is independent only for the narrator's own recollection, not for the translated letter text."
+  },
+  "metrics_actual_before": null,
+  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
+  "metrics_delta_actual": null,
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 4,
+    "affected_canonical_identity_count": 1,
+    "later_batches_with_in_place_updates": [
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 0
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:07:01.908601+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   }
 }

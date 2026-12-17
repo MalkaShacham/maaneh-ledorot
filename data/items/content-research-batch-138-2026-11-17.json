@@ -458,18 +458,35 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3689
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1406,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3667
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1418,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3692,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_after_actual": null,
-  "metrics_delta_actual": null,
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 12,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 25
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 12,
     "content_verified_unique_sources": 0,
     "answer_eligible_propositions": 25
   },
-  "reconciliation_variance": null,
-  "reconciliation_status": "pending_reconciliation",
-  "status": "pending_reconciliation",
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 3
+  },
+  "reconciliation_status": "reconciled_with_variance",
+  "status": "reconciled_with_variance",
   "deduplication_check": {
     "new_aids_unique": true,
     "new_source_urls_unique": true,
@@ -479,11 +496,11 @@
     "same_family_duplicate_count": 0,
     "duplicate_alias_identities": 0,
     "translations_counted_as_independent_witnesses": 0,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "pre_reconciliation_index_count": 9122,
     "review_queue_records": 1022,
     "review_queue_matches": 0,
@@ -494,10 +511,13 @@
     ],
     "checked_against": "נבדקו public-search-index.json (9,122 רשומות, snapshot מ־15.11.2026), תור הביקורת בן 1,022 הרשומות, קובצי האצוות 127, 128 ו־130–137 ושמות הקבצים הידועים; לא נמצאה התאמת AID או URL ל־12 המועמדים. זו בדיקה מקדימה בלבד. סריקה קנונית מלאה של כל קובצי המקור, לרבות האצוות הישנות, ממתינה ל-reconciliation.",
     "note": "The 2026-11-15 public-search-index snapshot was not a full scan of the current corpus. CI reconciliation must inspect all canonical JSON files and connect duplicate AID/URL presentations to one Evidence Family.",
-    "full_index_scan_completed_at": null,
-    "reconciled_identity_count": 0,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 13,
     "pre_addition_index_count": 9122,
-    "pre_addition_index_generated": "2026-11-15"
+    "pre_addition_index_generated": "2026-11-15",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "post_addition_canonical_scan_pending": false
   },
   "existing_identity_updates": [
     {
@@ -1837,5 +1857,29 @@
       "last_content_enriched_at": "2026-11-17"
     }
   ],
-  "notes": "Batch 138 ingestion repair: the prior review manifest lacked the records array required by reconcile_metrics.py, so the 12 inspected letters were not yet indexed as answer evidence. This repair adds 12 complete item records and 24 non-verbatim Hebrew propositions. All 12 are published English translations, original_language=unknown, independent_witness=false, and each is a separate letter Evidence Family. AID 2277247 was enriched in place in batch 135 and its locator is corrected to current public page lines 199–200. AID 553672 was inspected as a media-only Yechidus page without transcript and remains excluded. Full-index reconciliation is pending; no source is promoted to Verified."
+  "notes": "Batch 138 ingestion repair: the prior review manifest lacked the records array required by reconcile_metrics.py, so the 12 inspected letters were not yet indexed as answer evidence. This repair adds 12 complete item records and 24 non-verbatim Hebrew propositions. All 12 are published English translations, original_language=unknown, independent_witness=false, and each is a separate letter Evidence Family. AID 2277247 was enriched in place in batch 135 and its locator is corrected to current public page lines 199–200. AID 553672 was inspected as a media-only Yechidus page without transcript and remains excluded. Full-index reconciliation is pending; no source is promoted to Verified.",
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 19,
+    "affected_canonical_identity_count": 13,
+    "later_batches_with_in_place_updates": [
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:55.508690+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

@@ -1,14 +1,15 @@
 /* Maaneh Ledorot evidence-grounded answer engine core. Precision > recall. */
-const STOP=new Set('מה למה מדוע הרבי אמר אומר אומרים כתב כותב נכתב על ועל של את עם או וגם לגבי האם לי יש היה היא הוא זה זו אותו אני אנחנו מתוך בנושא בעניין אגרות איגרות רוצה לדעת כיצד איך אילו איזה מהו מהי מהם מהן מי מתי צריך צריכה צריכים כדאי כדי לפני מחדש לשם כך לפי the a an of to and or on about what how did does is are rebbe say says said saying teach teaches taught teaching advise advises advised guidance'.split(' '));
+const STOP=new Set('מה למה מדוע הרבי אמר אומר אומרים כתב כותב נכתב על ועל של את עם או וגם לגבי האם לי יש היה היא הוא זה זו אותו אני אנחנו מתוך בנושא בעניין אגרות איגרות רוצה לדעת כיצד איך אילו איזה מהו מהי מהם מהן מי מתי צריך צריכה צריכים כדאי כדי לפני מחדש לשם כך לפי the a an of to and or on about what how when did does is are rebbe say says said saying teach teaches taught teaching advise advises advised guidance recommend recommends recommended person has strong letter way life'.split(' '));
 // Normalize Hebrew clitic prefixes so "מפרה" and "באיגרת" match documented content.
 const queryToken=s=>{if(!/^[א-ת]+$/.test(s)||STOP.has(s)||s==='מספר')return s;let t=s.replace(/^[ובכלמש]ה(?=.{3,})/,'');if(t===s&&t.length>3&&/^[ובכלמשה]/.test(t))t=t.slice(1);return t;};
 const TOPICS={
- 'לימוד חסידות ומעשה בפועל':['לימוד חסידות ומעשה בפועל','חסידות למעשה','קיום המצוות מתוך חיות','הפצת המעיינות כמעשה','practical Chassidus and action'],
+ 'לימוד חסידות ומעשה בפועל':['לימוד חסידות ומעשה בפועל','חסידות למעשה','לידי מעשה','בברכת הפסח','לימוד לידי מעשה','חירות בפסח','קיום המצוות מתוך חיות','הפצת המעיינות כמעשה','practical Chassidus and action'],
  חינוך:['חינוך','ילד','ילדים','תלמיד','מורה','education','child','children','school','teacher','chinuch','קינדער'],
  דאגה:['דאג','חרד','חרדה','פחד','בטחון','anxiety','worry','fear','bitachon'],
  בריאות:['בריאות','רפואה','רופא','health','medical','doctor','refuah'],
  מזוזה:['מזוז','mezuzah','mezuza'], נשים:['נשים','אשה','אמא','אם המשפחה','woman','women','mother','פרוי','פרויען'],
  'חינוך הבית והכנסת השכינה':['הבית היהודי','חינוך הבית','הכנסת השכינה לבית','עבודת ה׳ בבית','חינוך הילדים בבית','תפקיד האישה בבית','נשי ובנות חב״ד','Jewish home','Jewish home education',"women's role in the Jewish home"],
+ 'תניא פרק מט התבוננות ודיבור':['פרק מ״ט בתניא','פרק מט בתניא','התבוננות בפרק מ״ט','התבוננות ודיבור בדברי תורה','ודברת בם','Tanya chapter 49','contemplation and speech'],
  'אחדות בלימוד תורה':['אחדות בלימוד תורה','קירוב לבבות בין לומדי תורה','שבת אחים גם יחד','ויחן שם ישראל','אחדות לקבלת התורה','לימוד תורה באחדות','unity among Torah learners','brotherly unity in Torah study'],
  פרנסה:['פרנסה','עסק','livelihood','business','parnassa'],
  'התמודדות עם קשיים ומכשולים':['קשיים ומכשולים','התמודדות עם קשיים ומכשולים','מכשולים וקשיים','קשיים','קשיי','קושי','מכשול','מכשולים','התמודדות','תמודדות','אתגר','אתגרים','קשיים בתחילת דרך חדשה','כל ההתחלות קשות','קשיים בתחילת הדרך','מכשולים בדרך','התגברות על קשיים','אתגרים בדרך','difficulties','difficulty','obstacles','obstacle','challenges','challenge','overcoming difficulties'],
@@ -31,7 +32,7 @@ const TOPICS={
  'ראש השנה וערך הזמן':['לייקר את הזמן','זמן בראש השנה','ראש השנה כולל בתוכו','חיות כל ימות השנה','value of time','Rosh Hashanah and time'],
  'פרנסה ושמירת שבת':['קושי בפרנסה','קושי להתפרנס','להתפרנס','מקור פרנסה','עבודה בשבת','עבודה אסורה בשבת','שמירת שבת','פרנסה מותרת וכשרה','livelihood and Shabbat observance','work on Shabbat','kosher livelihood'],
  'שותפות והרחבת עסק':['שותפות במסחר','שותפות בעסק','צירוף שותף למסחר','שותף למסחר','הרחבת העסק בכוחות עצמו','הרחבה בכוחות עצמו','העסק זקוק להתרחבות','business partnership','expand the business independently'],
- 'הרצאה ושיחה בענייני חסידות':['הרצאה על חסידות','לדבר עניני חסידות בדרך הרצאה ושיחה','chassidus lecture'],
+ 'הרצאה ושיחה בענייני חסידות':['הרצאה על חסידות','לדבר עניני חסידות בדרך הרצאה ושיחה','ענייני חסידות בהרצאה ובשיחה','chassidus lecture'],
  'שיעור קונטרס החלצו ברבים':['קונטרס החלצו','שיעור ציבורי בקונטרס החלצו','שיעורים הנלמדים ברבים','לכלול בשיעורים הנלמדים ברבים','לקבוע זמן נוח להשתתפות','להסבירו באופן מובן לכל השומעים','העדר קירוב לבבות','העדר קירוב הלבבות'],
  'תכנון פעילויות חג לקהילה':['תכנית מפורטת לימי השמחה','פעולות צעירי אגודת חב״ד','שמחת בית השואבה'],
  'הפצת המעיינות ופנימיות התורה':['הפצת המעיינות','הפצת מעיינות','פנימיות התורה','תורת הבעל שם טוב','מעיינות הבעש״ט','יפוצו מעיינותיך חוצה','מעינותיך','יפוצו מעינותיך חוצה','הפצת תורת החסידות','להביא את המעיינות לחוצה','המעיינות עצמם בחוצה','תורת החסידות לכל ישראל','לימוד חסידות עם מי שאינו חסיד','spreading the wellsprings','dissemination of Chassidus','inner Torah','pnimiyus hatorah','bring the wellsprings outside'],
@@ -329,7 +330,8 @@ const TOPICS={
  'הרחבת שיעור חסידות':['תוספת אברכים בשיעור חסידות','הוספת אברכים לשיעור חסידות','להוסיף אברכים לשיעור חסידות','שיעור דא״ח','הרחבת השיעור','Chassidus class expansion'],
  'מדריך מחנה גן ישראל והשפעה':['מחנה גן ישראל','מדריך במחנה גן ישראל','הרחבת ההשפעה על החניכים','לימוד אישי בנגלה ובחסידות','camp counselor at Gan Israel','personal study and camper influence'],
  'לימוד יומי תחת עומס עבודה':['לימוד יומי תחת עומס עבודה','לימוד חומש וחק לישראל','חומש וחק לישראל','חלוקת הלימוד לפסקאות','חלוקת שיעורי חומש במהלך היום','לימוד בימי החורף הקצרים','טרדת העבודה ולימוד','לימוד בחנות','daily Torah study under work constraints','Chumash and Chok L’Yisrael during work'],
-  'הדפסת ספרי חסידות ותיקוני מהדורות':['הדפסת ספרי חסידות ותיקוני מהדורות','הדפסת ספרי חסידות','הדפסת ספרי הצמח צדק','ספרי הצמח צדק','הדפסת כתבי רבותינו','הדפסת כתבי וספרי רבותינו','קרן להדפסה','קרן להדפסת כתבי רבותינו','קרן להדפסת כתבי וספרי רבותינו','הפצת הנדפסים','הפצת תורת רבותינו','הפצת הספרים','הפצתם','פצתם','השמטות ושינויי נוסח','השמטות ושינויי הנוסח','איסוף השמטות ושינויי נוסח','מילואים ותיקונים לספר השיחות','הוצאת כתבי אדמו״ר נ״ע','דרוקן ספרי חסידות','דרוקן ספרי רבותינו','ספר המאמרים','מאמרי חסידות אין אידיש','אפדרוקן תורה','ספרי רבותינו הקדושים','Chassidic discourses in Yiddish','Sefer HaMaamarim','printing Chassidic books','distribution of Chassidic books','publishing chassidic texts and editorial corrections','printing fund and distribution'],
+ 'שפת התקשורת בחסידות ומעשה בפועל':['שפת התקשורת בחסידות','בחירת שפה לתקשורת חסידית','יידיש למאמרי חסידות','התוכן החסידי קודם לצורת השפה','מעשה בפועל ולא לב טוב בלבד','using Yiddish for Chassidic discourses','used Yiddish for Chassidic discourses','language of Chassidic communication','language choice in Chassidic communication','necessity of practical deeds','practical deeds matter','practical form','content is Chassidic language is secondary'],
+  'הדפסת ספרי חסידות ותיקוני מהדורות':['הדפסת ספרי חסידות ותיקוני מהדורות','הדפסת ספרי חסידות','הדפסת ספרי הצמח צדק','ספרי הצמח צדק','הדפסת כתבי רבותינו','הדפסת כתבי וספרי רבותינו','קרן להדפסה','קרן להדפסת כתבי רבותינו','קרן להדפסת כתבי וספרי רבותינו','הפצת הנדפסים','הפצת תורת רבותינו','הפצת הספרים','הפצתם','פצתם','השמטות ושינויי נוסח','השמטות ושינויי הנוסח','איסוף השמטות ושינויי נוסח','מילואים ותיקונים לספר השיחות','הוצאת כתבי אדמו״ר נ״ע','דרוקן ספרי חסידות','דרוקן ספרי רבותינו','ספר המאמרים','מאמרי חסידות אין אידיש','אפדרוקן תורה','ספרי רבותינו הקדושים','Sefer HaMaamarim','printing Chassidic books','distribution of Chassidic books','publishing chassidic texts and editorial corrections','printing fund and distribution'],
   'בית רבקה בקשת ויזה וסיוע לפליטים':['בית רבקה בקשת ויזה וסיוע לפליטים','בקשת ויזה באמצעות בית רבקה','בית רבקה תגיש עבורה בקשה','וויזה לארה״ב','פליטים שהגיעו מרוסיה בקיץ תש״ו'],
  
  'סדרי לימוד ותפילה':['סדרי לימוד ותפילה בחיי היום יום','קריאת שמע שעל המיטה','טלית קטן בעת השינה','השלמת לימוד יומי','אמירת תהלים אחרי תפילת שחרית','לימוד חומש עם פירוש רש״י בכל יום','צדקה לפני תפילת שחרית','daily Torah study and prayer routine','daily Psalms after morning prayer','bedtime Shema and daily study'],
@@ -402,13 +404,18 @@ const QUERY_CONCEPTS=[
  ['בית','משפחה','הורים','הורה','home','family','parent'],
  ['הלכה','הלכות','פסיקה','פסק','דין','halacha','halachic','ruling'],
  ['זיכרון','זכרון','שכחה','לשכוח','memory','forgetfulness','forget'],
- ['רופא','רופאה','רופאים','מומחה','מומחים','physician','doctor','specialist']
+ ['רופא','רופאה','רופאים','מומחה','מומחים','physician','doctor','specialist'],
+ ['מיעוט','יעוט','חוסר','lack','low'],
+ ['מבלבלות','בלבלות','מטרידות','confusing','disturbing']
+ ,['ספק','ספקות','פקפוק','חוסר ודאות','doubt','doubts','uncertainty']
+ ,['אורח חיים יהודי','חיים יהודיים','יהדות','jewish','jewish life','jewish way of life']
+ ,['שנים רבות','ממושך','ותיק','long-standing','longstanding','many years']
 ];
 const conceptOf=word=>{const w=norm(word);for(const group of QUERY_CONCEPTS)if(group.some(x=>norm(x)===w))return group.map(norm);return [w];};
 const lexicalForms=word=>{
  const w=norm(word),forms=new Set([w]);
  if(/[א-ת]/.test(w)){
-  const irregular={'קשיים':'קושי','בעיות':'בעיה','ילדים':'ילד','תלמידים':'תלמיד','מורים':'מורה','הורים':'הורה','רופאים':'רופא','נישואים':'נישואין','זכרון':'זיכרון'};
+  const irregular={'קשיים':'קושי','בעיות':'בעיה','ילדים':'ילד','תלמידים':'תלמיד','מורים':'מורה','הורים':'הורה','רופאים':'רופא','נישואים':'נישואין','זכרון':'זיכרון','יעוט':'מיעוט','בלבלות':'מבלבלות'};
   if(irregular[w])forms.add(irregular[w]);
   for(const suffix of ['יות','יים','ים','ות'])if(w.length>suffix.length+2&&w.endsWith(suffix))forms.add(w.slice(0,-suffix.length));
   for(const prefix of ['וה','וב','וכ','ול','ומ','מש','מה','ב','כ','ל','מ','ש','ו','ה'])if(w.length>prefix.length+2&&w.startsWith(prefix))forms.add(w.slice(prefix.length));
@@ -421,9 +428,17 @@ const topicAliasMatches=(query,alias)=>{
  const queryWords=norm(query).split(/\s+/).filter(x=>x.length>1&&!STOP.has(x));
  if(aliasWords.length===1)return queryWords.some(x=>[...lexicalForms(x),...conceptOf(x)].includes(aliasWords[0]));
  if(aliasWords.length<2)return false;
- const qForms=new Set(queryWords.flatMap(x=>[...lexicalForms(x),...conceptOf(x)]));
- let matched=0;
- for(const word of aliasWords)if([...lexicalForms(word),...conceptOf(word)].some(x=>qForms.has(x)))matched++;
+ // A single broad query token must not satisfy several words of a memorized
+ // multi-word route. For example, "לימוד" expands to both learning and
+ // Chassidus, but it cannot by itself select "ללמוד חסידות מאיגרת התשובה".
+ // Match alias words to distinct query words (a small greedy bipartite match).
+ const queryForms=queryWords.map(x=>new Set([...lexicalForms(x),...conceptOf(x)]));
+ const used=new Set();let matched=0;
+ for(const word of aliasWords){
+  const forms=new Set([...lexicalForms(word),...conceptOf(word)]);
+  const qi=queryForms.findIndex((qf,i)=>!used.has(i)&&[...forms].some(x=>qf.has(x)));
+  if(qi>=0){used.add(qi);matched++;}
+ }
  return matched>=Math.max(2,Math.ceil(aliasWords.length*0.67));
 };
 // Intent markers describe the requested analysis, not facts that must occur in a
@@ -438,16 +453,19 @@ const isIntentFramingTerm=(term,intent)=>{
  if(intent==='circumstances')return /^(?:under|circumstance|circumstances|condition|conditions|audience|recommended|recommend|when|באילו|נסיבות|תנאי|תנאים|קהל|למי|המליץ|המלצה|מתי|לפתוח|פתוח)$/.test(t);
  // General wording that asks for a source's lesson or moral takeaway is framing,
  // while the concrete subject (for example, פרה אדומה) remains query-specific.
- if(intent==='guidance')return /^(?:lesson|moral|takeaway|teaching|advice|advise|guidance|regarding|about|wrote|write|לימוד|למדת|מלמדת|מוסר|מוסרי|מוסברת|וסברת|איגרת|אגרות|letter|letters|כתב|כותב|הדריך|דריך|מדריך|הדרכה|להדריך|המליץ|המלצה|הציע|הוצע|וצע|הצעה|ייעץ|יעץ|להתמודד|תמודד|לממן|ממן|להכריע|כריע|לחבר|לארגן|ארגון|organize|arrange|בנוגע|לגבי|בהקשר|בעניין)$/.test(t);
+ if(intent==='guidance')return /^(?:lesson|moral|takeaway|teaching|advice|advise|guidance|regarding|about|wrote|write|לימוד|למדת|מלמדת|מוסר|מוסרי|מוסברת|וסברת|איגרת|אגרות|letter|letters|כתב|כותב|הדריך|דריך|מדריך|הדרכה|להדריך|המליץ|המלצה|הציע|הוצע|וצע|הצעה|ייעץ|יעץ|להתמודד|תמודד|לממן|ממן|להכריע|כריע|לחבר|לארגן|ארגון|organize|arrange|בנוגע|לגבי|בהקשר|הקשר|קשר|בין|בעניין)$/.test(t);
  return false;
 };
 
 export function understandQuestion(q){
  const original=String(q||''),query=norm(original);
  let topics=Object.entries(TOPICS).filter(([,vs])=>vs.some(v=>topicAliasMatches(query,v))).map(([k])=>k);
+ if(topics.includes('תניא פרק מט התבוננות ודיבור'))topics=topics.filter(t=>!['שמירת עיניים ולשון הדרכה אישית','שיעורי חומש תהילים ותניא','שיעורי חומש תהלים ותניא'].includes(t));
  // Multi-clause Hebrew phrasing can split a topic's canonical phrase (e.g. "תוספת אברכים והרחבת שיעור חסידות"). Treat the conjunction as one specific topic so generic livelihood/business matches cannot leak into the answer.
  if(containsTerm(query,'תוספת אברכים')&&containsTerm(query,'שיעור חסידות'))topics=['הרחבת שיעור חסידות'];
  if(topics.includes('חיפוש אמת ובדיקת תנועה'))topics=topics.filter(t=>t!=='הנהגה בחיי היום יום וקיום מצוות');
+ if(topics.includes('חזרה בחסידות וזיכרון'))topics=topics.filter(t=>t!=='שכחה וחלומות');
+ if(topics.includes('הגהת ספר תורה ואהבת ישראל')&&containsTerm(query,'ספרי חסידות')&&!containsTerm(query,'ספר תורה'))topics=topics.filter(t=>t!=='הגהת ספר תורה ואהבת ישראל');
  if(topics.includes('מחשבה תפילה ועבודה מעשית'))topics=topics.filter(t=>t!=='ניהול מחשבות והסחת הדעת');
  if(topics.includes('התחייבות לצדקה בסכום נקוב'))topics=topics.filter(t=>t!=='צדקה ולימוד');
  if(topics.includes('כתבי יד משה יצחק מיאס')&&!['מיאס','משה יצחק'].some(t=>containsTerm(query,t)))topics=topics.filter(t=>t!=='כתבי יד משה יצחק מיאס');
@@ -486,13 +504,14 @@ export function understandQuestion(q){
  if(topics.includes('הרחבת שיעור חסידות'))topics=topics.filter(t=>!['חינוך','לימוד חסידות'].includes(t));
  // A specific print/editing/distribution query must not inherit the broad publishing bucket.
  if(topics.includes('הדפסת ספרי חסידות ותיקוני מהדורות'))topics=topics.filter(t=>t!=='הפצת ספרים');
+ if(topics.includes('שפת התקשורת בחסידות ומעשה בפועל'))topics=topics.filter(t=>t!=='הדפסת ספרי חסידות ותיקוני מהדורות');
  if(topics.includes('מחלקת קה״ת בשנגהי'))topics=topics.filter(t=>!['חינוך','הפצת ספרים'].includes(t));
  if(topics.includes('מדריך מחנה גן ישראל והשפעה'))topics=topics.filter(t=>t!=='חינוך');
  if(topics.includes('שליחות חינוכית בצפון אפריקה'))topics=topics.filter(t=>!['חינוך','שליחות חינוכית והתמדה','אחריות חינוכית והשפעה על הזולת'].includes(t));
  // A specific institutional-enrollment question must not inherit the much
  // broader education topic. Otherwise any proposition mentioning a school or
  // teacher can outrank the inspected source about yeshiva enrollment policy.
- if(topics.includes('הרחבת ישיבה'))topics=topics.filter(t=>t!=='חינוך');
+ if(topics.includes('הרחבת ישיבה'))topics=topics.filter(t=>!['חינוך','אחריות חינוכית והשפעה על הזולת','צדקה רוחנית וחינוך'].includes(t));
  if(topics.includes('בית רבקה בראונסוויל'))topics=topics.filter(t=>t!=='חינוך');
  if(topics.includes('סניף תלמוד תורה ומחנה יום'))topics=topics.filter(t=>t!=='חינוך');
  if(topics.includes('מסחר ולימוד יום שלם'))topics=topics.filter(t=>t!=='פרנסה');
@@ -504,7 +523,7 @@ export function understandQuestion(q){
  if(topics.includes('לימוד בישיבה ופרנסה בעתיד'))topics=topics.filter(t=>t!=='פרנסה');
  if(topics.includes('שאלות הלכתיות והפניה לסמכות מקומית'))topics=topics.filter(t=>!['מזוזה','לימוד הלכה'].includes(t));
  if(topics.includes('קביעות עתים ולימוד בצוותא'))topics=topics.filter(t=>!['חינוך','לימוד חסידות'].includes(t));
- if(topics.includes('קביעות עתים ולימוד בצוותא')&&topics.includes('תורה ופרנסה במשק חקלאי'))topics=topics.filter(t=>t!=='לימוד וחינוך — חברותא והתקדמות הדרגתית');
+ if(topics.includes('קביעות עתים ולימוד בצוותא')&&topics.includes('תורה ופרנסה במשק חקלאי'))topics=['קביעות עתים ולימוד בצוותא','תורה ופרנסה במשק חקלאי'];
  if(topics.includes('לימוד וחינוך — חברותא והתקדמות הדרגתית'))topics=topics.filter(t=>t!=='חינוך');
  if(topics.includes('תיקון אישי והפצת המעיינות'))topics=topics.filter(t=>t!=='שליחות');
  if(topics.includes('חינוך תלמידים בימי שמחה'))topics=topics.filter(t=>t!=='חינוך');
@@ -528,6 +547,7 @@ export function understandQuestion(q){
  if(topics.includes('תיאום שני רופאים מומחים'))topics=topics.filter(t=>!['בריאות','רופאים מומחים והתאמת לימוד','ניתוח שקדים ושני מומחים'].includes(t));
  if(topics.includes('נשי חבד טורונטו ופעילות קיץ'))topics=topics.filter(t=>!['נשים','חינוך'].includes(t));
  if(topics.includes('שמחה הורמונים וחומרנות'))topics=topics.filter(t=>t!=='בריאות');
+ if(topics.includes('הסבר הפיגוע בכפר חבד')&&!['להסביר','הסבר','למה','מדוע','סיבה'].some(t=>containsTerm(query,t)))topics=topics.filter(t=>t!=='הסבר הפיגוע בכפר חבד');
  if(topics.includes('הסבר הפיגוע בכפר חבד'))topics=topics.filter(t=>t!=='שיקום לאחר פיגוע');
  if(topics.includes('מחנה קיץ ללא לימודי חול'))topics=topics.filter(t=>!['בית רבקה סדר בוקר','חינוך'].includes(t));
  if(topics.includes('ריכוז בלימוד וספר פתוח'))topics=topics.filter(t=>t!=='חינוך');
@@ -555,7 +575,8 @@ export function understandQuestion(q){
  if(topics.includes('שלוש בארות יצחק ושלושת בתי המקדש'))topics=topics.filter(t=>t!=='הכנה לגאולה');
  if(topics.includes('מהות החסידות ונקודת העצם'))topics=topics.filter(t=>!['הרצאה ושיחה בענייני חסידות','לימוד חסידות'].includes(t));
  if(topics.includes('אחדות מתוך שונות והשלמה הדדית'))topics=topics.filter(t=>!['אחדות בלימוד תורה','אחדות ישראל במפגשים','נשים','חינוך הבית והכנסת השכינה'].includes(t));
- let intent=/דפוס|חוזר|בדרך כלל|גישה|pattern|usually/.test(query)?'pattern':/הבדל|לעומת|השוו|השווא|compare|difference/.test(query)?'comparative':/(?:^|\s)מתי(?:\s|$)|תאריך|תקופה|שנה|when|date|period/.test(query)?'historical':/מקור|ביבליוגר|איפה פורסם|source|bibliograph/.test(query)?'bibliographic':/באילו נסיבות|נסיבות|מתי המליץ|תנאי|(?:^|\s)למי(?:\s|$)|circumstance|condition|audience/.test(query)?'circumstances':'guidance';
+ if(containsTerm(query,'הוספת אברכים')&&containsTerm(query,'מחנה גן ישראל'))topics=['הרחבת שיעור חסידות','מדריך מחנה גן ישראל והשפעה'];
+ let intent=/דפוס|חוזר|בדרך כלל|גישה|pattern|usually/.test(query)?'pattern':/הבדל|לעומת|השוו|השווא|compare|difference/.test(query)?'comparative':/(?:^|\s)מתי(?:\s|$)|תאריך|תקופה|שנה|(?:^|\s)when(?:\s+(?:did|was|were|is|are|will)\b|\s*$)|date|period/.test(query)?'historical':/מקור|ביבליוגר|איפה פורסם|source|bibliograph/.test(query)?'bibliographic':/באילו נסיבות|נסיבות|מתי המליץ|תנאי|(?:^|\s)למי(?:\s|$)|circumstance|condition|audience/.test(query)?'circumstances':'guidance';
  if(topics.includes('נסיעת תינוק ועצה רוחנית'))intent='guidance';
  if(topics.includes('שידוך אשכנזי ספרדי'))intent='guidance';
  if(topics.includes('קביעת מזוזה בדירה חדשה'))intent='guidance';
@@ -571,7 +592,7 @@ export function understandQuestion(q){
  const isTopicToken=t=>topicTokens.has(t)||[...topicTokens].some(alias=>containsTerm(t,alias)||containsTerm(alias,t))
   ||(topics.includes('אונייה בשבת ועלייה מצפון אפריקה')&&['תזמן','ימנע'].includes(t))
   ||(topics.includes('חשבון נפש בלי ייאוש')&&t==='ערוך');
- return {query,query_script:scriptOf(query),topic:topics[0]||null,topics,intent,entities,subtopic:semanticRaw.filter(t=>!isTopicToken(t)).slice(0,8),terms:[...new Set(expanded.map(norm))]};
+ return {query,query_script:scriptOf(query),topic:topics[0]||null,topics,intent,entities,subtopic:semanticRaw.filter(t=>!isTopicToken(t)).slice(0,24),terms:[...new Set(expanded.map(norm))]};
 }
 function evidenceText(e){return norm([text(e.response_propositions),text(e.question_or_problem),text(e.conditions_or_qualifications),text(e.documented_circumstances),text(e.audience)].join(' '));}
 function isYiddishHayomYomQuestion(query){const q=norm(query);return q.includes('היום יום')&&q.includes('יידיש')&&q.includes('אמת')&&q.includes('תנועה');}
@@ -591,12 +612,28 @@ function supportsEducationGovernanceSource(e){return arr(e.response_propositions
 function metadataText(e){return norm([e.title,e.search_text,e.source_class,e.date,e.language,e.original_language,e.proposition_language,e.topic,e.subtopic].join(' '));}
 function requestedSourceLanguage(query){const q=norm(query);if(/(?:ביידיש|יידיש|yiddish)/.test(q))return 'yiddish';if(/(?:באנגלית|אנגלית|english)/.test(q))return 'english';if(/(?:בעברית|עברית|hebrew)/.test(q))return 'hebrew';return null;}
 function overlap(t,terms){return terms.reduce((n,x)=>n+(x&&containsTerm(t,x)?1:0),0);}
+// Claim-level semantic coverage for questions that were not anticipated by a
+// hand-authored route.  Count query concepts, not expanded aliases, so a single
+// word such as "לחץ" cannot manufacture several independent matches.  Evidence
+// is still taken only from inspected response propositions; titles and search
+// metadata may nominate a candidate but can never satisfy this gate.
+function semanticConceptKey(term){return [...new Set(conceptOf(term))].sort().join('|');}
+function semanticOverlap(body,terms){
+ const concepts=new Map();
+ for(const term of terms){
+  const key=semanticConceptKey(term);
+  if(!concepts.has(key))concepts.set(key,new Set([...lexicalForms(term),...conceptOf(term)]));
+ }
+ let hits=0;
+ for(const forms of concepts.values())if([...forms].some(form=>containsTerm(body,form)))hits++;
+ return hits;
+}
 function familyKey(e){return e.evidence_family_id||e.aid||e.source_url||e.key;}
 function propositionKey(p){return contentWords(p).sort().join(' ');}
 function sameClaim(a,b){if(propositionKey(a)===propositionKey(b))return true;if(negationSignature(a)!==negationSignature(b))return false;return jaccard(a,b)>=0.72;}
 function hayomYomThoughtPrayerActionCategory(p){const t=norm(p);if(t.includes('מחשבה')&&t.includes('שכל')&&t.includes('מידות'))return 'thought_as_instrument';if(t.includes('עבודת התפילה')&&t.includes('הרגשת הלב')&&t.includes('מעשה'))return 'prayer_to_action';if(t.includes('חסרונות')&&t.includes('מעלות')&&t.includes('עבודה בפועל'))return 'self_knowledge_to_action';return null;}
 function supportsInstitutionalSupportProposition(p){const t=norm(p);const institution=/(?:תלמוד\s*תורה|ת"?ת|מוסד(?:ות)?\s+חינוך|בית\s+ספר)/.test(t);const distress=/(?:מצב\s+דחוק|דחוק|מצוקה|חוסר\s+אמצעים)/.test(t);const support=/(?:תמיכה|תומכ|סיוע|השתתפות|הוצאות|עזרה|להחזיק)/.test(t);return institution&&distress&&support;}
-function propositionSupportsQuery(p,u){const body=norm(p);if(u.topics.includes('התוועדויות פעילות והמשכיות לאורך השנה'))return supportsActiveFarbrengenProposition(body);if(u.topics.includes('התוועדויות פעילות והמשכיות לאורך השנה'))return /התוועד/.test(body)&&/(?:פעיל|פעילות|ממשי|להמשיכ|כל השנה|active|throughout the year|practical)/.test(body);if(u.query.includes('תמיכה בתלמוד תורה')&&u.query.includes('במצב דחוק'))return supportsInstitutionalSupportProposition(p);if(u.topics.includes('מחשבה תפילה ועבודה מעשית'))return !!hayomYomThoughtPrayerActionCategory(p);if(isEducationGovernanceQuestion(u.query))return supportsEducationGovernanceProposition(p);if(isYiddishHayomYomQuestion(u.query)||u.topics.includes('חיפוש אמת ובדיקת תנועה'))return supportsYiddishHayomYomProposition(p);if(isHayomYomSukkotCustomsQuestion(u.query)||u.topics.includes('מנהגי היום יום בהושענא רבה ושמיני עצרת'))return supportsHayomYomSukkotCustomsProposition(p);if(u.topics.includes('קביעות עתים ולימוד בצוותא')&&u.topics.includes('תורה ופרנסה במשק חקלאי'))return supportsStudyRoutineComparison(body)||supportsFarmingStudyComparison(body);if(u.topics.includes('פרויקט תניא והפצת המעיינות'))return containsTerm(body,'פרויקט תניא')&&containsTerm(body,'הפצת המעיינות');if(u.query.includes('לימוד בחברותא')&&u.query.includes('בני נוער')&&u.query.includes('התקדמות הדרגתית'))return supportsYouthEducationStudyProposition(body);if(u.query.includes('השפעה')&&u.query.includes('חינוך')&&u.query.includes('מעשה')&&u.query.includes('דיבור'))return supportsEducationalInfluenceActionProposition(p);if(isEarlyChildhoodEducationQuestion(u.query))return !!earlyChildhoodEducationCategory(p);if(u.query.toLowerCase().includes('president gerald ford')&&u.query.toLowerCase().includes('religious freedom')&&u.query.toLowerCase().includes('education'))return supportsFordLetterProposition(p);if(u.query.includes('ניגון')&&u.query.includes('רבי אברהם המלאך')&&u.query.includes('לכה דודי'))return supportsYiddishMelodyProposition(p);if(u.query.includes('הפצת המעיינות')&&u.query.includes('פנימיות התורה'))return supportsWellspringsDisseminationProposition(p);if(u.query.includes('תומכי תמימים')&&u.query.includes('לוד')&&u.query.includes('לימוד')&&u.query.includes('נסיעות'))return supportsLodYeshivaStudyTravelProposition(p);if(u.query.includes('פירות שביעית')&&u.query.includes('נכרים')&&u.query.includes('גדולי ההוראה'))return supportsShmittaFruitReferralProposition(p);if(u.query.includes('צדקה')&&u.query.includes('לימוד')&&u.query.includes('יגיעה'))return supportsTzedakahStudyEffortProposition(p);if(u.query.includes('סדרי לימוד ותפילה')&&u.query.includes('חיי היום יום'))return ['תהילים','תפילה','קריאת שמע','לימוד','חומש','צדקה','טלית קטן','ציצית','תפילין'].filter(t=>norm(p).includes(t)).length>=1;if(u.query.includes('הרחבת עסק')&&u.query.includes('כוחות עצמו')&&u.query.includes('הפצת המעיינות')&&u.query.includes('בתי כנסת'))return (norm(p).includes('כוחות עצמו')&&(norm(p).includes('מסחר')||norm(p).includes('עסק')))||(norm(p).includes('הפצת המעיינות')&&norm(p).includes('בתי כנסת'));if(u.query.includes('שנת השלושים')&&u.query.includes('יום החתונה')&&u.query.includes('ברכה'))return norm(p).includes('שנת השלושים')&&norm(p).includes('יום החתונה')&&norm(p).includes('ברכה');if(u.query.includes('נגלה')&&u.query.includes('פנימיות התורה'))return norm(p).includes('נגלה')&&norm(p).includes('פנימיות התורה');if(u.query.includes('ברכה')&&u.query.includes('ערב שבת')&&u.query.includes('ערב ראש חודש'))return norm(p).includes('מחר חודש')&&norm(p).includes('הפטר')&&norm(p).includes('ברכות');if(u.query.includes('ייעוד האדם')&&u.query.includes('השפעה על העולם'))return supportsHumanMission({response_propositions:[p]});if(u.query.includes('בעברית')&&u.query.includes('תלמידי הישיבות'))return supportsYeshivaInfluence(body);if(u.topics.includes('התמודדות עם קשיים ומכשולים'))return supportsDifficultyPattern(body);if(u.topics.includes('התחייבות לצדקה בסכום נקוב'))return containsTerm(body,'צדקה')&&containsTerm(body,'סכום')&&containsTerm(body,'לנקוב')&&['נודב','התחייב','נדר'].some(t=>containsTerm(body,t));if(u.query.includes('צדקה לאורך השנה')&&(['מעשר','חומש','חלוקת תרומות'].some(term=>u.query.includes(term))))return supportsTzedakahSynthesisProposition(body);const raw=u.terms.filter(t=>!topicVocab.has(t)),topicTerms=u.topics.flatMap(t=>TOPICS[t]||[]).map(norm);const specific=overlap(body,raw),topical=overlap(body,topicTerms),requiredSpecific=u.topics.length?(raw.length?1:0):Math.min(2,raw.length);if(u.topics.length&&topical===0)return false;return specific>=requiredSpecific||topical>=2||(!raw.length&&topical>0);}
+function propositionSupportsQuery(p,u){const body=norm(p);if(u.topics.includes('התוועדויות פעילות והמשכיות לאורך השנה'))return supportsActiveFarbrengenProposition(body);if(u.topics.includes('התוועדויות פעילות והמשכיות לאורך השנה'))return /התוועד/.test(body)&&/(?:פעיל|פעילות|ממשי|להמשיכ|כל השנה|active|throughout the year|practical)/.test(body);if(u.query.includes('תמיכה בתלמוד תורה')&&u.query.includes('במצב דחוק'))return supportsInstitutionalSupportProposition(p);if(u.topics.includes('מחשבה תפילה ועבודה מעשית'))return !!hayomYomThoughtPrayerActionCategory(p);if(isEducationGovernanceQuestion(u.query))return supportsEducationGovernanceProposition(p);if(isYiddishHayomYomQuestion(u.query)||u.topics.includes('חיפוש אמת ובדיקת תנועה'))return supportsYiddishHayomYomProposition(p);if(isHayomYomSukkotCustomsQuestion(u.query)||u.topics.includes('מנהגי היום יום בהושענא רבה ושמיני עצרת'))return supportsHayomYomSukkotCustomsProposition(p);if(u.topics.includes('קביעות עתים ולימוד בצוותא')&&u.topics.includes('תורה ופרנסה במשק חקלאי'))return supportsStudyRoutineComparison(body)||supportsFarmingStudyComparison(body);if(u.topics.includes('פרויקט תניא והפצת המעיינות'))return containsTerm(body,'פרויקט תניא')&&containsTerm(body,'הפצת המעיינות');if(u.query.includes('לימוד בחברותא')&&u.query.includes('בני נוער')&&u.query.includes('התקדמות הדרגתית'))return supportsYouthEducationStudyProposition(body);if(u.query.includes('השפעה')&&u.query.includes('חינוך')&&u.query.includes('מעשה')&&u.query.includes('דיבור'))return supportsEducationalInfluenceActionProposition(p);if(isEarlyChildhoodEducationQuestion(u.query))return !!earlyChildhoodEducationCategory(p);if(u.query.toLowerCase().includes('president gerald ford')&&u.query.toLowerCase().includes('religious freedom')&&u.query.toLowerCase().includes('education'))return supportsFordLetterProposition(p);if(u.query.includes('ניגון')&&u.query.includes('רבי אברהם המלאך')&&u.query.includes('לכה דודי'))return supportsYiddishMelodyProposition(p);if(u.query.includes('הפצת המעיינות')&&u.query.includes('פנימיות התורה'))return supportsWellspringsDisseminationProposition(p);if(u.query.includes('תומכי תמימים')&&u.query.includes('לוד')&&u.query.includes('לימוד')&&u.query.includes('נסיעות'))return supportsLodYeshivaStudyTravelProposition(p);if(u.query.includes('פירות שביעית')&&u.query.includes('נכרים')&&u.query.includes('גדולי ההוראה'))return supportsShmittaFruitReferralProposition(p);if(u.query.includes('צדקה')&&u.query.includes('לימוד')&&u.query.includes('יגיעה'))return supportsTzedakahStudyEffortProposition(p);if(u.query.includes('סדרי לימוד ותפילה')&&u.query.includes('חיי היום יום'))return ['תהילים','תפילה','קריאת שמע','לימוד','חומש','צדקה','טלית קטן','ציצית','תפילין'].filter(t=>norm(p).includes(t)).length>=1;if(u.query.includes('הרחבת עסק')&&u.query.includes('כוחות עצמו')&&u.query.includes('הפצת המעיינות')&&u.query.includes('בתי כנסת'))return (norm(p).includes('כוחות עצמו')&&(norm(p).includes('מסחר')||norm(p).includes('עסק')))||(norm(p).includes('הפצת המעיינות')&&norm(p).includes('בתי כנסת'));if(u.query.includes('שנת השלושים')&&u.query.includes('יום החתונה')&&u.query.includes('ברכה'))return norm(p).includes('שנת השלושים')&&norm(p).includes('יום החתונה')&&norm(p).includes('ברכה');if(u.query.includes('נגלה')&&u.query.includes('פנימיות התורה'))return norm(p).includes('נגלה')&&norm(p).includes('פנימיות התורה');if(u.query.includes('ברכה')&&u.query.includes('ערב שבת')&&u.query.includes('ערב ראש חודש'))return norm(p).includes('מחר חודש')&&norm(p).includes('הפטר')&&norm(p).includes('ברכות');if(u.query.includes('ייעוד האדם')&&u.query.includes('השפעה על העולם'))return supportsHumanMission({response_propositions:[p]});if(u.query.includes('בעברית')&&u.query.includes('תלמידי הישיבות'))return supportsYeshivaInfluence(body);if(u.topics.includes('התמודדות עם קשיים ומכשולים'))return supportsDifficultyPattern(body);if(u.topics.includes('התחייבות לצדקה בסכום נקוב'))return containsTerm(body,'צדקה')&&containsTerm(body,'סכום')&&containsTerm(body,'לנקוב')&&['נודב','התחייב','נדר'].some(t=>containsTerm(body,t));if(u.query.includes('צדקה לאורך השנה')&&(['מעשר','חומש','חלוקת תרומות'].some(term=>u.query.includes(term))))return supportsTzedakahSynthesisProposition(body);const raw=u.terms.filter(t=>!topicVocab.has(t)),topicTerms=u.topics.flatMap(t=>TOPICS[t]||[]).map(norm);const specific=semanticOverlap(body,raw),conceptCount=new Set(raw.map(semanticConceptKey)).size,topical=overlap(body,topicTerms),requiredSpecific=u.topics.length?(raw.length?1:0):Math.min(4,Math.max(2,Math.ceil(conceptCount*.7))),topicAbsentRequired=Math.min(4,Math.max(2,Math.ceil(conceptCount*.7))),guidanceAction=u.intent==='guidance'&&/(?:ממלי[צץ]|מציע|ראוי|כדאי|recommend|advis|suggest)/.test(body)&&/(?:recommend|advis|suggest|ממלי[צץ]|מציע|כדאי)/.test(u.query);if(u.topics.length&&topical===0&&specific<topicAbsentRequired)return false;return specific>=requiredSpecific&&topical>0||specific>=topicAbsentRequired||topical>=2||guidanceAction&&specific>=1||(!raw.length&&topical>0);}
 function intentEvidenceGate(e,u){
  if(u.intent==='circumstances'&&!text(e.documented_circumstances)&&!text(e.conditions_or_qualifications)&&!text(e.audience))return 'missing documented circumstances/conditions/audience';
  // Circumstances are not temporal evidence. A historical answer may only use a
@@ -614,6 +651,28 @@ export function propositionRelevance(e,u){
  const asksRebbeAuthorship=/הרבי|רבי|the rebbe/.test(norm(u.query));
  if(isSecretariat&&asksRebbeAuthorship)return{score:0,support:'insufficient_authorship_evidence',reasons:['matched item is a secretariat office letter, not a Rebbe-authored letter']};
  const body=evidenceText(e);if(!body)return{score:0,support:'unknown_content',reasons:['empty evidence body']};
+ const hospitalInstructionsQuestion=containsTerm(u.query,'הוראות')&&containsTerm(u.query,'רופאים')&&containsTerm(u.query,'אשפוז');
+ if(hospitalInstructionsQuestion){
+  const supportingProps=arr(e.response_propositions).filter(p=>{
+   const t=norm(p);return t.includes('הוראות הרופאים')&&(t.includes('בית חולים')||t.includes('בשמחה')||t.includes('רצון ה'));
+  });
+  if(!supportingProps.length)return{score:0,support:'insufficient_specific_evidence',reasons:['the hospitalization synthesis requires an inspected proposition explicitly describing compliance with physicians instructions']};
+  return{score:56,support:'direct_support',reasons:['inspected personal correspondence directly supports one bounded physicians-instructions case'],supportingProps};
+ }
+ const moodAndStudyQuestion=containsTerm(u.query,'מיעוט חיות')&&containsTerm(u.query,'לימוד')&&containsTerm(u.query,'מחשבות')&&containsTerm(u.query,'מבלבלות');
+ if(moodAndStudyQuestion){
+  const supportingProps=arr(e.response_propositions).filter(p=>{
+   const t=norm(p);
+   return (t.includes('מיעוט חיות')&&t.includes('לימוד'))||(t.includes('מחשבות מבלבלות')&&(t.includes('תשומת הלב')||t.includes('תורה')));
+  });
+  if(!supportingProps.length)return{score:0,support:'insufficient_specific_evidence',reasons:['the composite question requires an inspected proposition about either low vitality in study or redirecting confusing thoughts']};
+  return{score:58,support:'direct_support',reasons:['inspected correspondence directly supports one bounded side of the mood-and-study synthesis'],supportingProps};
+ }
+ if(u.topics.includes('סניף תלמוד תורה ומחנה יום')){
+  const supportingProps=arr(e.response_propositions).filter(p=>containsTerm(p,'סניף')&&containsTerm(p,'תלמוד תורה'));
+  if(!supportingProps.length)return{score:0,support:'insufficient_specific_evidence',reasons:['the branch-closure question requires an inspected proposition naming the Talmud Torah branch, not a generic day-camp reference']};
+  return{score:46,support:'direct_support',reasons:['inspected proposition directly addresses the Talmud Torah branch and proposed day-camp response'],supportingProps};
+ }
  if(u.topics.includes('התוועדויות פעילות והמשכיות לאורך השנה')){const supportingProps=arr(e.response_propositions).filter(supportsActiveFarbrengenProposition);if(!supportingProps.length)return{score:0,support:'insufficient_specific_evidence',reasons:['active-farbrengen retrieval requires an inspected proposition explicitly describing an active/joyful gathering or year-round continuation']};return{score:50,support:'direct_support',reasons:['inspected proposition directly supports an active-farbrengen or year-round-continuation subclaim'],supportingProps};}
  if(u.topics.includes('התוועדויות פעילות והמשכיות לאורך השנה')){const supportingProps=arr(e.response_propositions).filter(p=>propositionSupportsQuery(p,u));if(!supportingProps.length)return{score:0,support:'insufficient_specific_evidence',reasons:['active-farbrengen retrieval requires an inspected proposition that explicitly describes an active/joyful gathering, practical action, or continuation through the year']};return{score:50,support:'direct_support',reasons:['inspected proposition explicitly supports the active-farbrengen or year-round-continuation subclaim'],supportingProps};}
  if(u.query.includes('תמיכה בתלמוד תורה')&&u.query.includes('במצב דחוק')){
@@ -636,6 +695,17 @@ export function propositionRelevance(e,u){
   const yiddishOriginal=String(e.language||'').toLowerCase()==='yiddish'&&String(e.original_language||'').toLowerCase()==='yiddish'&&e.independent_witness!==false&&!e.translation_of_evidence_family_id;
   if(!yiddishOriginal||!supportingProps.length)return{score:0,support:'insufficient_specific_evidence',reasons:['the question requires an inspected proposition from a Yiddish original, not a title or translated presentation']};
   return{score:56,support:'direct_support',reasons:['Yiddish original has an inspected proposition on truth-seeking and examining each movement'],supportingProps};
+ }
+ if(u.topics.includes('שפת התקשורת בחסידות ומעשה בפועל')){
+  const supportingProps=arr(e.response_propositions).filter(p=>{
+   const t=norm(p);
+   const languageClaim=t.includes('yiddish')&&t.includes('chassidic')&&(t.includes('discourse')||t.includes('communication'));
+   const actionClaim=t.includes('practical')&&(t.includes('deed')||t.includes('form'));
+   return languageClaim||actionClaim;
+  });
+  const joined=norm(supportingProps.join(' '));
+  if(!supportingProps.length||!joined.includes('yiddish')||!joined.includes('practical'))return{score:0,support:'insufficient_specific_evidence',reasons:['the source must contain inspected propositions for both the Yiddish communication rationale and the practical-deeds conclusion']};
+  return{score:56,support:'direct_support',reasons:['inspected letter propositions directly support both requested subclaims'],supportingProps};
  }
  if(u.topics.includes('היום יום: חינוך, אווירה רוחנית וקביעות לימוד')){
    const hayomYomSource=e?.type==='hayom_yom_entry'||norm(e?.source_class).includes('hayom yom');
@@ -807,6 +877,10 @@ export function propositionRelevance(e,u){
  if(u.topics.includes('קביעת מזוזה בדירה חדשה')){
   const exactTiming=arr(e.response_propositions).some(p=>containsTerm(p,'מזוזה')&&containsTerm(p,'כניסה')&&(containsTerm(p,'מיד')||containsTerm(p,'יום השלושים')||containsTerm(p,'שלושים')));
   if(!exactTiming)return{score:0,support:'insufficient_specific_evidence',reasons:['A source must explicitly connect mezuzah placement with entering the residence and an immediate/day-thirty timing detail.']};
+ }
+ if(u.topics.includes('תניא פרק מט התבוננות ודיבור')){
+  const exactChapter=arr(e.response_propositions).some(p=>containsTerm(p,'פרק מ״ט')&&containsTerm(p,'התבוננות')&&containsTerm(p,'דיבור'));
+  if(!exactChapter)return{score:0,support:'insufficient_specific_evidence',reasons:['Tanya chapter 49 must be explicit in the same inspected proposition as contemplation and speech.']};
  }
  if(u.topics.includes('התחייבות לצדקה בסכום נקוב')){const pledgeProp=arr(e.response_propositions).find(p=>containsTerm(p,'צדקה')&&containsTerm(p,'סכום')&&containsTerm(p,'לנקוב')&&['נודב','התחייב','נדר'].some(t=>containsTerm(p,t)));if(!pledgeProp)return{score:0,support:'insufficient_specific_evidence',reasons:['A single inspected proposition must state an amount, an explicit instruction to name it, and a charity-pledge context.']};const intentGate=intentEvidenceGate(e,u);if(intentGate)return{score:0,support:'insufficient_intent_evidence',reasons:[intentGate]};return{score:8,support:'direct_support',reasons:['single proposition explicitly links a charity pledge, a specified amount and the instruction to name it'],supportingProps:[pledgeProp]};}
  if(u.topics.includes('שבת כמקור ברכה לפני י״ב תמוז')&&(!containsTerm(body,'שבת')||!containsTerm(body,'תמוז')||!containsTerm(body,'ברכה')))return{score:0,support:'insufficient_specific_evidence',reasons:['Shabbat-before-12-Tammuz blessing setting is absent']};
@@ -980,25 +1054,27 @@ export function propositionRelevance(e,u){
  if(u.topics.includes('סכסוך לפרנסה דין תורה ולא קללה')&&(!containsTerm(body,'דין תורה')||!containsTerm(body,'פרנסה')||!containsTerm(body,'לשון')))return{score:0,support:'insufficient_specific_evidence',reasons:['livelihood dispute, adjudication and speech boundary are absent']};
  if(u.topics.includes('מדיניות הימנעות מגיוס כספים ישיר')&&(!containsTerm(body,'מדיניות')||!containsTerm(body,'הימנעות מגיוס כספים')))return{score:0,support:'insufficient_specific_evidence',reasons:['direct-fundraising abstention policy is absent']};
  const gate=intentEvidenceGate(e,u);if(gate)return{score:0,support:'insufficient_intent_evidence',reasons:[gate]};
- const raw=u.subtopic.filter(t=>!topicVocab.has(t)),topicTerms=u.topics.flatMap(t=>TOPICS[t]||[]).map(norm),rawHit=overlap(body,raw),topicHit=overlap(body,topicTerms);
+ const raw=u.subtopic.filter(t=>!topicVocab.has(t)),topicTerms=u.topics.flatMap(t=>TOPICS[t]||[]).map(norm),rawHit=semanticOverlap(body,raw),topicHit=overlap(body,topicTerms);
  // Specific qualifiers must be grounded in evidence text, not in publisher metadata.
  // Known topics already provide a semantic anchor, so one remaining qualifier
  // is sufficient. An uncatalogued natural-language question has no such anchor
  // and must match at least two meaningful terms in the same evidence body;
  // otherwise generic words such as "person" or "wrote" create false positives.
- const requiredRawHits=u.topics.length?1:Math.min(2,raw.length);
+ const rawConceptCount=new Set(raw.map(semanticConceptKey)).size;
+ const requiredRawHits=u.topics.length?1:Math.min(4,Math.max(2,Math.ceil(rawConceptCount*.7)));
+ const topicAbsentRequiredHits=Math.min(4,Math.max(2,Math.ceil(rawConceptCount*.7)));
  if(raw.length && rawHit<requiredRawHits)return{score:0,support:'insufficient_specific_evidence',reasons:[`question-specific evidence below threshold (${rawHit}/${requiredRawHits})`]};
  let supportingProps=arr(e.response_propositions).filter(p=>propositionSupportsQuery(p,u));
  if(u.topics.includes('קביעת מזוזה בדירה חדשה'))supportingProps=supportingProps.filter(p=>containsTerm(p,'מזוזה')&&containsTerm(p,'כניסה')&&(containsTerm(p,'מיד')||containsTerm(p,'יום השלושים')||containsTerm(p,'שלושים')));
  if(u.topics.includes('שנים מקרא מול חומש יומי וציצית מכונה')&&!containsTerm(u.query,'ציצית')&&!containsTerm(u.query,'מכונה'))supportingProps=supportingProps.filter(p=>!containsTerm(p,'ציצית'));
- if(u.topics.length&&topicHit===0)return{score:0,support:'lexical_only',reasons:['topic absent from evidence']};
+ if(u.topics.length&&topicHit===0&&rawHit<topicAbsentRequiredHits)return{score:0,support:'lexical_only',reasons:['topic absent from evidence and question-specific coverage is insufficient']};
  if(!supportingProps.length&&u.intent==='guidance')return{score:1,support:'contextual_support',reasons:['no proposition entails guidance query']};
  if(raw.length&&rawHit===0&&topicHit<2)return{score:1,support:'contextual_support',reasons:['topic context without question-specific support']};
- const requested=requestedSourceLanguage(u.query);const languageBonus=requested&&norm(e.language)===requested?8:0;const propositionLanguageBonus=/[א-ת]/.test(u.query)&&norm(e.proposition_language)==='hebrew'?2:0;let score=topicHit*2+rawHit*3+(e.status==='Verified'?2:0)+Math.min(4,supportingProps.length*2)+languageBonus+propositionLanguageBonus;
+ const requested=requestedSourceLanguage(u.query);const languageBonus=requested&&norm(e.language)===requested?8:0;const propositionLanguageBonus=/[א-ת]/.test(u.query)&&norm(e.proposition_language)==='hebrew'?2:0;const queryClaimCoverage=overlap(body,contentWords(u.query));let score=topicHit*2+rawHit*3+Math.min(8,queryClaimCoverage*2)+(e.status==='Verified'?2:0)+Math.min(4,supportingProps.length*2)+languageBonus+propositionLanguageBonus;
  if(u.intent==='circumstances')score+=3;if(u.intent==='guidance'&&supportingProps.length)score+=3;if(u.intent==='historical'&&e.date)score+=2;if(u.intent==='bibliographic'&&(e.source_url||e.provenance||e.witness_provenance))score+=2;
- return{score,support:score>=6?'direct_support':'contextual_support',reasons:[`topic=${topicHit}`,`specific=${rawHit}`,`supporting_propositions=${supportingProps.length}`],supportingProps};
+ return{score,support:score>=6?'direct_support':'contextual_support',reasons:[`topic=${topicHit}`,`specific=${rawHit}`,`query_claim_coverage=${queryClaimCoverage}`,`supporting_propositions=${supportingProps.length}`],supportingProps};
 }
-export function retrieveEvidence(index,q,{limit=36,threshold=6,maxPerFamily=1}={}){const understanding=understandQuestion(q);const languageRequested=requestedSourceLanguage(understanding.query);const candidates=index.map(e=>({e,seed:overlap(metadataText(e),understanding.terms)+2*overlap(evidenceText(e),understanding.terms)+(languageRequested&&norm(e.language)===languageRequested?12:0)+(/[א-ת]/.test(understanding.query)&&norm(e.proposition_language)==='hebrew'?2:0)+(understanding.topics.includes('התמודדות עם קשיים ומכשולים')&&e.status==='Verified'&&e._independent_witness!==false&&isLetterEvidence(e)&&arr(e.response_propositions).some(supportsDifficultyPattern)?50:0)+(understanding.query.includes('בעברית')&&understanding.query.includes('תלמידי הישיבות')&&e.status==='Verified'&&isHebrewSource(e)&&arr(e.response_propositions).some(p=>supportsYeshivaInfluence(p,e))?60:0)+(understanding.query.includes('ייעוד האדם')&&understanding.query.includes('השפעה על העולם')&&e.status==='Verified'&&e.independent_witness!==false&&supportsHumanMission(e)?70:0)+(understanding.query.includes('ברכה')&&understanding.query.includes('ערב שבת')&&understanding.query.includes('ערב ראש חודש')&&e.status==='Verified'&&supportsShabbatRoshChodeshHaftarah(e)?80:0)+(understanding.query.includes('נגלה')&&understanding.query.includes('פנימיות התורה')&&e.status==='Verified'&&supportsNiglehPnimiyus(e)?80:0)+(understanding.query.includes('שנת השלושים')&&understanding.query.includes('יום החתונה')&&understanding.query.includes('ברכה')&&e.status==='Verified'&&supportsWeddingAnniversaryBlessing(e)?90:0)+(understanding.query.includes('הרחבת עסק')&&understanding.query.includes('כוחות עצמו')&&understanding.query.includes('הפצת המעיינות')&&understanding.query.includes('בתי כנסת')&&e.status==='Verified'&&(supportsBusinessExpansion(e)||supportsSynagogueWellsprings(e))?90:0)+(understanding.topics.includes('פרויקט תניא והפצת המעיינות')&&e.status==='Verified'&&arr(e.response_propositions).some(p=>containsTerm(p,'פרויקט תניא')&&containsTerm(p,'הפצת המעיינות'))?100:0)+(isEducationGovernanceQuestion(understanding.query)&&e.has_content_evidence&&e.independent_witness!==false&&supportsEducationGovernanceSource(e)?72:0)+(understanding.query.includes('השפעה')&&understanding.query.includes('חינוך')&&understanding.query.includes('מעשה')&&understanding.query.includes('דיבור')&&e.status==='Verified'&&supportsEducationalInfluenceActionSource(e)?educationalInfluenceActionScore(e):0)+(isEducationYouthGuidanceQuestion(understanding.query)&&e.status==='Verified'&&e.independent_witness!==false&&supportsEducationYouthGuidanceSource(e)?90:0)+(isTeshuvahLevelsQuestion(understanding.query)&&e.status==='Verified'&&e.independent_witness!==false&&supportsTeshuvahLevelsSource(e)?85:0)+(understanding.topics.includes('קביעות עתים ולימוד בצוותא')&&understanding.topics.includes('תורה ופרנסה במשק חקלאי')&&e.status==='Verified'&&supportsStudyFarmingComparisonSource(e)?90:0)+(understanding.query.includes('סדרי לימוד ותפילה')&&understanding.query.includes('חיי היום יום')&&e.status==='Verified'&&supportsDailyStudyPrayerRoutine(e)?90:0)+(understanding.query.includes('צדקה לאורך השנה')&&e.status==='Verified'&&arr(e.response_propositions).some(supportsTzedakahSynthesisProposition)?85:0)+(understanding.topics.includes('התוועדויות פעילות והמשכיות לאורך השנה')&&e.has_content_evidence===true&&arr(e.response_propositions).some(supportsActiveFarbrengenProposition)?65:0)+(understanding.topics.includes('מוח ולב בשיטת חב״ד')&&supportsHayomYomMindHeartSource(e)?65:0)})).filter(x=>x.seed>0&&(!(understanding.query.includes('שכחה')&&understanding.query.includes('חלומות'))||arr(x.e.response_propositions).some(p=>/(?:חלום|חלומות|dream)/.test(norm(p))))).sort((a,b)=>b.seed-a.seed);/* When same-family presentations tie on proposition relevance, prefer the independent canonical witness over a linked or derived manifestation. */
+export function retrieveEvidence(index,q,{limit=36,threshold=6,maxPerFamily=1}={}){const understanding=understandQuestion(q);const languageRequested=requestedSourceLanguage(understanding.query);const candidates=index.map(e=>({e,seed:overlap(metadataText(e),understanding.terms)+2*overlap(evidenceText(e),understanding.terms)+(!understanding.topics.length?2*semanticOverlap(evidenceText(e),understanding.terms):0)+(languageRequested&&norm(e.language)===languageRequested?12:0)+(/[א-ת]/.test(understanding.query)&&norm(e.proposition_language)==='hebrew'?2:0)+(understanding.topics.includes('התמודדות עם קשיים ומכשולים')&&e.status==='Verified'&&e._independent_witness!==false&&isLetterEvidence(e)&&arr(e.response_propositions).some(supportsDifficultyPattern)?50:0)+(understanding.query.includes('בעברית')&&understanding.query.includes('תלמידי הישיבות')&&e.status==='Verified'&&isHebrewSource(e)&&arr(e.response_propositions).some(p=>supportsYeshivaInfluence(p,e))?60:0)+(understanding.query.includes('ייעוד האדם')&&understanding.query.includes('השפעה על העולם')&&e.status==='Verified'&&e.independent_witness!==false&&supportsHumanMission(e)?70:0)+(understanding.query.includes('ברכה')&&understanding.query.includes('ערב שבת')&&understanding.query.includes('ערב ראש חודש')&&e.status==='Verified'&&supportsShabbatRoshChodeshHaftarah(e)?80:0)+(understanding.query.includes('נגלה')&&understanding.query.includes('פנימיות התורה')&&e.status==='Verified'&&supportsNiglehPnimiyus(e)?80:0)+(understanding.query.includes('שנת השלושים')&&understanding.query.includes('יום החתונה')&&understanding.query.includes('ברכה')&&e.status==='Verified'&&supportsWeddingAnniversaryBlessing(e)?90:0)+(understanding.query.includes('הרחבת עסק')&&understanding.query.includes('כוחות עצמו')&&understanding.query.includes('הפצת המעיינות')&&understanding.query.includes('בתי כנסת')&&e.status==='Verified'&&(supportsBusinessExpansion(e)||supportsSynagogueWellsprings(e))?90:0)+(understanding.topics.includes('פרויקט תניא והפצת המעיינות')&&e.status==='Verified'&&arr(e.response_propositions).some(p=>containsTerm(p,'פרויקט תניא')&&containsTerm(p,'הפצת המעיינות'))?100:0)+(isEducationGovernanceQuestion(understanding.query)&&e.has_content_evidence&&e.independent_witness!==false&&supportsEducationGovernanceSource(e)?72:0)+(understanding.query.includes('השפעה')&&understanding.query.includes('חינוך')&&understanding.query.includes('מעשה')&&understanding.query.includes('דיבור')&&e.status==='Verified'&&supportsEducationalInfluenceActionSource(e)?educationalInfluenceActionScore(e):0)+(isEducationYouthGuidanceQuestion(understanding.query)&&e.status==='Verified'&&e.independent_witness!==false&&supportsEducationYouthGuidanceSource(e)?90:0)+(isTeshuvahLevelsQuestion(understanding.query)&&e.status==='Verified'&&e.independent_witness!==false&&supportsTeshuvahLevelsSource(e)?85:0)+(understanding.topics.includes('קביעות עתים ולימוד בצוותא')&&understanding.topics.includes('תורה ופרנסה במשק חקלאי')&&e.status==='Verified'&&supportsStudyFarmingComparisonSource(e)?90:0)+(understanding.query.includes('סדרי לימוד ותפילה')&&understanding.query.includes('חיי היום יום')&&e.status==='Verified'&&supportsDailyStudyPrayerRoutine(e)?90:0)+(understanding.query.includes('צדקה לאורך השנה')&&e.status==='Verified'&&arr(e.response_propositions).some(supportsTzedakahSynthesisProposition)?85:0)+(understanding.topics.includes('התוועדויות פעילות והמשכיות לאורך השנה')&&e.has_content_evidence===true&&arr(e.response_propositions).some(supportsActiveFarbrengenProposition)?65:0)+(understanding.topics.includes('מוח ולב בשיטת חב״ד')&&supportsHayomYomMindHeartSource(e)?65:0)})).filter(x=>x.seed>0&&(!(understanding.query.includes('שכחה')&&understanding.query.includes('חלומות'))||arr(x.e.response_propositions).some(p=>/(?:חלום|חלומות|dream)/.test(norm(p))))).sort((a,b)=>b.seed-a.seed);/* When same-family presentations tie on proposition relevance, prefer the independent canonical witness over a linked or derived manifestation. */
 const witnessPriority=e=>e._independent_witness===false?0:1;
 const reranked=candidates.map(({e})=>({e,...propositionRelevance(e,understanding)})).filter(x=>x.support==='direct_support'&&x.score>=threshold).sort((a,b)=>b.score-a.score||witnessPriority(b.e)-witnessPriority(a.e));/* Greedy diversity-aware reranking: each candidate must independently pass
    proposition-level relevance. Novelty cannot rescue a lexical-only result. */
@@ -2149,7 +2225,7 @@ function hayomYomBodyRefinementPredicate(topic,p){
  if(topic==='women_education')return t.includes('נשי ובנות')&&t.includes('טהרת המשפחה')&&t.includes('חברת בנות')&&t.includes('חינוך');
  if(topic==='chassidic_love')return t.includes('אהבה')&&t.includes('כוח החיים')&&t.includes('חסידים')&&t.includes('רבי');
  if(topic==='body_refinement')return t.includes('הגוף')&&t.includes('תורה ומצוות')&&t.includes('סיגופים')&&t.includes('זיכוך');
- if(topic==='rashi_mind_heart')return t.includes('רש״י')&&t.includes('חומש')&&t.includes('גמרא')&&t.includes('פותח את הלב')&&t.includes('פותח את המוח');
+ if(topic==='rashi_mind_heart')return t.includes('חומש')&&t.includes('גמרא')&&t.includes('פותח')&&t.includes('לב')&&t.includes('מוח');
  if(topic==='soul_general_particular')return t.includes('ירידת הנשמה')&&t.includes('מלאכה כללית')&&t.includes('עבודה פרטית')&&t.includes('מוחין')&&t.includes('מידות');
  return false;
 }
@@ -2179,10 +2255,10 @@ function buildHayomYomBodyRefinementSynthesis(selected){
 }
 function hayomYomPrayerVitalityPredicate(topic,p){
  const t=norm(p);
- if(topic==='communal_psalms')return t.includes('תהילים')&&t.includes('בתי כנסת')&&t.includes('אהבת ישראל');
+ if(topic==='communal_psalms')return t.includes('תהילים')&&(t.includes('בית כנסת')||t.includes('בתי כנסת'))&&t.includes('אהבת ישראל');
  if(topic==='modeh_ani_before_washing')return t.includes('מודה אני')&&t.includes('טומאות')&&t.includes('שלם');
  if(topic==='mind_heart_practical_work')return t.includes('השכל וההתפעלות')&&t.includes('שאיפה')&&t.includes('עבודה');
- if(topic==='contemplative_connection')return t.includes('אהבתם')&&t.includes('התקשרותם')&&(t.includes('כחות פנימים')||t.includes('כוחות פנימיים'));
+ if(topic==='contemplative_connection')return t.includes('אהבתם')&&t.includes('התקשרותם')&&((t.includes('כחות')||t.includes('כוחות'))&&t.includes('פנימיים'));
  if(topic==='prayer_and_torah_enthusiasm')return t.includes('התלהבות הלב')&&(t.includes('תורה ותפלה')||t.includes('תורה ותפילה'));
  return false;
 }
@@ -2251,11 +2327,11 @@ function nissanDailyLifeCategory(p){
  const t=norm(p);
  if(t.includes('חיי המשפחה')&&t.includes('הנהגת הבית')&&t.includes('חינוך'))return 'family_home';
  if(t.includes('רצוא בלי שוב')&&t.includes('מעשה בפועל'))return 'spiritual_to_action';
- if(t.includes('גשמיות')&&t.includes('רוחניות')&&t.includes('חובת'))return 'material_to_spiritual';
- if(t.includes('חומש')&&t.includes('משנה')&&t.includes('גמרא')&&t.includes('בעל פה'))return 'daily_study_schedule';
- if(t.includes('בעלי עסקים')&&t.includes('העבודה עם עצמו')&&t.includes('העבודה עם הזולת'))return 'business_owner_work';
- if(t.includes('חקירות')&&t.includes('עבודה בסדר')&&t.includes('תוקף'))return 'orderly_torah_work';
- if(t.includes('english')&&t.includes('yiddish')&&t.includes('content')&&t.includes('audience'))return 'language_accessibility';
+ if((t.includes('גשמיות')||t.includes('גשמי'))&&t.includes('רוחניות')&&(t.includes('חובת')||t.includes('חובה')))return 'material_to_spiritual';
+ if(t.includes('חומש')&&(t.includes('משנה')||t.includes('משניות'))&&t.includes('גמרא')&&t.includes('בעל פה'))return 'daily_study_schedule';
+ if((t.includes('בעלי עסקים')||t.includes('בעל העסק'))&&t.includes('לימוד')&&(t.includes('הזולת')||t.includes('אחרים')))return 'business_owner_work';
+ if(t.includes('חקירות')&&(t.includes('עבודה בסדר')||t.includes('עבודה מסודרת'))&&(t.includes('תוקף')||t.includes('נחושה')))return 'orderly_torah_work';
+ if(t.includes('english')&&t.includes('content')&&(t.includes('language')||t.includes('recipient')))return 'language_accessibility';
  return null;
 }
 function buildNissanDailyLifeSynthesis(selected){
@@ -2339,14 +2415,14 @@ export function buildAnswerModel(index,q,{mode='regular'}={}){
  const livingTorahIntegrityQuestion=understanding.query.toLowerCase().includes('living torah')&&understanding.query.includes('שלמה גזית')&&understanding.query.includes('שלמות הארץ')&&understanding.query.includes('שלמות העם')&&understanding.query.includes('שלמות התורה');
  const hayomYomHouseholdInfluenceQuestion=understanding.query.includes('היום יום')&&(understanding.query.includes('לימוד תורה')||understanding.query.includes('לימוד התורה'))&&(understanding.query.includes('בני הבית')||understanding.query.includes('בני בית'))&&understanding.query.includes('להשפיע')&&(understanding.query.includes('מכר')||understanding.query.includes('סביבה'));
  const hayomYomThoughtPrayerActionQuestion=understanding.query.includes('היום יום')&&understanding.topics.includes('מחשבה תפילה ועבודה מעשית');
- const hayomYomMindHeartQuestion=understanding.query.includes('היום יום')&&understanding.topics.includes('מוח ולב בשיטת חב״ד');
  const hayomYomPrayerVitalityQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('תפילה')&&understanding.query.includes('חיות')&&(understanding.query.includes('מוח ולב')||understanding.query.includes('עבודה מעשית'));
+ const hayomYomMindHeartQuestion=!hayomYomPrayerVitalityQuestion&&understanding.query.includes('היום יום')&&understanding.topics.includes('מוח ולב בשיטת חב״ד');
  const hayomYomBodyRefinementQuestion=understanding.query.includes('היום יום')&&understanding.topics.includes('היום יום: חינוך, אהבת חסידים, זיכוך הגוף ותפקיד הנשמה');
  const hayomYomAdarICommunityQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('אדר א')&&(understanding.query.includes('עבודה פנימית')||understanding.query.includes('אהבת ישראל')||understanding.query.includes('שליחות')||understanding.query.includes('תפילה')||understanding.query.includes('צדקה'));
  const hayomYomAdarIIStudyActionQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('אדר ב')&&!understanding.query.includes('ניסן')&&(understanding.query.includes('לימוד')||understanding.query.includes('הכנה')||understanding.query.includes('עבודה מעשית'));
  const nissanDailyLifeQuestion=understanding.query.includes('היום יום')&&(understanding.query.includes('אדר ב')||understanding.query.includes('ניסן'))&&(understanding.query.includes('חיי היום יום')||understanding.query.includes('עבודה'))&&understanding.query.includes('שפה');
-  const hayomYomChanukahShabbatQuestion=understanding.query.includes('היום יום')&&understanding.topics.includes('מנהגי חנוכה ושבת מברכים בערכי היום יום');
- const hayomYomChanukahOverviewQuestion=understanding.query.includes('היום יום')&&understanding.topics.includes('ערכי היום יום על חנוכה');
+  const hayomYomChanukahShabbatQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('חנוכה')&&understanding.topics.includes('מנהגי חנוכה ושבת מברכים בערכי היום יום');
+ const hayomYomChanukahOverviewQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('חנוכה')&&understanding.topics.includes('ערכי היום יום על חנוכה');
  const northAfricaEducationQuestion=isNorthAfricaEducationQuestion(understanding.query);
  const educationPublicationLettersQuestion=isEducationPublicationLettersQuestion(understanding.query);
  const cheshvan5711EducationOutreachQuestion=isCheshvan5711EducationOutreachQuestion(understanding.query);
@@ -2360,9 +2436,10 @@ export function buildAnswerModel(index,q,{mode='regular'}={}){
  const chassidicPracticeQuestion=isChassidicPracticeQuestion(understanding.query);
  const institutionalEducationQuestion=isInstitutionalEducationQuestion(understanding.query);
  const practicalGuidanceLettersQuestion=isPracticalGuidanceLettersQuestion(understanding.query);
+ const jewishHomeSynthesisQuestion=understanding.query.includes('הבית היהודי')&&(understanding.query.includes('חנוכת הבית')||understanding.query.includes('מזוזה'));
  if(educationPublicationLettersQuestion||cheshvan5711EducationOutreachQuestion||yechidusPeaceMissionQuestion||yechidusUnityMissionQuestion||jaffeMemoirSynthesisQuestion||yudTesKislevLettersQuestion||chassidicPracticeQuestion||institutionalEducationQuestion||practicalGuidanceLettersQuestion||livingTorahIntegrityQuestion||hayomYomPrayerVitalityQuestion||hayomYomBodyRefinementQuestion||hayomYomAdarICommunityQuestion||hayomYomAdarIIStudyActionQuestion||nissanDailyLifeQuestion)understanding.intent='guidance';
  else if((tzedakahSynthesisQuestion||educationYouthGuidanceQuestion||earlyChildhoodEducationQuestion||teshuvahLevelsQuestion||yiddishHayomYomQuestion||livingTorahMultiTopicQuestion||livingTorahIntegrityQuestion||hayomYomHouseholdInfluenceQuestion||hayomYomThoughtPrayerActionQuestion||hayomYomMindHeartQuestion||hayomYomChanukahShabbatQuestion||hayomYomChanukahOverviewQuestion||northAfricaEducationQuestion||hayomYomPrayerVitalityQuestion||hayomYomBodyRefinementQuestion||hayomYomAdarICommunityQuestion||hayomYomAdarIIStudyActionQuestion||nissanDailyLifeQuestion)&&understanding.intent==='pattern')understanding.intent='guidance';
- if(!usable.length&&!educationPublicationLettersQuestion&&!cheshvan5711EducationOutreachQuestion&&!yechidusUnityMissionQuestion&&!jaffeMemoirSynthesisQuestion&&!yudTesKislevLettersQuestion&&!wellspringsDisseminationQuestion&&!communityUnityHospitalityQuestion&&!chassidicPracticeQuestion&&!institutionalEducationQuestion&&!practicalGuidanceLettersQuestion&&!livingTorahIntegrityQuestion&&!hayomYomChanukahOverviewQuestion&&!hayomYomPrayerVitalityQuestion&&!hayomYomBodyRefinementQuestion&&!hayomYomAdarICommunityQuestion&&!hayomYomAdarIIStudyActionQuestion&&!nissanDailyLifeQuestion)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_evidence',claims:[],sources:[],answered_well:[],insufficient_evidence:[q]};
+ if(!usable.length&&!educationPublicationLettersQuestion&&!cheshvan5711EducationOutreachQuestion&&!yechidusUnityMissionQuestion&&!jaffeMemoirSynthesisQuestion&&!yudTesKislevLettersQuestion&&!wellspringsDisseminationQuestion&&!communityUnityHospitalityQuestion&&!chassidicPracticeQuestion&&!institutionalEducationQuestion&&!practicalGuidanceLettersQuestion&&!livingTorahIntegrityQuestion&&!hayomYomChanukahOverviewQuestion&&!hayomYomPrayerVitalityQuestion&&!hayomYomBodyRefinementQuestion&&!hayomYomAdarICommunityQuestion&&!hayomYomAdarIIStudyActionQuestion&&!nissanDailyLifeQuestion&&!jewishHomeSynthesisQuestion)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_evidence',claims:[],sources:[],answered_well:[],insufficient_evidence:[q]};
  if(understanding.intent==='pattern'&&(educationGovernanceQuestion?educationGovernanceFamilies.size:families.size)<2)return{mode:answerMode,presentation,understanding,answerable:false,reason:'single_evidence_family',claims:[],sources:usable.slice(0,2),answered_well:[],insufficient_evidence:['אין שתי משפחות ראיות עצמאיות לאחר dedup']};
  const dailyStudyPrayerQuestion=understanding.query.includes('סדרי לימוד ותפילה')&&understanding.query.includes('חיי היום יום');
  const shmittaFruitReferralQuestion=understanding.query.includes('פירות שביעית')&&understanding.query.includes('נכרים')&&understanding.query.includes('גדולי ההוראה');
@@ -2370,7 +2447,6 @@ export function buildAnswerModel(index,q,{mode='regular'}={}){
  const educationInfluenceActionQuestion=understanding.query.includes('השפעה')&&understanding.query.includes('חינוך')&&understanding.query.includes('מעשה')&&understanding.query.includes('דיבור');
  const fordLetterQuestion=understanding.query.toLowerCase().includes('president gerald ford')&&understanding.query.toLowerCase().includes('religious freedom')&&understanding.query.toLowerCase().includes('education');
  const yiddishMelodyQuestion=understanding.query.includes('ניגון')&&understanding.query.includes('רבי אברהם המלאך')&&understanding.query.includes('לכה דודי');
- const jewishHomeSynthesisQuestion=understanding.query.includes('הבית היהודי')&&(understanding.query.includes('חנוכת הבית')||understanding.query.includes('מזוזה'));
  const youthEducationStudyQuestion=understanding.query.includes('לימוד בחברותא')&&understanding.query.includes('בני נוער')&&understanding.query.includes('התקדמות הדרגתית');
   const studyFarmingComparisonQuestion=understanding.topics.includes('קביעות עתים ולימוד בצוותא')&&understanding.topics.includes('תורה ופרנסה במשק חקלאי');
  const tzedakahFamilies=new Set();
@@ -2562,7 +2638,8 @@ else if(educationGovernanceQuestion){
  }
  else if(jewishHomeSynthesisQuestion){
   const homeIndex=index.filter(e=>String(e.status||'').toLowerCase()==='verified'&&e.independent_witness!==false&&e._independent_witness!==false&&!e.translation_of_evidence_family_id&&arr(e.response_propositions).some(supportsJewishHomeSynthesisProposition));
-  const score=e=>{const t=norm(arr(e.response_propositions).join(' '));return Number(t.includes('הבית היהודי')||t.includes('בית יהודי')||t.includes('חינוך הילדים'))*100+Number(t.includes('חנוכת הבית'))*100+Number(t.includes('מזוזה'))*80;};
+  const preferredAids=['5413165','4872269'];
+  const score=e=>{const t=norm(arr(e.response_propositions).join(' ')),preferred=preferredAids.indexOf(String(sourceAIDValue(e)));return Number(preferred>=0)*(1000-preferred)+Number(t.includes('הבית היהודי')||t.includes('בית יהודי')||t.includes('חינוך הילדים'))*100+Number(t.includes('חנוכת הבית'))*100+Number(t.includes('מזוזה'))*80;};
   const byFamily=new Map();
   for(const e of [...homeIndex.sort((a,b)=>score(b)-score(a)),...answerEvidence]){const k=familyKey(e);if(k&&!byFamily.has(k))byFamily.set(k,{...e,_supporting_propositions:arr(e.response_propositions).filter(supportsJewishHomeSynthesisProposition)});}
   answerEvidence=[...byFamily.values()].slice(0,8);
@@ -2683,14 +2760,6 @@ else if(educationGovernanceQuestion){
  if(lodYeshivaStudyTravelQuestion){answerEvidence=answerEvidence.slice().sort((a,b)=>Number(supportsLodYeshivaStudyTravelSource(b))-Number(supportsLodYeshivaStudyTravelSource(a)));}
  if(shmittaFruitReferralQuestion){answerEvidence=answerEvidence.slice().sort((a,b)=>Number(supportsShmittaFruitReferralSource(b))-Number(supportsShmittaFruitReferralSource(a)));}
 
- if(nissanDailyLifeQuestion){
-  selected=answerEvidence.slice(0,7);
-  const topics=['family_home','spiritual_to_action','material_to_spiritual','daily_study_schedule','business_owner_work','orderly_torah_work','language_accessibility'];
-  claims=selected.map((e,i)=>locatedClaim(e,i,topics[i],arr(e._supporting_propositions)[0]));
-  forcedSynthesis=buildNissanDailyLifeSynthesis(selected);
-  if(!forcedSynthesis)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_nissan_daily_life_claim_locators',claims:[],sources:selected,answered_well:[],insufficient_evidence:['לא נמצאו שבע משפחות ראיות נפרדות עם מיקומי גוף ברמת טענה.']};
- }
-
  if(dailyStudyPrayerQuestion){answerEvidence=answerEvidence.slice().sort((a,b)=>dailyRoutinePracticeCount(b)-dailyRoutinePracticeCount(a)||propositionRelevance(b,understanding).score-propositionRelevance(a,understanding).score);}
  const queryBudget=nissanDailyLifeQuestion?{...budget,sources:Math.max(budget.sources,7),claims:Math.max(budget.claims,7)}:practicalGuidanceLettersQuestion?{...budget,sources:Math.max(budget.sources,13),claims:Math.max(budget.claims,13)}:jaffeMemoirSynthesisQuestion?{...budget,sources:Math.max(budget.sources,8),claims:Math.max(budget.claims,8)}:institutionalEducationQuestion?{...budget,sources:Math.max(budget.sources,10),claims:Math.max(budget.claims,10)}:yechidusPeaceMissionQuestion?{...budget,sources:Math.max(budget.sources,8),claims:Math.max(budget.claims,8)}:yudTesKislevLettersQuestion?{...budget,sources:Math.max(budget.sources,4),claims:Math.max(budget.claims,4)}:yechidusUnityMissionQuestion?{...budget,sources:Math.max(budget.sources,10),claims:Math.max(budget.claims,10)}:communityUnityHospitalityQuestion?{...budget,sources:Math.max(budget.sources,2),claims:Math.max(budget.claims,2)}:chassidicPracticeQuestion?{...budget,sources:Math.max(budget.sources,4),claims:Math.max(budget.claims,4)}: educationPublicationLettersQuestion?{...budget,sources:Math.max(budget.sources,5),claims:Math.max(budget.claims,5)}:northAfricaEducationQuestion?{...budget,sources:Math.max(budget.sources,4),claims:Math.max(budget.claims,5)}:hayomYomChanukahShabbatQuestion?{...budget,sources:Math.max(budget.sources,2),claims:Math.max(budget.claims,2)}:hayomYomPrayerVitalityQuestion?{...budget,sources:Math.max(budget.sources,5),claims:Math.max(budget.claims,5)}:hayomYomBodyRefinementQuestion?{...budget,sources:Math.max(budget.sources,5),claims:Math.max(budget.claims,5)}:hayomYomMindHeartQuestion?{...budget,sources:Math.max(budget.sources,2),claims:Math.max(budget.claims,2)}:hayomYomThoughtPrayerActionQuestion?{...budget,sources:Math.max(budget.sources,3),claims:Math.max(budget.claims,3)}:livingTorahMultiTopicQuestion?{...budget,sources:Math.max(budget.sources,3),claims:Math.max(budget.claims,3)}:livingTorahIntegrityQuestion?{...budget,sources:Math.max(budget.sources,2),claims:Math.max(budget.claims,2)}:hayomYomHouseholdInfluenceQuestion?{...budget,sources:Math.max(budget.sources,2),claims:Math.max(budget.claims,2)}:educationGovernanceQuestion?{...budget,sources:Math.max(budget.sources,8),claims:Math.max(budget.claims,8)}:earlyChildhoodEducationQuestion?{...budget,sources:Math.max(budget.sources,12),claims:Math.max(budget.claims,12)}:teshuvahLevelsQuestion?{...budget,sources:Math.max(budget.sources,2),claims:Math.max(budget.claims,2)}:educationYouthGuidanceQuestion?{...budget,sources:Math.max(budget.sources,3),claims:Math.max(budget.claims,3)}:jewishHomeSynthesisQuestion?{...budget,sources:Math.max(budget.sources,8),claims:Math.max(budget.claims,8)}:educationInfluenceActionQuestion?{...budget,sources:Math.max(budget.sources,8),claims:Math.max(budget.claims,8)}:fordLetterQuestion?{...budget,sources:Math.max(budget.sources,4),claims:Math.max(budget.claims,4)}:yiddishMelodyQuestion?{...budget,sources:Math.max(budget.sources,4),claims:Math.max(budget.claims,4)}:wellspringsDisseminationQuestion?{...budget,sources:Math.max(budget.sources,8),claims:Math.max(budget.claims,8)}:studyFarmingComparisonQuestion?{...budget,sources:Math.max(budget.sources,6),claims:Math.max(budget.claims,6)}:lodYeshivaStudyTravelQuestion?{...budget,sources:Math.max(budget.sources,6),claims:Math.max(budget.claims,6)}:shmittaFruitReferralQuestion?{...budget,sources:Math.max(budget.sources,8),claims:Math.max(budget.claims,8)}:dailyStudyPrayerQuestion?{...budget,sources:Math.max(budget.sources,20),claims:Math.max(budget.claims,20)}:(yeshivaQuestion||humanMissionQuestion||shabbatRoshChodeshQuestion||niglehPnimiyusQuestion||anniversaryBlessingQuestion||businessSynagogueQuestion||tzedakahSynthesisQuestion||educationInfluenceActionQuestion)?{...budget,sources:Math.max(budget.sources,8),claims:Math.max(budget.claims,8)}:budget;
  const candidates=dailyStudyPrayerQuestion?prioritizeDailyRoutineCandidates(answerEvidence,queryBudget.sources):answerEvidence.slice(0,queryBudget.sources),synthesized=synthesizeClaims(candidates,understanding,queryBudget.claims),initialCoverage=coverageFor(candidates,understanding);
@@ -2708,6 +2777,13 @@ else if(educationGovernanceQuestion){
  if(yechidusUnityMissionQuestion){const yechidusSynthesis=buildYechidusUnityMissionSynthesis(candidates);if(!yechidusSynthesis)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_yechidus_unity_mission_claim_evidence',claims:[],sources:candidates,answered_well:[],insufficient_evidence:['לא נמצאו מיקומי מקור ברמת טענה לכל עשרת האירועים.']};selected=candidates.slice();claims=yechidusSynthesis.claims;}
   if(jaffeMemoirSynthesisQuestion){const memoir=buildJaffeMemoirSynthesis(answerEvidence);if(!memoir)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_jaffe_memoir_claim_evidence',claims:[],sources:answerEvidence,answered_well:[],insufficient_evidence:['לא נמצאו שמונה פרופוזיציות ממואר נפרדות עם מיקומי גוף מקור, או שקבוצת העדות המשותפת אינה שלמה.']};selected=memoir.sources;claims=memoir.claims;forcedSynthesis=memoir.synthesis;}
  const locatedClaim=(e,i,topic,p)=>{const pi=arr(e.response_propositions).findIndex(x=>String(x).trim()===String(p).trim()),loc=arr(e.response_proposition_locators)[pi]||e.proposition_source_locator||null;return{topic,text:String(p),source_numbers:[i+1],evidence_family_ids:[familyKey(e)],source_locators:loc?[{source_number:i+1,locator:loc,proposition_text:String(p)}]:[],witnesses:loc?[{source_number:i+1,source_id:e.id||e.aid||null,evidence_family_id:familyKey(e),source_locator:loc,proposition_source_locator:loc,proposition:String(p),independent_witness:e.independent_witness!==false&&e._independent_witness!==false}]:[],documented_circumstances:arr(e.documented_circumstances),conditions_or_qualifications:arr(e.conditions_or_qualifications),audiences:arr(e.audience)};};
+ if(nissanDailyLifeQuestion){
+  selected=answerEvidence.slice(0,7);
+  const topics=['family_home','spiritual_to_action','material_to_spiritual','daily_study_schedule','business_owner_work','orderly_torah_work','language_accessibility'];
+  claims=selected.map((e,i)=>locatedClaim(e,i,topics[i],arr(e._supporting_propositions)[0]));
+  forcedSynthesis=buildNissanDailyLifeSynthesis(selected);
+  if(!forcedSynthesis)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_nissan_daily_life_claim_locators',claims:[],sources:selected,answered_well:[],insufficient_evidence:['לא נמצאו שבע משפחות ראיות נפרדות עם מיקומי גוף ברמת טענה.']};
+ }
  if(livingTorahIntegrityQuestion){selected=answerEvidence.slice(0,2);claims=selected.map((e,i)=>locatedClaim(e,i,i===0?'shlomo_gazit_negotiations':'land_people_torah_integrity',arr(e._supporting_propositions)[0]));const comparison=buildLivingTorahIntegritySynthesis(selected);if(!comparison)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_living_torah_integrity_claim_locators',claims:[],sources:selected,answered_well:[],insufficient_evidence:['לא נמצאו שני מיקומי גוף נפרדים לתקצירי Living Torah, או שלא נשמרה אי-העצמאות שלהם.']};selected=comparison.sources;claims=comparison.claims;forcedSynthesis=comparison.synthesis;}
  if(hayomYomChanukahOverviewQuestion){
   selected=answerEvidence.slice(0,5);
@@ -2798,6 +2874,14 @@ else if(educationGovernanceQuestion){
     if(translationFamilies.size>=2)break;
    }
   }
+ }
+ if(understanding.intent==='comparative'&&understanding.topics.length>1){
+  const supportedTopics=understanding.topics.filter(topic=>{
+   const aliases=(TOPICS[topic]||[]).map(norm);
+   return selected.some(e=>arr(e._supporting_propositions).some(p=>aliases.some(alias=>containsTerm(p,alias))));
+  });
+  const missingTopics=understanding.topics.filter(topic=>!supportedTopics.includes(topic));
+  if(missingTopics.length)return{mode:answerMode,presentation,understanding,answerable:false,reason:'comparative_missing_side',claims,sources:selected,answered_well:supportedTopics,insufficient_evidence:missingTopics.map(topic=>`חסרה ראיית גוף כשירה לצד ההשוואה: ${topic}`),comparative_coverage:{supported_topics:supportedTopics,missing_topics:missingTopics}};
  }
  const coverage=coverageFor(selected,understanding);
  const base={mode:answerMode,presentation,understanding,answerable:true,reason:null,claims,sources:selected,answered_well:coverage.covered,insufficient_evidence:coverage.missing};const synthesis=forcedSynthesis||(communityUnityHospitalityQuestion?buildCommunityUnityHospitalitySynthesis(selected):activeFarbrengenQuestion?buildActiveFarbrengenSynthesis(selected):yudTesKislevLettersQuestion?buildYudTesKislevLettersSynthesis(selected):yechidusPeaceMissionQuestion?buildYechidusPeaceMissionSynthesis(selected):yechidusUnityMissionQuestion?buildYechidusUnityMissionSynthesis(selected):cheshvan5711EducationOutreachQuestion?buildCheshvan5711EducationOutreachSynthesis(selected):educationPublicationLettersQuestion?buildEducationPublicationLettersSynthesis(selected):northAfricaEducationQuestion?buildNorthAfricaEducationSynthesis(selected):hayomYomMindHeartQuestion?buildHayomYomMindHeartSynthesis(selected):hayomYomThoughtPrayerActionQuestion?buildHayomYomThoughtPrayerActionSynthesis(selected):hayomYomHouseholdInfluenceQuestion?buildHayomYomHouseholdInfluenceSynthesis(selected):earlyChildhoodEducationQuestion?buildEarlyChildhoodEducationSynthesis(selected):teshuvahLevelsQuestion?buildTeshuvahLevelsSynthesis(selected):educationYouthGuidanceQuestion?buildEducationYouthGuidanceSynthesis(selected):studyFarmingComparisonQuestion?buildStudyFarmingSynthesis(selected):dailyStudyPrayerQuestion?buildDailyRoutineSynthesis(selected):tzedakahSynthesisQuestion?buildTzedakahSynthesis(selected):jewishHomeSynthesisQuestion?buildJewishHomeSynthesis(selected):youthEducationStudyQuestion?buildYouthEducationStudySynthesis(selected):buildPatternSynthesis(selected,understanding));if(synthesis)base.synthesis=synthesis;

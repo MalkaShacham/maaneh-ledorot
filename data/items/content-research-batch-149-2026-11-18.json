@@ -5,8 +5,8 @@
   "generated": "2026-11-18T00:29:02+02:00",
   "reviewed_at": "2026-11-18T00:29:02+02:00",
   "title": "Batch 149 — eight new original-Hebrew Sichos plus one in-place enrichment; claim-locator gate and four-family deep synthesis",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 22,
   "source_bodies_inspected": 9,
   "source_body_pages_opened": 12,
@@ -44,9 +44,22 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3838
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1497,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3824
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1505,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3839,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 8,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 15
+  },
   "metrics_note": "The chain baseline is batch148's expected boundary 1495/854/3823, not the committed public-metrics snapshot. The latest failed hourly CI workspace reported 1496/854/3823 after batch148; this leaves a +1 source-family variance unresolved. Batch149's expected boundary adds eight new Evidence Families and fifteen distinct paraphrase entries; reconciliation must measure the actual result. No metric was edited manually.",
   "new_aids": [
     2988940,
@@ -350,8 +363,8 @@
     }
   ],
   "deduplication_check": {
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "batch_files_checked": 90,
     "bulk_indexed_files_checked": 12,
     "candidate_aids_found": [],
@@ -364,8 +377,12 @@
     "translations_counted_as_independent_witnesses": 0,
     "review_queue_records": 1022,
     "review_queue_matches": 0,
-    "all_target_identities_answer_eligible": null,
-    "note": "Preflight exact-AID scan covered content-research batches 055–148 and 12 bulk-indexed files; none of the eight candidate AIDs matched those files. The review queue had no matches. The large generated public-search-index could not be read through the connector, so full-index uniqueness and answer eligibility remain pending canonical reconciliation."
+    "all_target_identities_answer_eligible": true,
+    "note": "Preflight exact-AID scan covered content-research batches 055–148 and 12 bulk-indexed files; none of the eight candidate AIDs matched those files. The review queue had no matches. The large generated public-search-index could not be read through the connector, so full-index uniqueness and answer eligibility remain pending canonical reconciliation.",
+    "canonical_identity_collision_details": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 9
   },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 8,
@@ -1196,5 +1213,31 @@
       "content_enrichment_batch_id": "149",
       "last_content_enriched_at": "2026-11-18"
     }
-  ]
+  ],
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 14,
+    "affected_canonical_identity_count": 11,
+    "later_batches_with_in_place_updates": [
+      "150",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 1
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:59.836434+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

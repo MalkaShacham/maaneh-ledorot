@@ -3,8 +3,8 @@
   "batch_number": 154,
   "batch_file": "data/items/content-research-batch-154-2026-11-21.json",
   "reviewed_at": "2026-11-21",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 12,
   "source_bodies_inspected": 12,
   "source_body_pages_opened": 12,
@@ -40,7 +40,12 @@
     "answer_eligible_propositions": 3917
   },
   "metrics_expected_after_source": "Expected from 12 distinct AIDs, 12 distinct Evidence Families and 24 source-grounded paraphrases. All records remain Parsed; no Verified count increase. Full canonical reconciliation is pending.",
-  "metrics_actual_after": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1550,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3918,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 12,
     "content_verified_unique_sources": 0,
@@ -263,11 +268,16 @@
       "matching_source_urls_found": [],
       "matching_evidence_family_ids_found": []
     },
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 12
   },
   "retrieval_synthesis": {
     "source_body_grounded": true,
@@ -1685,5 +1695,30 @@
       "content_enrichment_batch_id": "154",
       "last_content_enriched_at": "2026-11-21"
     }
-  ]
+  ],
+  "metrics_actual_before": null,
+  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
+  "metrics_delta_actual": null,
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 6,
+    "affected_canonical_identity_count": 3,
+    "later_batches_with_in_place_updates": [
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 1
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:07:01.534508+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

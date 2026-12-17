@@ -5,8 +5,8 @@
   "generated": "2026-11-17",
   "reviewed_at": "2026-11-17T06:26:41+02:00",
   "title": "Batch 136 — 12 inspected English correspondence letters from Cheshvan 5711, one in-place enrichment, one blocked Hebrew route and bounded five-letter education/outreach comparison",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 14,
   "source_bodies_inspected": 13,
   "source_body_pages_opened": 14,
@@ -313,8 +313,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3639
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1383,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3621
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1395,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3644,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_after_actual": null,
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 12,
@@ -330,18 +339,31 @@
     "same_family_duplicate_count": 0,
     "duplicate_alias_identities": 0,
     "translations_counted_as_independent_witnesses": 0,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "checked_against": "תור הביקורת בן 1,022 הרשומות, 77 קובצי content-research-batch ו-12 קובצי bulk-indexed נבדקו ללא התאמות ל-12 ה-AIDs החדשים; שמות הקבצים העצמאיים נבדקו גם הם. סריקה קנונית מלאה של כל רשומות המקור עדיין ממתינה ל-reconciliation.",
     "review_queue_records": 1022,
     "review_queue_matches": 0,
     "recent_batches_checked": [
       "055–135"
     ],
-    "note": "בדיקת כפילויות מקדימה בלבד; ה-reconciliation יסרוק את כל קובצי המקור ויקבע אם קיימת זהות קנונית נוספת."
+    "note": "בדיקת כפילויות מקדימה בלבד; ה-reconciliation יסרוק את כל קובצי המקור ויקבע אם קיימת זהות קנונית נוספת.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 4096303,
+        "evidence_family_id": "igrot-letter-5737-21-cheshvan-vol32-page48",
+        "files": [
+          "data/items/content-research-batch-073-2026-11-13.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 13
   },
   "existing_identity_updates": [
     {
@@ -1633,5 +1655,41 @@
       "epistemic_level": 1,
       "notes": "Translation-only item; original-language text not inspected. Status remains Parsed, context partial, independent_witness=false. No Verified promotion."
     }
-  ]
+  ],
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 12,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 23
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 19,
+    "affected_canonical_identity_count": 12,
+    "later_batches_with_in_place_updates": [
+      "137",
+      "138",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 5
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:54.879698+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

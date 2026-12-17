@@ -5,8 +5,8 @@
   "generated": "2026-11-17",
   "reviewed_at": "2026-11-17T04:03:52+02:00",
   "title": "Batch 133 — 18 original-language Hayom Yom entries, one English presidential letter and one in-place Sicha enrichment",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 22,
   "source_bodies_inspected": 20,
   "source_body_pages_opened": 22,
@@ -119,14 +119,27 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3567
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1344,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3545
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1363,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3572,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 19,
     "content_verified_unique_sources": 0,
     "answer_eligible_propositions": 27
   },
-  "reconciliation_variance": null,
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 5
+  },
   "language_distribution": {
     "Hebrew": 12,
     "Yiddish": 3,
@@ -487,12 +500,17 @@
     "same_family_duplicate_count": 0,
     "duplicate_alias_identities": 0,
     "translations_counted_as_independent_witnesses": 0,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
-    "note": "בדיקה מול תור הביקורת ואצוות 130–132 לא מצאה התאמות; סריקת האינדקס הקנוני המלא ממתינה ל-reconciliation."
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
+    "note": "בדיקה מול תור הביקורת ואצוות 130–132 לא מצאה התאמות; סריקת האינדקס הקנוני המלא ממתינה ל-reconciliation.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 20
   },
   "note": "נבדקו 18 גופי ערכי היום יום AID 528923–528940; נוספו 24 פרפרזות לא-מילוליות. נוסף מכתב יוצא מלא באנגלית לנשיא ג׳ימי קרטר AID 6427690 עם שתי פרפרזות. הועשרה in-place שיחת AID 2989153 בסעיף כ״ו. AID 4666220 החזיר Internal Error; באותה הפעלה נבדקו 19 מקורות חלופיים. AID 528922 הוחרג כעמוד ניווט. כל המקורות נשארים Parsed; אפס קידומים ל-Verified.",
   "records": [
@@ -2499,5 +2517,38 @@
       },
       "web_source_ref": "turn727748view0"
     }
-  ]
+  ],
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 19,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 27
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 26,
+    "affected_canonical_identity_count": 14,
+    "later_batches_with_in_place_updates": [
+      "134",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:53.813207+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

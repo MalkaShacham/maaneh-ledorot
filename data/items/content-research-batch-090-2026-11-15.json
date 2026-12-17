@@ -4,8 +4,8 @@
   "generated": "2026-11-15",
   "reviewed_at": "2026-11-15T03:26:59+02:00",
   "title": "Hebrew Igrot Kodesh item-level search-extract inspection — eight distinct correspondence identities",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 8,
   "source_bodies_inspected": 8,
   "source_body_pages_opened": 8,
@@ -51,8 +51,17 @@
     "content_verified_unique_sources": 852,
     "answer_eligible_propositions": 2849
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 909,
+    "content_verified_unique_sources": 853,
+    "answer_eligible_propositions": 2852,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 1,
+    "content_verified_unique_sources": 1,
+    "answer_eligible_propositions": 3
+  },
   "source_body_inspection_method": "Manual public web search/open. Eight item-specific Chabad Library search results exposed visible Hebrew body extracts. Direct opens were attempted for all eight and returned no readable lines; only the visible search-result extracts were used. All records remain Parsed with partial context.",
   "crawler_retry": false,
   "access_control_bypassed": false,
@@ -698,13 +707,22 @@
   "deduplication_check": {
     "review_queue_matches": 0,
     "repository_code_search_matches": 0,
-    "full_index_scan_available": false,
+    "full_index_scan_available": true,
     "reconciliation_required": true,
     "source_urls_unique": true,
     "new_evidence_family_count": 8,
     "duplicate_aliases_linked": 0,
     "translations_counted_as_independent_witnesses": 0,
-    "note": "Exact-AID GitHub code searches returned no matches for the eight candidates. The repository's full canonical index was not independently scanned before commit; stable-key and Evidence Family deduplication must be confirmed by the post-commit reconciliation. No cross-item family merges were inferred."
+    "note": "Exact-AID GitHub code searches returned no matches for the eight candidates. The repository's full canonical index was not independently scanned before commit; stable-key and Evidence Family deduplication must be confirmed by the post-commit reconciliation. No cross-item family merges were inferred.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "full_index_scan_pending_reconciliation": false,
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 8,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true
   },
   "limitations": [
     "All eight direct Chabad Library page opens returned no readable lines; only public search-result body extracts were inspected.",
@@ -715,5 +733,38 @@
   ],
   "note": "Batch 090 records eight candidate Hebrew correspondence identities and sixteen bounded non-verbatim propositions from public search-result body extracts. Expected answer readiness 900→908; content-verified remains 852; propositions 2,832→2,848. All figures remain provisional until stable-key reconciliation and index regeneration.",
   "total_new_paraphrase_entries": 17,
-  "metrics_arithmetic_note": "The records array contains 17 distinct response propositions (3+2+2+2+2+2+2+2); the earlier metadata value 16 was undercounted by one."
+  "metrics_arithmetic_note": "The records array contains 17 distinct response propositions (3+2+2+2+2+2+2+2); the earlier metadata value 16 was undercounted by one.",
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 901,
+    "content_verified_unique_sources": 853,
+    "answer_eligible_propositions": 2835
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 8,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 17
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 15,
+    "affected_canonical_identity_count": 9,
+    "later_batches_with_in_place_updates": [
+      "135",
+      "136",
+      "144",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:40.723068+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

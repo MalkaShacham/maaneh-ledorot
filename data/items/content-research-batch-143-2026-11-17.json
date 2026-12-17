@@ -5,8 +5,8 @@
   "generated": "2026-11-17T16:57:52+02:00",
   "reviewed_at": "2026-11-17T16:57:52+02:00",
   "title": "Batch 143 — twelve inspected original Hebrew sources (Sichos, Yechidus and letters), plus one in-place enrichment",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled",
+  "reconciliation_status": "reconciled",
   "reviewed_item_count": 15,
   "source_bodies_inspected": 13,
   "source_body_pages_opened": 15,
@@ -85,12 +85,13 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3776
   },
-  "metrics_actual_before": {
-    "answer_eligible_unique_sources": 1450,
+  "metrics_actual_before": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1462,
     "content_verified_unique_sources": 854,
-    "answer_eligible_propositions": 3751
+    "answer_eligible_propositions": 3776,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
   },
-  "metrics_actual_after": null,
   "metrics_delta_actual": null,
   "metrics_public_snapshot_before": {
     "generated": "2026-11-15",
@@ -105,8 +106,8 @@
   },
   "metrics_note": "1450 / 854 / 3751 הוא snapshot אבחוני שנוצר ב-CI בריצה 507 לאחר reconcile_metrics.py, לפני כשל בבדיקת question-specific retrieval; הוא לא נשמר כמדד ציבורי. המדדים הציבוריים נשארים 977 / 878 / 2950 עד reconciliation מוצלח וקומיט של המדדים.",
   "deduplication_check": {
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "index_generated": "2026-11-15",
     "index_entry_count": 9122,
     "checked_aids": [
@@ -123,8 +124,8 @@
       4279900,
       4279877
     ],
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
     "new_aids_unique": true,
     "source_urls_unique": true,
     "evidence_family_ids_unique": true,
@@ -137,9 +138,22 @@
     "code_search_matches": 0,
     "bulk_indexed_files_checked": 12,
     "bulk_indexed_matches": 0,
-    "all_target_identities_answer_eligible": null,
-    "post_addition_canonical_scan_pending": true,
-    "note": "בוצעה בדיקת מזהי AID מול 84 קובצי content-research-batch (055–142), 12 קובצי bulk-indexed ותור ביקורת בן 1,022 רשומות; לא נמצאו התאמות. קובץ public-search-index המלא גדול מכדי להיקרא בכלי זה; סריקה קנונית מלאה ואישור כשירות ממתינים ל-reconciliation."
+    "all_target_identities_answer_eligible": true,
+    "post_addition_canonical_scan_pending": false,
+    "note": "בוצעה בדיקת מזהי AID מול 84 קובצי content-research-batch (055–142), 12 קובצי bulk-indexed ותור ביקורת בן 1,022 רשומות; לא נמצאו התאמות. קובץ public-search-index המלא גדול מכדי להיקרא בכלי זה; סריקה קנונית מלאה ואישור כשירות ממתינים ל-reconciliation.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 2988877,
+        "evidence_family_id": "sicha-5714-beshalach-12-shevat-aid2988877",
+        "files": [
+          "data/items/content-research-batch-100-2026-11-15.json",
+          "data/items/content-research-batch-141-2026-11-17.json"
+        ]
+      }
+    ],
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 13
   },
   "source_body_review": [
     {
@@ -1619,5 +1633,33 @@
       "content_enrichment_batch_id": "143",
       "last_content_enriched_at": "2026-11-17"
     }
-  ]
+  ],
+  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 23,
+    "affected_canonical_identity_count": 20,
+    "later_batches_with_in_place_updates": [
+      "144",
+      "148",
+      "149",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 0
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:57.540808+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

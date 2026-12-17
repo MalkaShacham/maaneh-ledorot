@@ -5,8 +5,8 @@
   "generated": "2026-11-17",
   "reviewed_at": "2026-11-17T01:59:08+02:00",
   "title": "Batch 132 — fifteen inspected original-language Hayom Yom entries (15–29 Cheshvan 5704), three in-place Sicha enrichments, two blocked correspondence routes",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 19,
   "source_bodies_inspected": 17,
   "source_body_pages_opened": 19,
@@ -432,18 +432,23 @@
     "same_family_duplicate_count": 0,
     "duplicate_alias_identities": 0,
     "translations_counted_as_independent_witnesses": 0,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "review_queue_records": 1022,
     "review_queue_matches": 0,
     "recent_batches_checked": [
       "130",
       "131"
     ],
-    "note": "בדיקה מקדימה מול תור הביקורת ושרשרת האצוות הקודמות לא מצאה התאמות; public-search-index.json המלא לא נשלף דרך מחבר GitHub. סריקה קנונית מלאה ממתינה ל-reconciliation; אין לטעון שאין התנגשויות לפני הסריקה."
+    "note": "בדיקה מקדימה מול תור הביקורת ושרשרת האצוות הקודמות לא מצאה התאמות; public-search-index.json המלא לא נשלף דרך מחבר GitHub. סריקה קנונית מלאה ממתינה ל-reconciliation; אין לטעון שאין התנגשויות לפני הסריקה.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 17
   },
   "metrics_before": {
     "answer_eligible_unique_sources": 1330,
@@ -455,14 +460,27 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3540
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1328,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3519
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1344,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3545,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 16,
     "content_verified_unique_sources": 0,
     "answer_eligible_propositions": 26
   },
-  "reconciliation_variance": null,
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 5
+  },
   "note": "נבדקו 15 גופי ערכי היום יום המקוריים AID 528907–528921: 9 בעברית, 5 ביידיש וערך אחד משולב עברית/יידיש; 15 משפחות ראיות נפרדות ו-21 פרופוזיציות לא-מילוליות. הועשרה in-place שיחת AID 2989153 בשלוש פרופוזיציות מסעיפים י״א–י״ד. שני נתיבים באנגלית — תרגום AID 528913 ועמוד Education Day AID 816546 — לא חשפו גוף פרסום; באותה הפעלה נעשה שימוש בגופי היום יום החלופיים ובשיחה קיימת. כל המקורות החדשים נשארו Parsed ובהקשר חלקי; לא קודם מקור ל-Verified. נוסף מקור באנגלית מסוג מכתב נכנס: AID 1924127, מכתב ד״ר רוברט וילקס מ-9.8.1979. הוא נספר כמקור לשאלת הכותב בלבד, לא כתשובת הרבי. גוף המכתב והערת העורך נבדקו; הפרפרזות אינן משחזרות את המינוח ההיסטורי הפוגעני. לא נבדקו יתר חלקי ההתכתבות או תשובת הרבי. תיעוד חסימות תוקן: AID 5071116 ו-5071138 לא נבדקו בהפעלה זו.",
   "reconciliation_trigger_requested_at": "2026-11-17T01:59:08+02:00",
   "reconciliation_trigger_reason": "הפעלת reconciliation הקיימת מופעלת על push של data/items; לא נוצר workflow או schedule חדש.",
@@ -2191,5 +2209,38 @@
       },
       "web_source_ref": "turn553114view0"
     }
-  ]
+  ],
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 16,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 26
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 26,
+    "affected_canonical_identity_count": 13,
+    "later_batches_with_in_place_updates": [
+      "133",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:53.436961+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

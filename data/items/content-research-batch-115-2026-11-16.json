@@ -5,8 +5,8 @@
   "title": "Batch 115 — 11 original-language Hebrew/Yiddish Hayom Yom entries (25 Adar II–6 Nissan 5703) and one in-place Sicha enrichment",
   "generated": "2026-11-16",
   "reviewed_at": "2026-11-16T07:32:24+02:00",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 12,
   "source_bodies_inspected": 12,
   "source_body_pages_opened": 13,
@@ -84,8 +84,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3189
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1113,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3195,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 6
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 11,
     "content_verified_unique_sources": 0,
@@ -104,10 +113,96 @@
     "scan_only_verification_used": 0,
     "canonical_identity_collisions": [],
     "missing_canonical_identities": [],
-    "all_target_identities_answer_eligible": null,
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
-    "checked_against": "בדיקת AID וכתובות מדויקות בטווח 528673–528684; אצווה 114 (AIDs 528661–528672); רשומת AID 5959845 בקובץ הקנוני batch-106. AID 528678 זוהה כעמוד חודש והוצא. בדיקת זהויות מלאה מול כל הקבצים הקנוניים ומשפחות הראיות תתבצע ב-reconciliation; אין לטעון להשלמת סריקה מלאה בשלב זה."
+    "all_target_identities_answer_eligible": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
+    "checked_against": "בדיקת AID וכתובות מדויקות בטווח 528673–528684; אצווה 114 (AIDs 528661–528672); רשומת AID 5959845 בקובץ הקנוני batch-106. AID 528678 זוהה כעמוד חודש והוצא. בדיקת זהויות מלאה מול כל הקבצים הקנוניים ומשפחות הראיות תתבצע ב-reconciliation; אין לטעון להשלמת סריקה מלאה בשלב זה.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 528674,
+        "evidence_family_id": "hayom-yom-528674-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528675,
+        "evidence_family_id": "hayom-yom-528675-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528676,
+        "evidence_family_id": "hayom-yom-528676-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528677,
+        "evidence_family_id": "hayom-yom-528677-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528679,
+        "evidence_family_id": "hayom-yom-528679-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528680,
+        "evidence_family_id": "hayom-yom-528680-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528681,
+        "evidence_family_id": "hayom-yom-528681-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528682,
+        "evidence_family_id": "hayom-yom-528682-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528683,
+        "evidence_family_id": "hayom-yom-528683-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 528684,
+        "evidence_family_id": "hayom-yom-528684-5703",
+        "files": [
+          "data/items/content-research-batch-115-2026-11-16.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 12
   },
   "new_aids": [
     528673,
@@ -1368,5 +1463,54 @@
       "canonical_file": "data/items/content-research-batch-115-2026-11-16.json",
       "title": "ו ניסן"
     }
-  ]
+  ],
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1102,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3183
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 11,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 12
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 47,
+    "affected_canonical_identity_count": 14,
+    "later_batches_with_in_place_updates": [
+      "116",
+      "117",
+      "118",
+      "119",
+      "120",
+      "121",
+      "124",
+      "125",
+      "130",
+      "131",
+      "132",
+      "133",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:47.255873+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

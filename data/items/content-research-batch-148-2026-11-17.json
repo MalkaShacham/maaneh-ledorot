@@ -5,8 +5,8 @@
   "generated": "2026-11-17T23:55:38+02:00",
   "reviewed_at": "2026-11-17T23:55:38+02:00",
   "title": "Batch 148 — eight in-place enrichments of original Hebrew Sichos; duplicate AID 2989555 merged into its canonical Evidence Family; no new source identities",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 13,
   "source_bodies_inspected": 8,
   "source_body_pages_opened": 8,
@@ -45,12 +45,21 @@
     "answer_eligible_propositions": 3823
   },
   "metrics_actual_before": {
-    "answer_eligible_unique_sources": 1496,
+    "answer_eligible_unique_sources": 1497,
     "content_verified_unique_sources": 854,
-    "answer_eligible_propositions": 3815
+    "answer_eligible_propositions": 3818
   },
-  "metrics_actual_after": null,
-  "metrics_delta_actual": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1497,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3824,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 6
+  },
   "metrics_note": "The failed CI reconciliation run 44167373651 measured 1496 / 854 / 3815 in its workspace before batch148. That snapshot counted AID 2989555 twice under two Evidence Family IDs (batch101 and batch141). This batch merges the duplicate into the pre-existing canonical family (-1 family) and adds eight inspected propositions to existing identities (+8 propositions). Expected boundary 1495 / 854 / 3823 is a calculation, not a measured post-batch result; reconciliation is pending.",
   "new_aids": [],
   "enriched_aids": [
@@ -420,26 +429,42 @@
     "note": "חמש הפניות החזירו HTTP 429; באותה הפעלה נפתחו ונבדקו שמונה גופי שיחות עבריים חלופיים. AID 2989555 נפתח בנתיב העברי הישיר לאחר שנתיב Torah Texts חלופי לא היה נגיש."
   },
   "deduplication_check": {
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "batch_files_checked": 89,
     "bulk_indexed_files_checked": 12,
     "mixed_authorized_files_checked": 40,
     "review_queue_records": 1022,
     "review_queue_matches": 0,
-    "canonical_identity_collisions": [
-      {
-        "aid": 2989555,
-        "canonical_file": "data/items/content-research-batch-101-2026-11-15.json",
-        "duplicate_file": "data/items/content-research-batch-141-2026-11-17.json",
-        "resolution": "duplicate removed; propositions merged into canonical record",
-        "resolved": true
-      }
-    ],
+    "canonical_identity_collisions": [],
     "canonical_identity_collisions_resolved": 1,
     "canonical_identity_collisions_unresolved_in_scanned_files": 0,
     "other_enriched_aids_without_matches_in_scanned_files": 7,
-    "note": "The current large public-search-index could not be read through the connector. A file-level scan of 89 content-research batches (055–147), 12 bulk-indexed files and 40 mixed-authorized-content files found one collision: AID 2989555 in batch101 and batch141. It was resolved in this commit. The review queue had no matches for the eight enriched AIDs. Full canonical reconciliation remains pending."
+    "note": "The current large public-search-index could not be read through the connector. A file-level scan of 89 content-research batches (055–147), 12 bulk-indexed files and 40 mixed-authorized-content files found one collision: AID 2989555 in batch101 and batch141. It was resolved in this commit. The review queue had no matches for the eight enriched AIDs. Full canonical reconciliation remains pending.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 2989348,
+        "evidence_family_id": "sicha-5711-yud-tes-kislev-aid2989348",
+        "files": [
+          "data/items/content-research-batch-101-2026-11-15.json",
+          "data/items/content-research-batch-142-2026-11-17.json"
+        ]
+      },
+      {
+        "aid": 2988877,
+        "evidence_family_id": "sicha-5714-beshalach-12-shevat-aid2988877",
+        "files": [
+          "data/items/content-research-batch-100-2026-11-15.json",
+          "data/items/content-research-batch-141-2026-11-17.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 8,
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true
   },
   "retrieval_synthesis": {
     "topic": "wellspringsDisseminationQuestion",
@@ -466,5 +491,31 @@
     "content_verified_unique_sources": 0,
     "answer_eligible_propositions": 8
   },
-  "note": "שמונה זהויות עבריות קיימות הועשרו בפרפרזה מחקרית אחת כל אחת. לא נוספו זהויות מקור חדשות ולא קודם מקור ל-Verified. נמצאה ותוקנה כפילות AID 2989555 בין batch101 ל-batch141; שתי הפרפרזות מהעותק הכפול מוזגו בזהות הקנונית, ומשפחת הראיות אוחדה. חמש הפניות חלופיות החזירו 429; לא בוצע crawler retry ולא נעקפו בקרות."
+  "note": "שמונה זהויות עבריות קיימות הועשרו בפרפרזה מחקרית אחת כל אחת. לא נוספו זהויות מקור חדשות ולא קודם מקור ל-Verified. נמצאה ותוקנה כפילות AID 2989555 בין batch101 ל-batch141; שתי הפרפרזות מהעותק הכפול מוזגו בזהות הקנונית, ומשפחת הראיות אוחדה. חמש הפניות חלופיות החזירו 429; לא בוצע crawler retry ולא נעקפו בקרות.",
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 14,
+    "affected_canonical_identity_count": 11,
+    "later_batches_with_in_place_updates": [
+      "149",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 1
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:59.515491+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

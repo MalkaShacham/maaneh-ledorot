@@ -4,8 +4,8 @@
   "generated": "2026-11-21",
   "reviewed_at": "2026-11-21T17:01:44+02:00",
   "title": "Batch 158 — בדיקה חוזרת של ערכי היום יום י״ט–כ״ז כסלו; העשרה קיימת ומועמד חדש בהמתנת dedup",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 9,
   "source_bodies_inspected": 9,
   "source_body_pages_opened": 9,
@@ -79,9 +79,22 @@
     "answer_eligible_propositions": 3985
   },
   "metrics_expected_after_source": "Projection only: two additional non-verbatim propositions enrich existing AID 528545 within its existing Evidence Family. AID 528553 is held in staging pending complete canonical deduplication and adds no answer-eligible identity or proposition. No Verified promotion is claimed.",
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1576,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3980
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1576,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3982,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": -3
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 0,
     "content_verified_unique_sources": 0,
@@ -149,7 +162,17 @@
     "full_canonical_index_scan": false,
     "full_canonical_index_size_bytes": 17579662,
     "status": "partial_scan_only_candidate_retained_in_staging",
-    "note": "The complete public-search index and all earlier content-research batches were not exhaustively scanned through the available connector. AID 528553 is therefore not added as a canonical identity or counted as answer-eligible."
+    "note": "The complete public-search index and all earlier content-research batches were not exhaustively scanned through the available connector. AID 528553 is therefore not added as a canonical identity or counted as answer-eligible.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 1,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true
   },
   "note": "Batch 158 adds two bounded source-grounded propositions to existing AID 528545, rechecks seven additional existing Hayom Yom entries, and stages AID 528553 with one body-grounded candidate proposition pending complete deduplication. AID 4666220 remained inaccessible; a different public source was inspected in the same run. No crawler retry, access-control bypass, full-text copying or Verified promotion occurred.",
   "source_body_review": [
@@ -305,5 +328,29 @@
   "records": [],
   "batch_file": "data/items/content-research-batch-158-2026-11-21.json",
   "quality_gate_followup": "Fixed a brittle readiness assertion for AID 5412963: its two bounded proposition locators are 244–245 and 245–249; the test now checks the proposition-level locator array rather than expecting a single merged 244–249 range.",
-  "reconciliation_attempt_note": "Full metrics reconciliation and commit-bound readiness checks will be evaluated by the existing workflows after this commit."
+  "reconciliation_attempt_note": "Full metrics reconciliation and commit-bound readiness checks will be evaluated by the existing workflows after this commit.",
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 2
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 3,
+    "affected_canonical_identity_count": 2,
+    "later_batches_with_in_place_updates": [
+      "160",
+      "163",
+      "164"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:07:02.943856+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

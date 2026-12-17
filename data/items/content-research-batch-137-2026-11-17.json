@@ -1609,20 +1609,37 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3664
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1395,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3644
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1406,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3667,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 12,
     "content_verified_unique_sources": 0,
     "answer_eligible_propositions": 25
   },
-  "metrics_delta_actual": null,
-  "reconciliation_variance": null,
-  "reconciliation_status": "pending_reconciliation",
-  "status": "pending_reconciliation",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 11,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 23
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 3
+  },
+  "reconciliation_status": "reconciled_with_variance",
+  "status": "reconciled_with_variance",
   "deduplication_check": {
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "preliminary_repository_code_search": {
       "checked_aids": [
         "2498908",
@@ -1641,10 +1658,57 @@
       "matches": [],
       "limitation": "Repository code search returned no matches, but the oversized public-search-index could not be fetched through the connector; this is not a full canonical deduplication scan."
     },
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": false,
-    "reconciliation_required": true
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "reconciliation_required": true,
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 2499039,
+        "evidence_family_id": "yechidus-event-aid2499039",
+        "files": [
+          "data/items/content-research-batch-137-2026-11-17.json",
+          "data/items/content-research-batch-147-2026-11-17.json"
+        ]
+      },
+      {
+        "aid": 2514160,
+        "evidence_family_id": "yechidus-16-tammuz-5744",
+        "files": [
+          "data/items/content-research-batch-137-2026-11-17.json",
+          "data/items/sie-translated-talks-5744-5745-2026-11-12-050.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 13
   },
-  "notes": "12 new candidate item identities are based on 12 inspected publisher translation bodies, not yet confirmed as 12 new canonical identities. Each event has its own Evidence Family; all 12 presentations remain non-independent translations. AID 5959845 was enriched in place. AID 4666220 yielded no inspectable body and was excluded. Full-index deduplication and measured post-batch metrics are pending the repository reconciliation workflow."
+  "notes": "12 new candidate item identities are based on 12 inspected publisher translation bodies, not yet confirmed as 12 new canonical identities. Each event has its own Evidence Family; all 12 presentations remain non-independent translations. AID 5959845 was enriched in place. AID 4666220 yielded no inspectable body and was excluded. Full-index deduplication and measured post-batch metrics are pending the repository reconciliation workflow.",
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 20,
+    "affected_canonical_identity_count": 14,
+    "later_batches_with_in_place_updates": [
+      "138",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:55.197629+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

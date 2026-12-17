@@ -2,8 +2,8 @@
   "batch_id": "153",
   "batch_file": "data/items/content-research-batch-153-2026-11-21.json",
   "reviewed_at": "2026-11-21T05:03:00+02:00",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 15,
   "source_bodies_inspected": 13,
   "source_body_pages_opened": 13,
@@ -39,7 +39,12 @@
     "answer_eligible_propositions": 3893
   },
   "metrics_expected_after_source": "Planning projection from batch153 local delta (+12 source families, +0 Verified, +25 paraphrases); not measured.",
-  "metrics_actual_after": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1538,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3894,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_delta_at_batch_boundary": {
     "answer_eligible_unique_sources": 12,
     "content_verified_unique_sources": 0,
@@ -324,8 +329,8 @@
   ],
   "existing_identity_rechecks": [],
   "deduplication_check": {
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "candidate_aids_found": [],
     "existing_aids_found": [
       2022582
@@ -333,17 +338,21 @@
     "new_aids_unique_within_checked_scope": true,
     "source_urls_unique": true,
     "evidence_family_ids_unique": true,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
     "public_index_snapshot_generated": "2026-11-15",
     "public_index_snapshot_entries": 9122,
     "recent_manual_batch_files_checked": 8,
     "recent_manual_batch_range": "145–152",
     "review_queue_records": 1022,
     "review_queue_matches": 0,
-    "post_addition_canonical_scan_pending": true,
-    "note": "בדיקת קדם-כפילות מול snapshot אינדקס ציבורי שנוצר ב-15.11.2026 (9,122 entries), מול קובצי batch 145–152 ומול 1,022 רשומות תור הבדיקה לא מצאה את 12 ה-AID החדשים. האינדקס ישן; קבצים קנוניים ותיקי batch ישנים יותר לא נסרקו במלואם. הייחודיות הסופית וכשירות כל יעד ממתינות לסריקה הקנונית של reconciliation."
+    "post_addition_canonical_scan_pending": false,
+    "note": "בדיקת קדם-כפילות מול snapshot אינדקס ציבורי שנוצר ב-15.11.2026 (9,122 entries), מול קובצי batch 145–152 ומול 1,022 רשומות תור הבדיקה לא מצאה את 12 ה-AID החדשים. האינדקס ישן; קבצים קנוניים ותיקי batch ישנים יותר לא נסרקו במלואם. הייחודיות הסופית וכשירות כל יעד ממתינות לסריקה הקנונית של reconciliation.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 13
   },
   "retrieval_synthesis": {
     "topic": "cross_family_practical_guidance_letters",
@@ -2008,5 +2017,38 @@
       "content_enrichment_batch_id": "153",
       "last_content_enriched_at": "2026-11-21"
     }
-  ]
+  ],
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1526,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3869
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 12,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 25
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 6,
+    "affected_canonical_identity_count": 3,
+    "later_batches_with_in_place_updates": [
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 2,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 1
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:07:01.200081+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {buildAnswerModel} from '../src/answer-engine.js';
+
+const corpus=JSON.parse(fs.readFileSync(new URL('../data/public-search-index.json',import.meta.url),'utf8')).entries;
+const synthetic=(proposition,{title='',family='synthetic-family'}={})=>({
+ id:family,title,has_content_evidence:true,status:'Verified',independent_witness:true,
+ evidence_family_id:family,response_propositions:[proposition],
+ response_proposition_locators:['synthetic inspected body'],
+ proposition_source_locator:'synthetic inspected body',documented_circumstances:proposition,
+ source_url:`https://example.org/${family}`
+});
+
+// These corpus questions were written after the records were reconciled and
+// are not route keys. They exercise direct claim retrieval and comparison.
+let answer=buildAnswerModel(corpus,'כיצד התבקשו לברר אם קיימים העתקים של מכתבים תורניים?');
+assert.equal(answer.answerable,true,'an unseen archive question must be answered from the inspected proposition');
+assert.equal(String(answer.sources[0]?.aid),'4666274');
+assert(answer.claims.some(c=>c.text.includes('בארכיון')));
+
+answer=buildAnswerModel(corpus,'מה ההבדל בין רוגז חינוכי לכעס פנימי?');
+assert.equal(answer.answerable,true,'an unseen comparative question must retrieve the matching inspected talk');
+assert.equal(String(answer.sources[0]?.aid),'5959845');
+assert(answer.claims.some(c=>c.text.includes('כעס פנימי')));
+
+// Paraphrases are matched at claim level (income/work, education/children,
+// pressure/anxiety), without a question-specific hard-coded branch.
+answer=buildAnswerModel([
+ synthetic('עבודה לשם הכנסה דורשת איזון עם חינוך הילדים והפחתת חרדה')
+],'איך משלבים פרנסה וחינוך ילדים בלי לחץ?');
+assert.equal(answer.answerable,true,'semantic paraphrases in the inspected claim must be retrievable');
+
+// Metadata can nominate a candidate but cannot make it answerable.
+answer=buildAnswerModel([
+ synthetic('המסמך עוסק בחינוך ילדים',{title:'ארכיון העתקים של מכתבים תורניים'})
+],'כיצד התבקשו לברר אם קיימים העתקים של מכתבים תורניים?');
+assert.equal(answer.answerable,false,'a title-only match must abstain');
+
+answer=buildAnswerModel(corpus,'מה נאמר על מסע למאדים והקמת מושבה?');
+assert.equal(answer.answerable,false,'the engine must abstain when no inspected proposition covers the novel subject');
+assert.equal(answer.reason,'insufficient_evidence');
+
+console.log('Unseen question generalization: 5 checks passed');

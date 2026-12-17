@@ -3,8 +3,8 @@
   "batch_file": "data/items/content-research-batch-108-2026-11-16.json",
   "title": "Batch 108 — Hebrew source-body follow-up and Yiddish text enrichment",
   "reviewed_at": "2026-11-16T01:29:53+02:00",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 10,
   "source_bodies_inspected": 10,
   "source_body_pages_opened": 10,
@@ -50,8 +50,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3111
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1050,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3109,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": -2
+  },
   "new_aids": [],
   "enriched_aids": [
     2989153,
@@ -115,8 +124,16 @@
     "translations_counted_as_independent_witnesses": 0,
     "scan_only_verification_used": 0,
     "checked_against": "אצוות 106–107, מזהי AID וכתובות המקור המדויקות, קובצי data/items וה-Evidence Family הקיימת לכל זהות; הסריקה הקנונית המלאה תתבצע ב-reconcile_metrics.py.",
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 10,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true
   },
   "existing_identity_updates": [
     {
@@ -327,5 +344,60 @@
     "content_verified_unique_sources": 0,
     "answer_eligible_propositions": 0
   },
-  "metrics_before_source": "Batch 107 metrics_expected_after; batch 108 is the audit envelope for the eight in-place enrichments."
+  "metrics_before_source": "Batch 107 metrics_expected_after; batch 108 is the audit envelope for the eight in-place enrichments.",
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1050,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3101
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 8
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 62,
+    "affected_canonical_identity_count": 20,
+    "later_batches_with_in_place_updates": [
+      "109",
+      "111",
+      "112",
+      "113",
+      "114",
+      "115",
+      "116",
+      "117",
+      "118",
+      "119",
+      "120",
+      "121",
+      "124",
+      "125",
+      "130",
+      "131",
+      "132",
+      "133",
+      "135",
+      "136",
+      "137",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:45.133116+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

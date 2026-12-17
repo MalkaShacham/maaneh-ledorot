@@ -4,8 +4,8 @@
   "generated": "2026-11-15",
   "reviewed_at": "2026-11-15T23:24:59+02:00",
   "title": "Batch 105 — Hebrew, English and Yiddish source-body review",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending",
+  "status": "reconciled",
+  "reconciliation_status": "reconciled",
   "reviewed_item_count": 16,
   "source_bodies_inspected": 16,
   "source_body_pages_opened": 16,
@@ -39,8 +39,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3070
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1033,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3070,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 0
+  },
   "new_aids": [
     2216588,
     2988982,
@@ -124,8 +133,49 @@
     "translations_counted_as_independent_witnesses": 0,
     "scan_only_verification_used": 0,
     "checked_against": "Current content-review queue; manual batches 055–104; bulk-indexed item files; item-path inventory; direct AID/source-page checks. Full canonical index reconciliation remains pending.",
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 5959941,
+        "evidence_family_id": "telegram-5730-yud-shevat-aid5959941",
+        "files": [
+          "data/items/content-research-batch-105-2026-11-15.json",
+          "data/items/content-research-batch-144-2026-11-17.json"
+        ]
+      },
+      {
+        "aid": 4280036,
+        "evidence_family_id": "telegram-5721-yud-shevat-aid4280036",
+        "files": [
+          "data/items/content-research-batch-105-2026-11-15.json",
+          "data/items/content-research-batch-144-2026-11-17.json"
+        ]
+      },
+      {
+        "aid": 2216588,
+        "evidence_family_id": "letter-5713-5-shevat-aid2216588",
+        "files": [
+          "data/items/content-research-batch-105-2026-11-15.json",
+          "data/items/content-research-batch-168-2026-11-22.json"
+        ]
+      },
+      {
+        "aid": 2988877,
+        "evidence_family_id": "sicha-5714-beshalach-12-shevat-aid2988877",
+        "files": [
+          "data/items/content-research-batch-100-2026-11-15.json",
+          "data/items/content-research-batch-141-2026-11-17.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 15,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true
   },
   "blocked_candidates": [
     {
@@ -1760,5 +1810,38 @@
       "rights_status": "copyrighted-link-only",
       "canonical_file": "data/items/content-research-batch-105-2026-11-15.json"
     }
-  ]
+  ],
+  "metrics_actual_before": null,
+  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
+  "metrics_delta_actual": null,
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 31,
+    "affected_canonical_identity_count": 12,
+    "later_batches_with_in_place_updates": [
+      "106",
+      "113",
+      "118",
+      "119",
+      "120",
+      "121",
+      "135",
+      "136",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T19:34:55.825512+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

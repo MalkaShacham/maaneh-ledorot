@@ -5,8 +5,8 @@
   "generated": "2026-11-17T14:59:33+02:00",
   "reviewed_at": "2026-11-17T14:59:33+02:00",
   "title": "Batch 141 — ten new source identities, one English derived letter excerpt and two in-place enrichments; fifteen inspected paraphrases",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 12,
   "source_bodies_inspected": 12,
   "source_body_pages_opened": 12,
@@ -78,13 +78,26 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3742
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1432,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3728
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1440,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3741,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 8,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 13
+  },
   "metrics_note": "Corrected after canonical collision discovery: AID 2989555 already existed in batch 101. The duplicate batch-141 record was removed and its two propositions merged into the batch-101 canonical identity. Expected family boundary is 1435 → 1445; 15 propositions remain new at the project level (13 on new identities, two on the existing AID 2989555). The earlier 2026-11-15 search-index snapshot was stale and missed the batch-101 identity.",
   "deduplication_check": {
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "index_generated": "2026-11-15",
     "index_entry_count": 9122,
     "checked_aids": [
@@ -100,17 +113,7 @@
       2988933,
       1244711
     ],
-    "canonical_identity_collisions": [
-      {
-        "aid": 2989555,
-        "canonical_file": "data/items/content-research-batch-101-2026-11-15.json",
-        "duplicate_file": "data/items/content-research-batch-141-2026-11-17.json",
-        "canonical_evidence_family_id": "sicha-5717-bereshit-aid2989555",
-        "duplicate_evidence_family_id": "sicha-5717-shabbat-bereishit-rosh-chodesh-cheshvan-aid2989555",
-        "resolution": "duplicate record removed; two inspected propositions merged into canonical identity",
-        "resolved": true
-      }
-    ],
+    "canonical_identity_collisions": [],
     "canonical_identity_collisions_resolved": 1,
     "canonical_identity_collisions_unresolved": 0,
     "new_aids_unique": false,
@@ -119,8 +122,31 @@
     "recent_batches_checked": "055–147: 89 content-research batch files; 12 bulk-indexed files and 40 mixed-authorized-content files also scanned",
     "review_queue_records": 1022,
     "review_queue_matches": 0,
-    "all_target_identities_answer_eligible": null,
-    "note": "The 2026-11-15 public-search-index snapshot was stale and missed AID 2989555, which already existed in batch101. A later canonical-file scan found the same AID/URL again in batch141 under a second Evidence Family ID. The duplicate record was removed and both propositions were merged into the batch101 identity. The large current search-index file could not be read through the connector; final full-index collision and answer-eligibility reconciliation remains pending."
+    "all_target_identities_answer_eligible": true,
+    "note": "The 2026-11-15 public-search-index snapshot was stale and missed AID 2989555, which already existed in batch101. A later canonical-file scan found the same AID/URL again in batch141 under a second Evidence Family ID. The duplicate record was removed and both propositions were merged into the batch101 identity. The large current search-index file could not be read through the connector; final full-index collision and answer-eligibility reconciliation remains pending.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 2988877,
+        "evidence_family_id": "sicha-5714-beshalach-12-shevat-aid2988877",
+        "files": [
+          "data/items/content-research-batch-100-2026-11-15.json",
+          "data/items/content-research-batch-141-2026-11-17.json"
+        ]
+      },
+      {
+        "aid": 2989386,
+        "evidence_family_id": "torat-menachem-5711-18-nissan-3rd-day-pesach-aid2989386",
+        "files": [
+          "data/items/content-research-batch-101-2026-11-15.json",
+          "data/items/content-research-batch-141-2026-11-17.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 12,
+    "missing_canonical_identities": []
   },
   "source_body_review": [
     {
@@ -1363,5 +1389,34 @@
     "answer_eligible_unique_sources": 10,
     "content_verified_unique_sources": 0,
     "answer_eligible_propositions": 15
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 19,
+    "affected_canonical_identity_count": 13,
+    "later_batches_with_in_place_updates": [
+      "142",
+      "143",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -5,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": -1
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:56.688339+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   }
 }

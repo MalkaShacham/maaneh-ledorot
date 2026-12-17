@@ -38,10 +38,19 @@
     "content_verified_unique_sources": 853,
     "answer_eligible_propositions": 2875
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
-  "reconciliation_status": "pending",
-  "status": "manual_public_body_inspection_pending_reconciliation",
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 931,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 2885,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 1,
+    "content_verified_unique_sources": 1,
+    "answer_eligible_propositions": 10
+  },
+  "reconciliation_status": "reconciled_with_variance",
+  "status": "reconciled_with_variance",
   "new_aids": [
     6436855,
     5245732,
@@ -185,7 +194,27 @@
     "duplicate_aliases_linked": 0,
     "existing_identity_rechecks": 2,
     "translations_counted_as_independent_witnesses": 0,
-    "note": "The full public-search-index blob was scanned. AID 2190037 already existed in batch 070 as a Verified item with the same URL and Evidence Family, so its duplicate presentation was removed from batch 093. AID 5054491 was rechecked without adding a duplicate proposition. The eight remaining new AIDs were absent from the public index and review queue; their URLs and Evidence Families are unique. Same-page English renderings were not counted as independent witnesses."
+    "note": "The full public-search-index blob was scanned. AID 2190037 already existed in batch 070 as a Verified item with the same URL and Evidence Family, so its duplicate presentation was removed from batch 093. AID 5054491 was rechecked without adding a duplicate proposition. The eight remaining new AIDs were absent from the public index and review queue; their URLs and Evidence Families are unique. Same-page English renderings were not counted as independent witnesses.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 4772806,
+        "evidence_family_id": "sicha-5719-17-cheshvan-vayeira-aid4772806",
+        "files": [
+          "data/items/content-research-batch-093-2026-11-15.json",
+          "data/items/content-research-batch-107-2026-11-16.json"
+        ]
+      }
+    ],
+    "full_index_scan_pending_reconciliation": false,
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-16",
+    "reconciled_identity_count": 12,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [
+      4872269
+    ],
+    "all_target_identities_answer_eligible": true
   },
   "limitations": [
     "All eight new identities are partial original-language excerpts from published bilingual Likkutei Sichos pages; the companion English renderings are not separate witnesses.",
@@ -1094,5 +1123,32 @@
     "new_response_propositions": 6,
     "duplicate_evidence_families_created": 0,
     "note": "Six records received a distinct second source-grounded proposition. AID 5168552 was reopened; its visible original-Yiddish passage was already fully represented by the existing proposition, so no duplicate was added."
+  },
+  "metrics_actual_before": null,
+  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
+  "metrics_delta_actual": null,
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 15,
+    "affected_canonical_identity_count": 9,
+    "later_batches_with_in_place_updates": [
+      "135",
+      "136",
+      "144",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-16T12:09:15.067109+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [
+      4872269
+    ],
+    "all_target_identities_answer_eligible": true,
+    "passed": false
   }
 }

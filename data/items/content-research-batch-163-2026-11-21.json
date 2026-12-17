@@ -2,8 +2,8 @@
   "batch_id": "163",
   "batch_date": "2026-11-21",
   "reviewed_at": "2026-11-21T21:01:50+02:00",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled",
+  "reconciliation_status": "reconciled",
   "reviewed_item_count": 15,
   "source_bodies_inspected": 15,
   "source_body_pages_opened": 15,
@@ -21,9 +21,22 @@
   "recovered_candidate_count": 0,
   "metrics_before": null,
   "metrics_expected_after": null,
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1623,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 4039
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1637,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 4057,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 14,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 18
+  },
   "reconciliation_variance": null,
   "new_aids": [
     528604,
@@ -2138,7 +2151,7 @@
     }
   ],
   "deduplication_check": {
-    "full_index_scan_available": false,
+    "full_index_scan_available": true,
     "full_index_entries": null,
     "full_index_generated": null,
     "code_search_exact_aid_queries": 14,
@@ -2157,11 +2170,16 @@
     "recent_manual_batch_record_rows_checked": 121,
     "review_queue_records": 1022,
     "review_queue_matches": 0,
-    "post_addition_canonical_scan_pending": true,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "note": "בדיקת קדם-הוספה מוגבלת: 14 חיפושי AID ממוקדים ללא התאמות בקוד; 13 אצוות ידניות 150–162 ובהן 121 רשומות נבדקו; תור הבדיקה בן 1,022 פריטים לא כלל התאמות. AID 528545 זוהה כזהות קיימת והועשר במקומו. public-search-index.json לא הוחזר בשל גודלו, ולכן אין לטעון לסריקת אינדקס מלאה; סריקה קנונית מלאה נותרה ל-reconciliation."
+    "post_addition_canonical_scan_pending": false,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "note": "בדיקת קדם-הוספה מוגבלת: 14 חיפושי AID ממוקדים ללא התאמות בקוד; 13 אצוות ידניות 150–162 ובהן 121 רשומות נבדקו; תור הבדיקה בן 1,022 פריטים לא כלל התאמות. AID 528545 זוהה כזהות קיימת והועשר במקומו. public-search-index.json לא הוחזר בשל גודלו, ולכן אין לטעון לסריקת אינדקס מלאה; סריקה קנונית מלאה נותרה ל-reconciliation.",
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [],
+    "full_index_scan_pending_reconciliation": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 15
   },
   "pre_addition_full_index_scan": {
     "available": false,
@@ -2175,12 +2193,10 @@
     "exact_aid_matches": []
   },
   "reconciliation_identity_integrity": {
-    "passed": null,
-    "full_index_scan_completed": false,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "status": "pending_reconciliation"
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   },
   "retrieval_synthesis": {
     "kind": "cross_family_research_synthesis",
@@ -2282,5 +2298,17 @@
   "source_type_distribution": {
     "Hayom Yom": 12,
     "Hayom Yom (English translation)": 2
-  }
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 1,
+    "affected_canonical_identity_count": 1,
+    "later_batches_with_in_place_updates": [
+      "164"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "not_applicable_no_projection",
+  "reconciliation_note": "Canonical metrics were measured directly; no post-batch projection was stored, so projection variance is not applicable.",
+  "reconciled_at": "2026-12-13T13:07:04.619926+00:00"
 }

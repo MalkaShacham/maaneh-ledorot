@@ -5,8 +5,8 @@
   "generated_at": "2026-11-15T19:30:52+02:00",
   "batch_file": "data/items/content-research-batch-100-2026-11-15.json",
   "title": "Manual public body review — nine Hebrew Sicha transcripts",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "review_method": "Manual public web/open inspection. Search was used only to discover candidates; nine item-level Hebrew body pages were opened and inspected directly. One Yechidus audio listing was opened and excluded because no readable transcript body was present.",
   "records_reviewed": 11,
   "reviewed_item_count": 11,
@@ -136,8 +136,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 2970
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 986,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 2972,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 2
+  },
   "deduplication_check": {
     "new_aids_unique": true,
     "new_source_urls_unique": true,
@@ -147,13 +156,28 @@
     "scan_only_verification_used": 0,
     "duplicate_alias_identities": 0,
     "checked_against": "Content-review queue; batches 055–060, 064–094 and 096–099; selected bulk-indexed files dated 2026-09-24 through 2026-09-27; GitHub code-search queries for all nine candidate AIDs. Full canonical reconciliation remains pending in scripts/reconcile_metrics.py.",
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "canonical_identity_collisions": [],
     "missing_canonical_identities": [],
     "new_aid_collisions": [],
     "preflight_exact_aid_search": "GitHub code search returned no matches for candidate AIDs; this is not a substitute for full filesystem reconciliation.",
-    "candidate_aids_found": []
+    "candidate_aids_found": [],
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 2988877,
+        "evidence_family_id": "sicha-5714-beshalach-12-shevat-aid2988877",
+        "files": [
+          "data/items/content-research-batch-100-2026-11-15.json",
+          "data/items/content-research-batch-141-2026-11-17.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-16",
+    "reconciled_identity_count": 10,
+    "all_target_identities_answer_eligible": true
   },
   "limitations": [
     "כל תשע הרשומות נשארות Parsed; אף אחת לא קודמה ל-Verified.",
@@ -1093,5 +1117,43 @@
       ],
       "note": "Sections 34–35 inspected; three non-verbatim propositions added in place. No new identity or Evidence Family."
     }
-  ]
+  ],
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 977,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 2952
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 9,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 20
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 27,
+    "affected_canonical_identity_count": 10,
+    "later_batches_with_in_place_updates": [
+      "113",
+      "118",
+      "119",
+      "120",
+      "121",
+      "135",
+      "136",
+      "144",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-16T07:58:59.328418+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

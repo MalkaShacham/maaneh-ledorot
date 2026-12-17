@@ -2,6 +2,7 @@
 import json, pathlib, re, datetime
 from content_readiness import answer_eligible, summarize
 from status_normalization import status_of
+from reconciliation_inputs import identity_reference
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 items=sorted((ROOT/"data/items").glob("*.json"))
 batches=sorted((ROOT/"data/staging/batches").glob("*.json"))
@@ -152,6 +153,7 @@ def candidate_dicts(obj):
                 or x.get("existing_identity") is True
                 or x.get("body_text_inspected") is True
                 or x.get("inspected_original_language_body") is True
+                or (x.get("result") in {"body_inspected", "blocked", "excluded", "not_promoted"} and "aid" in x)
                 or ("reason" in x and "handling" in x and "aid" in x)
                 or ("canonical_file" in x and "propositions_added" in x and "total_propositions_after" in x)
                 or ("identity_key" in x and "canonical_records_found" in x)
@@ -246,6 +248,20 @@ def is_pending_batch(data):
     # inspect the current corpus.
     if data.get("reconciliation_excluded") is True:
         return False
+    # A previously completed pass can uncover a canonical identity collision that
+    # is repaired later by linking both presentations to one Evidence Family.
+    # Re-audit those batches instead of freezing stale collision metadata forever.
+    dedup=data.get("deduplication_check") if isinstance(data.get("deduplication_check"),dict) else {}
+    if dedup.get("canonical_identity_collisions"):
+        return True
+    integrity=data.get("reconciliation_identity_integrity") if isinstance(data.get("reconciliation_identity_integrity"),dict) else {}
+    if data.get("reconciliation_status")=="reconciled_with_variance" and integrity.get("passed") is False:
+        return True
+    summary=(state.get("development_recovery") or {}).get("last_batch_summary") or {}
+    if (str(summary.get("batch_id") or "")==str(data.get("batch_id") or "")
+            and summary.get("reconciliation_status") in ("pending","pending_reconciliation")
+            and data.get("reconciliation_status") in ("reconciled","reconciled_with_variance")):
+        return True
     return (data.get("reconciliation_status") in ("pending","pending_reconciliation")
             or data.get("status") in ("pending","pending_reconciliation"))
 
@@ -279,36 +295,50 @@ previous_snapshot_metrics=None
 for selected_index, batch_info in enumerate(selected_batches):
     if selected_index in selected_chain_starts:
         previous_snapshot_metrics=None
+        # A collision repair can re-open a batch that already has a historical
+        # predecessor. Preserve that measured boundary instead of turning the
+        # re-audit into a synthetic chain with an unknown before-count.
+        reauditing=batch_info["data"].get("reconciliation_status") in ("reconciled","reconciled_with_variance")
+        if reauditing:
+            position=manual_batch_positions.get(str(batch_info["path"]),0)
+            if position>0:
+                prior=manual_batches[position-1]["data"].get("metrics_actual_after")
+                if isinstance(prior,dict): previous_snapshot_metrics=prior
     batch_path=batch_info["path"]; batch_data=batch_info["data"]
     batch_label=re.search(r"content-research-batch-(\d+)-",batch_path.name).group(1)
     target_identities=[]
-    def add_target(identity_key, aid=None, item_id=None):
-        if identity_key and not any(t["key"]==identity_key for t in target_identities):
-            target_identities.append({"key":identity_key,"aid":aid,"id":item_id})
+    def add_target(identity_key, aid=None, item_id=None, requires_answer_eligible=False):
+        existing=next((t for t in target_identities if t["key"]==identity_key),None)
+        if existing:
+            existing["requires_answer_eligible"]=bool(existing.get("requires_answer_eligible") or requires_answer_eligible)
+        elif identity_key:
+            target_identities.append({"key":identity_key,"aid":aid,"id":item_id,"requires_answer_eligible":bool(requires_answer_eligible)})
     for record in batch_data.get("records",[]):
         if not isinstance(record,dict): continue
         keys=identity_keys(record); stable=keys[0] if keys else None
         if stable:
             aid=str(record.get("aid") or "")
-            add_target(stable,aid if aid else None,record.get("id"))
+            add_target(stable,aid if aid else None,record.get("id"),bool(record.get("has_content_evidence") and record.get("response_propositions")))
     for update in batch_data.get("existing_identity_updates",[]):
         aid=str(update.get("aid") or "")
         if aid.isdigit():
-            add_target("aid:"+aid,aid,update.get("id"))
+            add_target("aid:"+aid,aid,update.get("id"),True)
         else:
             identity=str(update.get("identity") or update.get("id") or "")
             match=re.search(r"(\d+)$",identity)
-            if match: add_target("aid:"+match.group(1),match.group(1),update.get("id"))
+            if match: add_target("aid:"+match.group(1),match.group(1),update.get("id"),True)
             else:
                 item_id=str(update.get("id") or identity)
-                add_target("id:"+item_id,None,item_id)
+                add_target("id:"+item_id,None,item_id,True)
     for alias in batch_data.get("identity_alias_audit_targets",[]):
         alias_aid=str(alias.get("alias_aid") or ""); canonical_aid=str(alias.get("canonical_aid") or "")
         if alias_aid.isdigit(): add_target("aid:"+alias_aid,alias_aid,None)
         if canonical_aid.isdigit(): add_target("aid:"+canonical_aid,canonical_aid,None)
     for recheck in batch_data.get("existing_identity_rechecks",[]):
-        recheck_aid=str(recheck.get("aid") or "")
-        if recheck_aid.isdigit(): add_target("aid:"+recheck_aid,recheck_aid,recheck.get("id"))
+        recheck_aid,recheck_id=identity_reference(recheck)
+        # A recheck may deliberately confirm a metadata-only or blocked item and
+        # add no proposition; presence is required, answer eligibility is not.
+        if recheck_aid.isdigit(): add_target("aid:"+recheck_aid,recheck_aid,recheck_id,False)
 
     # Exclude later manual batches to calculate the actual corpus snapshot immediately
     # after this batch. Use all entries, not only the final deduplicated index.
@@ -396,7 +426,7 @@ for selected_index, batch_info in enumerate(selected_batches):
         family_ids=sorted({r.get("evidence_family_id") for r in matches if r.get("evidence_family_id")})
         same_family_duplicate=len(matches)>1 and len(family_ids)==1
         identity_collision=len(matches)>1 and not same_family_duplicate
-        audit.append({"identity_key":target["key"],"aid":int(target["aid"]) if target.get("aid") and str(target["aid"]).isdigit() else None,"id":target.get("id"),"canonical_records_found":len(matches),"matching_evidence_family_ids":family_ids,"same_family_duplicate":same_family_duplicate,"canonical_identity_collision":identity_collision,"records":matches,"selected_index_entry":{"present":bool(selected),"answer_eligible":bool(selected and answer_eligible(selected)),"status":selected.get("status") if selected else None,"evidence_family_id":selected.get("evidence_family_id") if selected else None,"canonical_file":selected.get("canonical_file") if selected else None,"proposition_count":len(selected.get("response_propositions") or []) if selected else 0,"proposition_source_locator":selected.get("proposition_source_locator") if selected else None,"independent_witness":selected.get("independent_witness") if selected else None} if selected else {"present":False}})
+        audit.append({"identity_key":target["key"],"aid":int(target["aid"]) if target.get("aid") and str(target["aid"]).isdigit() else None,"id":target.get("id"),"requires_answer_eligible":bool(target.get("requires_answer_eligible")),"canonical_records_found":len(matches),"matching_evidence_family_ids":family_ids,"same_family_duplicate":same_family_duplicate,"canonical_identity_collision":identity_collision,"records":matches,"selected_index_entry":{"present":bool(selected),"answer_eligible":bool(selected and answer_eligible(selected)),"status":selected.get("status") if selected else None,"evidence_family_id":selected.get("evidence_family_id") if selected else None,"canonical_file":selected.get("canonical_file") if selected else None,"proposition_count":len(selected.get("response_propositions") or []) if selected else 0,"proposition_source_locator":selected.get("proposition_source_locator") if selected else None,"independent_witness":selected.get("independent_witness") if selected else None} if selected else {"present":False}})
     expected=batch_data.get("metrics_expected_after")
     if isinstance(expected,dict) and expected:
         variance={k:snapshot_metrics[k]-int(expected.get(k,snapshot_metrics[k])) for k in ("answer_eligible_unique_sources","content_verified_unique_sources","answer_eligible_propositions")}
@@ -428,7 +458,7 @@ for selected_index, batch_info in enumerate(selected_batches):
         dedup["reconciled_identity_count"]=len(audit)
         dedup["canonical_identity_collisions"]=collisions
         dedup["missing_canonical_identities"]=missing
-        dedup["all_target_identities_answer_eligible"]=bool(audit) and all(x.get("selected_index_entry",{}).get("answer_eligible") for x in audit)
+        dedup["all_target_identities_answer_eligible"]=bool(audit) and all((not x.get("requires_answer_eligible")) or x.get("selected_index_entry",{}).get("answer_eligible") for x in audit)
         identity_integrity_ok=(not collisions and not missing and dedup["all_target_identities_answer_eligible"])
         batch_data["reconciliation_identity_integrity"]={"canonical_identity_collisions":collisions,"missing_canonical_identities":missing,"all_target_identities_answer_eligible":dedup["all_target_identities_answer_eligible"],"passed":identity_integrity_ok}
         if not identity_integrity_ok:
@@ -452,9 +482,11 @@ for selected_index, batch_info in enumerate(selected_batches):
     if isinstance(summary,dict) and str(summary.get("batch_id"))==str(batch_data.get("batch_id")):
         readiness_keys=("answer_eligible_unique_sources","content_verified_unique_sources","answer_eligible_propositions")
         summary["metrics_actual_before"]=batch_data["metrics_actual_before"]
+        summary["metrics_actual_after"]={k:snapshot_metrics[k] for k in readiness_keys}
         summary["metrics_after_actual"]={k:snapshot_metrics[k] for k in readiness_keys}
         summary["metrics_delta_actual"]=batch_data["metrics_delta_actual"]
         summary["status"]=batch_data["reconciliation_status"]
+        summary["reconciliation_status"]=batch_data["reconciliation_status"]
     batch_path.write_text(json.dumps(batch_data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 if selected_batches:
@@ -479,9 +511,26 @@ if selected_batches:
     if state.get("current_batch_file"):
         dev_state["current_batch_file"]=state["current_batch_file"]
     if selected_batches:
-        latest_selected=selected_batches[-1]
-        dev_state["last_completed_batch"]=str(latest_selected["data"].get("batch_id") or "")
-        dev_state["last_completed_batch_file"]=str(latest_selected["path"].relative_to(ROOT))
+        current_id=str(state.get("current_batch") or "")
+        current_history=next((x for x in reconciliation_audit_history if str(x.get("batch_id") or "")==current_id),None)
+        if current_history and current_history.get("reconciliation_status") in ("reconciled","reconciled_with_variance"):
+            dev_state["last_completed_batch"]=current_id
+            dev_state["last_completed_batch_file"]=current_history.get("batch_file")
+            # Historical re-audits must not move the recovery cursor backwards.
+            dev_state["last_reconciliation"]={**current_history,"generated":today}
+        else:
+            latest_selected=max(selected_batches,key=lambda x:int(str(x["data"].get("batch_id") or "0")) if str(x["data"].get("batch_id") or "").isdigit() else -1)
+            dev_state["last_completed_batch"]=str(latest_selected["data"].get("batch_id") or "")
+            dev_state["last_completed_batch_file"]=str(latest_selected["path"].relative_to(ROOT))
+
+# Keep the cursor correct even on a later no-op reconciliation run.
+dev_state=state.setdefault("development_recovery",{})
+current_id=str(state.get("current_batch") or "")
+current_history=next((x for x in reconciliation_audit_history if str(x.get("batch_id") or "")==current_id),None)
+if current_history and current_history.get("reconciliation_status") in ("reconciled","reconciled_with_variance"):
+    dev_state["last_completed_batch"]=current_id
+    dev_state["last_completed_batch_file"]=current_history.get("batch_file")
+    dev_state["last_reconciliation"]={**current_history,"generated":today}
 
 print("search_index_count",len(search_entries))
 out.update(summarize(search_index["entries"]))

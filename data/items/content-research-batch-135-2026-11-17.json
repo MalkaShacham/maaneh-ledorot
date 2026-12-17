@@ -1478,8 +1478,17 @@
     "content_verified_unique_sources": 0,
     "answer_eligible_propositions": 28
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1373,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3593
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1383,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3621,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
   "metrics_after_actual": null,
   "deduplication_check": {
     "new_aids_unique": true,
@@ -1490,11 +1499,11 @@
     "same_family_duplicate_count": 0,
     "duplicate_alias_identities": 1,
     "translations_counted_as_independent_witnesses": 0,
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
-    "all_target_identities_answer_eligible": null,
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "checked_against": "נבדקו תור הביקורת, 77 קובצי content-research-batch ו-12 קובצי bulk-indexed; AID 2279298 זוהה כרשומה קיימת בבאצ׳ 107 והועשר in-place. סריקה קנונית מלאה של כל קובצי המקור עדיין תבוצע ב-reconciliation.",
     "review_queue_records": 1022,
     "review_queue_matches": 0,
@@ -1503,9 +1512,30 @@
       "134"
     ],
     "note": "AID 2279298 אינו מקור חדש: שלוש הפרופוזיציות הועברו לרשומה הקיימת בבאצ׳ 107 ובאותה Evidence Family. סריקה מלאה של כל הקבצים נדרשת לפני קביעת היעדר התנגשויות נוספות.",
-    "new_source_identity_count": 10
+    "new_source_identity_count": 10,
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 2277173,
+        "evidence_family_id": "igrot-letter-811-28-marcheshvan-5711-aid2277173",
+        "files": [
+          "data/items/content-research-batch-135-2026-11-17.json",
+          "data/items/content-research-batch-156-2026-11-21.json"
+        ]
+      },
+      {
+        "aid": 4096303,
+        "evidence_family_id": "igrot-letter-5737-21-cheshvan-vol32-page48",
+        "files": [
+          "data/items/content-research-batch-073-2026-11-13.json"
+        ]
+      }
+    ],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 11
   },
-  "reconciliation_status": "pending_reconciliation",
+  "reconciliation_status": "reconciled_with_variance",
   "reconciled_metrics": null,
   "expected_metrics_after": {
     "answer_eligible_unique_sources": 1386,
@@ -1574,5 +1604,43 @@
   },
   "reconciliation_requested_at": "2026-11-17T06:03:00+02:00",
   "reconciliation_requested_reason": "Trigger the existing push-based full-index reconciliation for batch 135 after the content and tests were committed; no workflow, schedule, audience or permission changes.",
-  "note": " Reconciliation correction: AID 2279298 was already canonical in batch 107; its three new propositions were merged into that existing identity and the duplicate batch-135 record removed. Batch 135 therefore contributes nine new families and enriches two existing identities."
+  "note": " Reconciliation correction: AID 2279298 was already canonical in batch 107; its three new propositions were merged into that existing identity and the duplicate batch-135 record removed. Batch 135 therefore contributes nine new families and enriches two existing identities.",
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 10,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 28
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 20,
+    "affected_canonical_identity_count": 13,
+    "later_batches_with_in_place_updates": [
+      "136",
+      "137",
+      "138",
+      "139",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -1,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 5
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "status": "reconciled_with_variance",
+  "reconciled_at": "2026-12-13T13:06:54.547221+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

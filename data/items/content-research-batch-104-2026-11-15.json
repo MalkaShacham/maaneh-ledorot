@@ -4,8 +4,8 @@
   "generated": "2026-11-15",
   "reviewed_at": "2026-11-15T23:06:00+02:00",
   "title": "Canonical fuller Hebrew publication of the housewarming and mezuzah letter",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "review_method": "Direct public publisher body open via web reader; no runner-side crawler.",
   "reviewed_item_count": 1,
   "source_bodies_inspected": 1,
@@ -55,8 +55,17 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3043
   },
-  "metrics_actual_after": null,
-  "reconciliation_variance": null,
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1020,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3045,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 2
+  },
   "source_body_inspection_method": "The public Chabad.org/TheRebbe.org AID 4872269 page was opened. The complete visible Hebrew letter body lines 288–297 were inspected, including the housewarming discussion and mezuzah sequence at lines 295–296. The publisher note at lines 301–303 states that the letter was printed in Likkutei Sichot vol. 18 p.448 and completed from a photograph. The photograph, autograph, incoming letter and secretariat copy were not inspected.",
   "crawler_retry": false,
   "access_control_bypassed": false,
@@ -108,21 +117,16 @@
       "092",
       "103"
     ],
-    "same_family_duplicate_presentations": [
-      {
-        "aid": 5357409,
-        "evidence_family_id": "igrot-letter-5715-11-tevet-aid4872269",
-        "files": [
-          "data/items/content-research-batch-058-2026-11-12.json",
-          "data/items/content-research-batch-104-2026-11-15.json"
-        ]
-      }
-    ],
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "same_family_duplicate_presentations": [],
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "canonical_identity_collisions": [],
     "missing_canonical_identities": [],
-    "all_target_identities_answer_eligible": false
+    "all_target_identities_answer_eligible": true,
+    "canonical_identity_collision_details": [],
+    "post_addition_canonical_scan_pending": false,
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 2
   },
   "records": [
     {
@@ -299,5 +303,46 @@
     "full_text_copied": false,
     "limitations": "Only the public publisher body was inspected. The publisher-referenced photograph and the autograph, incoming letter and secretariat copy were not inspected."
   },
-  "notes": "One new canonical item identity was added to an already-counted Evidence Family. Its three source-grounded paraphrases exactly reuse the existing AID 5357409 family propositions with matching circumstances, conditions and audience, so the unique proposition metric is expected to remain unchanged. AID 5357409 remains non-independent."
+  "notes": "One new canonical item identity was added to an already-counted Evidence Family. Its three source-grounded paraphrases exactly reuse the existing AID 5357409 family propositions with matching circumstances, conditions and audience, so the unique proposition metric is expected to remain unchanged. AID 5357409 remains non-independent.",
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1020,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3045
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 0,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 0
+  },
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 31,
+    "affected_canonical_identity_count": 12,
+    "later_batches_with_in_place_updates": [
+      "106",
+      "113",
+      "118",
+      "119",
+      "120",
+      "121",
+      "135",
+      "136",
+      "141",
+      "144",
+      "148",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:43.768514+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
+  }
 }

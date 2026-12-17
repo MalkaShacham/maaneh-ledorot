@@ -12,8 +12,8 @@
     "batch_date": "2026-11-22",
     "reviewed_at": "2026-11-22T03:48:50+02:00",
     "title": "Batch 168 — eleven new identities (ten Hebrew/mixed Hebrew-Yiddish Hayom Yom entries and one English published correspondence item)",
-    "status": "pending_reconciliation",
-    "reconciliation_status": "pending_reconciliation",
+    "status": "reconciled",
+    "reconciliation_status": "reconciled",
     "reviewed_item_count": 14,
     "source_bodies_inspected": 12,
     "source_body_pages_opened": 12,
@@ -31,9 +31,22 @@
     "recovered_candidate_count": 0,
     "metrics_before": null,
     "metrics_expected_after": null,
-    "metrics_actual_before": null,
-    "metrics_actual_after": null,
-    "metrics_delta_actual": null,
+    "metrics_actual_before": {
+      "answer_eligible_unique_sources": 1662,
+      "content_verified_unique_sources": 854,
+      "answer_eligible_propositions": 4088
+    },
+    "metrics_actual_after": {
+      "answer_eligible_unique_sources": 1662,
+      "content_verified_unique_sources": 854,
+      "answer_eligible_propositions": 4088,
+      "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+    },
+    "metrics_delta_actual": {
+      "answer_eligible_unique_sources": 0,
+      "content_verified_unique_sources": 0,
+      "answer_eligible_propositions": 0
+    },
     "reconciliation_variance": null,
     "new_aids": [
       528674,
@@ -707,7 +720,8 @@
     "reviewed_source_type_distribution": {
       "Hayom Yom": 11,
       "Rebbe correspondence letter": 1
-    }
+    },
+    "reconciled_at": "2026-12-14T00:18:18.963038+00:00"
   },
   "previous_manual_web_review": {
     "schema": "content-research-batch-v1",
@@ -715,8 +729,8 @@
     "batch_date": "2026-11-22",
     "reviewed_at": "2026-11-22T03:01:06+02:00",
     "title": "Batch 167 — thirteen new identities (12 Hebrew/Yiddish Hayom Yom entries and one English correspondence item), one in-place enrichment",
-    "status": "pending_reconciliation",
-    "reconciliation_status": "pending_reconciliation",
+    "status": "reconciled",
+    "reconciliation_status": "reconciled",
     "reviewed_item_count": 16,
     "source_bodies_inspected": 14,
     "source_body_pages_opened": 14,
@@ -734,9 +748,22 @@
     "recovered_candidate_count": 0,
     "metrics_before": null,
     "metrics_expected_after": null,
-    "metrics_actual_before": null,
-    "metrics_actual_after": null,
-    "metrics_delta_actual": null,
+    "metrics_actual_before": {
+      "answer_eligible_unique_sources": 1661,
+      "content_verified_unique_sources": 854,
+      "answer_eligible_propositions": 4086
+    },
+    "metrics_actual_after": {
+      "answer_eligible_unique_sources": 1662,
+      "content_verified_unique_sources": 854,
+      "answer_eligible_propositions": 4088,
+      "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+    },
+    "metrics_delta_actual": {
+      "answer_eligible_unique_sources": 1,
+      "content_verified_unique_sources": 0,
+      "answer_eligible_propositions": 2
+    },
     "reconciliation_variance": null,
     "new_aids": [
       528661,
@@ -1185,7 +1212,8 @@
     ],
     "non_independent_presentations_reviewed": 0,
     "translation_presentations_reviewed": 0,
-    "translation_presentations": []
+    "translation_presentations": [],
+    "reconciled_at": "2026-12-13T13:07:05.961901+00:00"
   },
   "last_manual_web_review": {
     "schema": "content-research-batch-v1",
@@ -1193,8 +1221,8 @@
     "batch_date": "2026-11-22",
     "reviewed_at": "2026-11-22T03:48:50+02:00",
     "title": "Batch 168 — eleven new identities (ten Hebrew/mixed Hebrew-Yiddish Hayom Yom entries and one English published correspondence item)",
-    "status": "pending_reconciliation",
-    "reconciliation_status": "pending_reconciliation",
+    "status": "reconciled",
+    "reconciliation_status": "reconciled",
     "reviewed_item_count": 14,
     "source_bodies_inspected": 12,
     "source_body_pages_opened": 12,
@@ -1212,9 +1240,22 @@
     "recovered_candidate_count": 0,
     "metrics_before": null,
     "metrics_expected_after": null,
-    "metrics_actual_before": null,
-    "metrics_actual_after": null,
-    "metrics_delta_actual": null,
+    "metrics_actual_before": {
+      "answer_eligible_unique_sources": 1662,
+      "content_verified_unique_sources": 854,
+      "answer_eligible_propositions": 4088
+    },
+    "metrics_actual_after": {
+      "answer_eligible_unique_sources": 1662,
+      "content_verified_unique_sources": 854,
+      "answer_eligible_propositions": 4088,
+      "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+    },
+    "metrics_delta_actual": {
+      "answer_eligible_unique_sources": 0,
+      "content_verified_unique_sources": 0,
+      "answer_eligible_propositions": 0
+    },
     "reconciliation_variance": null,
     "new_aids": [
       528674,
@@ -1888,7 +1929,8 @@
     "reviewed_source_type_distribution": {
       "Hayom Yom": 11,
       "Rebbe correspondence letter": 1
-    }
+    },
+    "reconciled_at": "2026-12-14T00:18:18.963038+00:00"
   },
   "last_manual_review": {
     "schema": "content-research-batch-v1",
@@ -2598,8 +2640,8 @@
       "batch_id": "127",
       "batch_file": "data/items/content-research-batch-127-2026-11-16.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 15,
       "existing_identities_enriched": 1,
       "new_response_propositions": 22,
@@ -2607,16 +2649,35 @@
       "total_new_paraphrase_entries": 23,
       "source_bodies_inspected": 16,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1255,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3406
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1270,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3430,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 15,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 24
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 5
+      },
+      "reconciled_at": "2026-12-13T13:06:51.524729+00:00"
     },
     {
       "batch_id": "128",
       "batch_file": "data/items/content-research-batch-128-2026-11-16.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 18,
       "existing_identities_enriched": 5,
       "new_response_propositions": 24,
@@ -2624,16 +2685,35 @@
       "total_new_paraphrase_entries": 24,
       "source_bodies_inspected": 22,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1270,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3430
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1288,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3454,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 18,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 24
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 5
+      },
+      "reconciled_at": "2026-12-13T13:06:51.898570+00:00"
     },
     {
       "batch_id": "129",
       "batch_file": "data/items/content-research-batch-129-2026-11-16.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 12,
       "existing_identities_enriched": 1,
       "new_response_propositions": 20,
@@ -2641,16 +2721,35 @@
       "total_new_paraphrase_entries": 21,
       "source_bodies_inspected": 13,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1288,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3454
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1300,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3475,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 12,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 21
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 5
+      },
+      "reconciled_at": "2026-12-13T13:06:52.268884+00:00"
     },
     {
       "batch_id": "130",
       "batch_file": "data/items/content-research-batch-130-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 15,
       "existing_identities_enriched": 1,
       "new_response_propositions": 23,
@@ -2658,16 +2757,35 @@
       "total_new_paraphrase_entries": 24,
       "source_bodies_inspected": 17,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1300,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3475
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1315,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3499,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 15,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 24
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 5
+      },
+      "reconciled_at": "2026-12-13T13:06:52.665488+00:00"
     },
     {
       "batch_id": "131",
       "batch_file": "data/items/content-research-batch-131-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 14,
       "existing_identities_enriched": 1,
       "new_response_propositions": 19,
@@ -2675,16 +2793,35 @@
       "total_new_paraphrase_entries": 20,
       "source_bodies_inspected": 15,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1315,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3499
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1328,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3519,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 13,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 20
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 5
+      },
+      "reconciled_at": "2026-12-13T13:06:53.066182+00:00"
     },
     {
       "batch_id": "132",
       "batch_file": "data/items/content-research-batch-132-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 16,
       "existing_identities_enriched": 1,
       "new_response_propositions": 23,
@@ -2692,16 +2829,35 @@
       "total_new_paraphrase_entries": 26,
       "source_bodies_inspected": 17,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1328,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3519
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1344,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3545,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 16,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 26
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 5
+      },
+      "reconciled_at": "2026-12-13T13:06:53.436961+00:00"
     },
     {
       "batch_id": "133",
       "batch_file": "data/items/content-research-batch-133-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": null,
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 19,
       "existing_identities_enriched": 1,
       "new_response_propositions": 26,
@@ -2709,16 +2865,35 @@
       "total_new_paraphrase_entries": null,
       "source_bodies_inspected": 20,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1344,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3545
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1363,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3572,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 19,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 27
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 5
+      },
+      "reconciled_at": "2026-12-13T13:06:53.813207+00:00"
     },
     {
       "batch_id": "134",
       "batch_file": "data/items/content-research-batch-134-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 10,
       "existing_identities_enriched": 1,
       "new_response_propositions": 20,
@@ -2726,16 +2901,35 @@
       "total_new_paraphrase_entries": 21,
       "source_bodies_inspected": 11,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1363,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3572
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1373,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3593,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 10,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 21
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 5
+      },
+      "reconciled_at": "2026-12-13T13:06:54.193571+00:00"
     },
     {
       "batch_id": "135",
       "batch_file": "data/items/content-research-batch-135-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 10,
       "existing_identities_enriched": 1,
       "new_response_propositions": 25,
@@ -2743,16 +2937,35 @@
       "total_new_paraphrase_entries": 28,
       "source_bodies_inspected": 11,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1373,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3593
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1383,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3621,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 10,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 28
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -1,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 5
+      },
+      "reconciled_at": "2026-12-13T13:06:54.547221+00:00"
     },
     {
       "batch_id": "136",
       "batch_file": "data/items/content-research-batch-136-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 12,
       "existing_identities_enriched": 1,
       "new_response_propositions": 22,
@@ -2760,16 +2973,35 @@
       "total_new_paraphrase_entries": 23,
       "source_bodies_inspected": 13,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1383,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3621
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1395,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3644,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 12,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 23
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -1,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 5
+      },
+      "reconciled_at": "2026-12-13T13:06:54.879698+00:00"
     },
     {
       "batch_id": "137",
       "batch_file": "data/items/content-research-batch-137-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 12,
       "existing_identities_enriched": 1,
       "new_response_propositions": 24,
@@ -2777,16 +3009,35 @@
       "total_new_paraphrase_entries": 25,
       "source_bodies_inspected": 13,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1395,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3644
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1406,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3667,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 11,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 23
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 3
+      },
+      "reconciled_at": "2026-12-13T13:06:55.197629+00:00"
     },
     {
       "batch_id": "138",
       "batch_file": "data/items/content-research-batch-138-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 12,
       "existing_identities_enriched": 1,
       "new_response_propositions": 24,
@@ -2794,16 +3045,35 @@
       "total_new_paraphrase_entries": 25,
       "source_bodies_inspected": 13,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1406,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3667
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1418,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3692,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 12,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 25
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 3
+      },
+      "reconciled_at": "2026-12-13T13:06:55.508690+00:00"
     },
     {
       "batch_id": "139",
       "batch_file": "data/items/content-research-batch-139-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 12,
       "existing_identities_enriched": 2,
       "new_response_propositions": 24,
@@ -2811,16 +3081,35 @@
       "total_new_paraphrase_entries": 27,
       "source_bodies_inspected": 15,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1418,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3692
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1430,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3719,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 12,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 27
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 3
+      },
+      "reconciled_at": "2026-12-13T13:06:55.831640+00:00"
     },
     {
       "batch_id": "140",
       "batch_file": "data/items/content-research-batch-140-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 3,
       "existing_identities_enriched": 5,
       "new_response_propositions": 6,
@@ -2828,16 +3117,35 @@
       "total_new_paraphrase_entries": 11,
       "source_bodies_inspected": 10,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1430,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3719
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1432,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3728,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 9
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -3,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 1
+      },
+      "reconciled_at": "2026-12-13T13:06:56.223148+00:00"
     },
     {
       "batch_id": "141",
       "batch_file": "data/items/content-research-batch-141-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 11,
       "existing_identities_enriched": 1,
       "new_response_propositions": 15,
@@ -2845,16 +3153,35 @@
       "total_new_paraphrase_entries": 15,
       "source_bodies_inspected": 12,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1432,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3728
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1440,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3741,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 8,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 13
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -5,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": -1
+      },
+      "reconciled_at": "2026-12-13T13:06:56.688339+00:00"
     },
     {
       "batch_id": "142",
       "batch_file": "data/items/content-research-batch-142-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 11,
       "existing_identities_enriched": 1,
       "new_response_propositions": 15,
@@ -2862,16 +3189,35 @@
       "total_new_paraphrase_entries": 16,
       "source_bodies_inspected": 12,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1440,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3741
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1450,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3754,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 10,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 13
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -6,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": -4
+      },
+      "reconciled_at": "2026-12-13T13:06:57.147233+00:00"
     },
     {
       "batch_id": "143",
       "batch_file": "data/items/content-research-batch-143-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 12,
       "existing_identities_enriched": 1,
       "new_response_propositions": 23,
@@ -2879,20 +3225,27 @@
       "total_new_paraphrase_entries": 25,
       "source_bodies_inspected": 13,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": {
-        "answer_eligible_unique_sources": 1450,
+      "metrics_actual_before": null,
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1462,
         "content_verified_unique_sources": 854,
-        "answer_eligible_propositions": 3751
+        "answer_eligible_propositions": 3776,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
       },
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_delta_actual": null,
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": 0,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 0
+      },
+      "reconciled_at": "2026-12-13T13:06:57.540808+00:00"
     },
     {
       "batch_id": "144",
       "batch_file": "data/items/content-research-batch-144-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 13,
       "existing_identities_enriched": 2,
       "new_response_propositions": 19,
@@ -2900,16 +3253,35 @@
       "total_new_paraphrase_entries": 21,
       "source_bodies_inspected": 15,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1462,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3776
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1474,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3793,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 12,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 17
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -3,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": -4
+      },
+      "reconciled_at": "2026-12-13T13:06:57.912419+00:00"
     },
     {
       "batch_id": "145",
       "batch_file": "data/items/content-research-batch-145-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 12,
       "existing_identities_enriched": 1,
       "new_response_propositions": 12,
@@ -2917,16 +3289,35 @@
       "total_new_paraphrase_entries": 13,
       "source_bodies_inspected": 13,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1474,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3793
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1485,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3804,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 11,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 11
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -4,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": -6
+      },
+      "reconciled_at": "2026-12-13T13:06:58.322928+00:00"
     },
     {
       "batch_id": "146",
       "batch_file": "data/items/content-research-batch-146-2026-11-17.json",
       "batch_date": null,
-      "status": "manual_public_body_inspection_pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 8,
       "existing_identities_enriched": 1,
       "new_response_propositions": 10,
@@ -2934,16 +3325,35 @@
       "total_new_paraphrase_entries": 11,
       "source_bodies_inspected": 9,
       "content_verified_unique_sources_added": null,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1485,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3804
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1492,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3812,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 7,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 8
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -4,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": -9
+      },
+      "reconciled_at": "2026-12-13T13:06:58.757436+00:00"
     },
     {
       "batch_id": "147",
       "batch_file": "data/items/content-research-batch-147-2026-11-17.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 8,
       "existing_identities_enriched": 1,
       "new_response_propositions": 8,
@@ -2951,16 +3361,35 @@
       "total_new_paraphrase_entries": 9,
       "source_bodies_inspected": 9,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1492,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3812
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1497,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3818,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 5,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 6
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": 1,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 3
+      },
+      "reconciled_at": "2026-12-13T13:06:59.174028+00:00"
     },
     {
       "batch_id": "149",
       "batch_file": "data/items/content-research-batch-149-2026-11-18.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": null,
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 8,
       "existing_identities_enriched": 1,
       "new_response_propositions": 14,
@@ -2968,16 +3397,35 @@
       "total_new_paraphrase_entries": null,
       "source_bodies_inspected": 9,
       "content_verified_unique_sources_added": null,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1497,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3824
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1505,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3839,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 8,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 15
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": 2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 1
+      },
+      "reconciled_at": "2026-12-13T13:06:59.836434+00:00"
     },
     {
       "batch_id": "150",
       "batch_file": "data/items/content-research-batch-150-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 10,
       "existing_identities_enriched": 1,
       "new_response_propositions": 10,
@@ -2985,16 +3433,35 @@
       "total_new_paraphrase_entries": 11,
       "source_bodies_inspected": 11,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1505,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3839
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1515,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3850,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 10,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 11
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": 2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 1
+      },
+      "reconciled_at": "2026-12-13T13:07:00.174488+00:00"
     },
     {
       "batch_id": "151",
       "batch_file": "data/items/content-research-batch-151-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 3,
       "existing_identities_enriched": 6,
       "new_response_propositions": 3,
@@ -3002,16 +3469,35 @@
       "total_new_paraphrase_entries": 9,
       "source_bodies_inspected": 11,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1515,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3850
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1518,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3859,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 3,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 9
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": 2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 1
+      },
+      "reconciled_at": "2026-12-13T13:07:00.511111+00:00"
     },
     {
       "batch_id": "152",
       "batch_file": "data/items/content-research-batch-152-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 8,
       "existing_identities_enriched": 1,
       "new_response_propositions": 8,
@@ -3019,16 +3505,35 @@
       "total_new_paraphrase_entries": 10,
       "source_bodies_inspected": 9,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1518,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3859
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1526,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3869,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 8,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 10
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": 2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 1
+      },
+      "reconciled_at": "2026-12-13T13:07:00.871404+00:00"
     },
     {
       "batch_id": "153",
       "batch_file": "data/items/content-research-batch-153-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 12,
       "existing_identities_enriched": 1,
       "new_response_propositions": 24,
@@ -3036,16 +3541,35 @@
       "total_new_paraphrase_entries": 25,
       "source_bodies_inspected": 13,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1526,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3869
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1538,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3894,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 12,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 25
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": 2,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 1
+      },
+      "reconciled_at": "2026-12-13T13:07:01.200081+00:00"
     },
     {
       "batch_id": "154",
       "batch_file": "data/items/content-research-batch-154-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 12,
       "existing_identities_enriched": 0,
       "new_response_propositions": 24,
@@ -3054,15 +3578,26 @@
       "source_bodies_inspected": 12,
       "content_verified_unique_sources_added": 0,
       "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1550,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3918,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": null,
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": 1,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 1
+      },
+      "reconciled_at": "2026-12-13T13:07:01.534508+00:00"
     },
     {
       "batch_id": "155",
       "batch_file": "data/items/content-research-batch-155-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 12,
       "existing_identities_enriched": 2,
       "new_response_propositions": 24,
@@ -3071,15 +3606,26 @@
       "source_bodies_inspected": 13,
       "content_verified_unique_sources_added": 0,
       "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1561,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3944,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": null,
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": 0,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 0
+      },
+      "reconciled_at": "2026-12-13T13:07:01.908601+00:00"
     },
     {
       "batch_id": "156",
       "batch_file": "data/items/content-research-batch-156-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 8,
       "existing_identities_enriched": 1,
       "new_response_propositions": 23,
@@ -3087,16 +3633,35 @@
       "total_new_paraphrase_entries": 27,
       "source_bodies_inspected": 9,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1561,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3944
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1568,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3968,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 7,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 24
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -1,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": -3
+      },
+      "reconciled_at": "2026-12-13T13:07:02.246287+00:00"
     },
     {
       "batch_id": "157",
       "batch_file": "data/items/content-research-batch-157-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 8,
       "existing_identities_enriched": 0,
       "new_response_propositions": 12,
@@ -3104,16 +3669,35 @@
       "total_new_paraphrase_entries": 12,
       "source_bodies_inspected": 8,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1568,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3968
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1576,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3980,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 8,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 12
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -1,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": -3
+      },
+      "reconciled_at": "2026-12-13T13:07:02.584217+00:00"
     },
     {
       "batch_id": "158",
       "batch_file": "data/items/content-research-batch-158-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled_with_variance",
+      "reconciliation_status": "reconciled_with_variance",
       "new_source_identities": 0,
       "existing_identities_enriched": 1,
       "new_response_propositions": 0,
@@ -3121,16 +3705,35 @@
       "total_new_paraphrase_entries": 2,
       "source_bodies_inspected": 9,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1576,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3980
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1576,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3982,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 0,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 2
+      },
+      "reconciliation_variance": {
+        "answer_eligible_unique_sources": -1,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": -3
+      },
+      "reconciled_at": "2026-12-13T13:07:02.943856+00:00"
     },
     {
       "batch_id": "159",
       "batch_file": "data/items/content-research-batch-159-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 9,
       "existing_identities_enriched": 0,
       "new_response_propositions": 14,
@@ -3138,16 +3741,31 @@
       "total_new_paraphrase_entries": 14,
       "source_bodies_inspected": 9,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1576,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3982
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1585,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3996,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 9,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 14
+      },
+      "reconciliation_variance": null,
+      "reconciled_at": "2026-12-13T13:07:03.318959+00:00"
     },
     {
       "batch_id": "160",
       "batch_file": "data/items/content-research-batch-160-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 13,
       "existing_identities_enriched": 1,
       "new_response_propositions": 15,
@@ -3155,16 +3773,31 @@
       "total_new_paraphrase_entries": 16,
       "source_bodies_inspected": 14,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1585,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 3996
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1598,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4012,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 13,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 16
+      },
+      "reconciliation_variance": null,
+      "reconciled_at": "2026-12-13T13:07:03.646696+00:00"
     },
     {
       "batch_id": "161",
       "batch_file": "data/items/content-research-batch-161-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 10,
       "existing_identities_enriched": 0,
       "new_response_propositions": 10,
@@ -3172,16 +3805,31 @@
       "total_new_paraphrase_entries": 10,
       "source_bodies_inspected": 10,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1598,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4012
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1608,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4022,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 10,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 10
+      },
+      "reconciliation_variance": null,
+      "reconciled_at": "2026-12-13T13:07:03.981273+00:00"
     },
     {
       "batch_id": "162",
       "batch_file": "data/items/content-research-batch-162-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 16,
       "existing_identities_enriched": 0,
       "new_response_propositions": 19,
@@ -3189,16 +3837,31 @@
       "total_new_paraphrase_entries": 19,
       "source_bodies_inspected": 16,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1608,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4022
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1623,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4039,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 15,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 17
+      },
+      "reconciliation_variance": null,
+      "reconciled_at": "2026-12-13T13:07:04.300125+00:00"
     },
     {
       "batch_id": "163",
       "batch_file": "data/items/content-research-batch-163-2026-11-21.json",
       "batch_date": null,
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 14,
       "existing_identities_enriched": 1,
       "new_response_propositions": 17,
@@ -3206,16 +3869,31 @@
       "total_new_paraphrase_entries": 18,
       "source_bodies_inspected": 15,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1623,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4039
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1637,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4057,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 14,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 18
+      },
+      "reconciliation_variance": null,
+      "reconciled_at": "2026-12-13T13:07:04.619926+00:00"
     },
     {
       "batch_id": "164",
       "batch_file": "data/items/content-research-batch-164-2026-11-22.json",
       "batch_date": "2026-11-22",
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 15,
       "existing_identities_enriched": 1,
       "new_response_propositions": 18,
@@ -3223,16 +3901,31 @@
       "total_new_paraphrase_entries": 19,
       "source_bodies_inspected": 16,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1637,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4057
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1652,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4076,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 15,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 19
+      },
+      "reconciliation_variance": null,
+      "reconciled_at": "2026-12-13T13:07:04.942861+00:00"
     },
     {
       "batch_id": "165",
       "batch_file": "data/items/content-research-batch-165-2026-11-22.json",
       "batch_date": "2026-11-22",
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 12,
       "existing_identities_enriched": 2,
       "new_response_propositions": 14,
@@ -3241,15 +3934,22 @@
       "source_bodies_inspected": 14,
       "content_verified_unique_sources_added": 0,
       "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1661,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4086,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": null,
+      "reconciliation_variance": null,
+      "reconciled_at": "2026-12-13T19:36:45.698163+00:00"
     },
     {
       "batch_id": "166",
       "batch_file": "data/items/content-research-batch-166-2026-11-22.json",
       "batch_date": "2026-11-22",
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 13,
       "existing_identities_enriched": 0,
       "new_response_propositions": 15,
@@ -3257,16 +3957,31 @@
       "total_new_paraphrase_entries": 15,
       "source_bodies_inspected": 13,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1661,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4086
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1661,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4086,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 0,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 0
+      },
+      "reconciliation_variance": null,
+      "reconciled_at": "2026-12-13T13:07:05.618959+00:00"
     },
     {
       "batch_id": "167",
       "batch_file": "data/items/content-research-batch-167-2026-11-22.json",
       "batch_date": "2026-11-22",
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 13,
       "existing_identities_enriched": 1,
       "new_response_propositions": 16,
@@ -3274,16 +3989,31 @@
       "total_new_paraphrase_entries": 17,
       "source_bodies_inspected": 14,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1661,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4086
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1662,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4088,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 1,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 2
+      },
+      "reconciliation_variance": null,
+      "reconciled_at": "2026-12-13T13:07:05.961901+00:00"
     },
     {
       "batch_id": "168",
       "batch_file": "data/items/content-research-batch-168-2026-11-22.json",
       "batch_date": "2026-11-22",
-      "status": "pending_reconciliation",
-      "reconciliation_status": "pending_reconciliation",
+      "status": "reconciled",
+      "reconciliation_status": "reconciled",
       "new_source_identities": 11,
       "existing_identities_enriched": 1,
       "new_response_propositions": 16,
@@ -3291,15 +4021,30 @@
       "total_new_paraphrase_entries": 17,
       "source_bodies_inspected": 12,
       "content_verified_unique_sources_added": 0,
-      "metrics_actual_before": null,
-      "metrics_actual_after": null,
-      "metrics_delta_actual": null
+      "metrics_actual_before": {
+        "answer_eligible_unique_sources": 1662,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4088
+      },
+      "metrics_actual_after": {
+        "answer_eligible_unique_sources": 1662,
+        "content_verified_unique_sources": 854,
+        "answer_eligible_propositions": 4088,
+        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+      },
+      "metrics_delta_actual": {
+        "answer_eligible_unique_sources": 0,
+        "content_verified_unique_sources": 0,
+        "answer_eligible_propositions": 0
+      },
+      "reconciliation_variance": null,
+      "reconciled_at": "2026-12-14T00:18:18.963038+00:00"
     }
   ],
   "manual_web_review_current_metrics": {
-    "answer_eligible_unique_sources": 977,
-    "content_verified_unique_sources": 870,
-    "answer_eligible_propositions": 2950
+    "answer_eligible_unique_sources": 1662,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 4088
   },
   "last_run_note": "Batch 168: 11 new source identities / Evidence Families and 16 new propositions; one existing Hebrew identity (AID 528659) enriched in place with one additional atomic proposition; 12 bodies inspected; one blocked item and one navigation page excluded; no Verified promotion. Canonical reconciliation and after-metrics remain pending.",
   "next_action": "Reconcile pending batches contiguously through 168; complete full canonical AID/Evidence Family collision scan; rebuild public-search-index.json and public-metrics.json from inspected source-grounded propositions; run test_content_readiness.mjs including seven-claim regular/researcher Nissan daily-life synthesis and AID 528659 in-place enrichment; inspect Actions and Pages.",

@@ -5,8 +5,8 @@
   "generated": "2026-11-17T20:26:26+02:00",
   "reviewed_at": "2026-11-17T20:26:26+02:00",
   "title": "אצווה 145 — שנים־עשר ערכי היום יום בתצוגה דו-לשונית; קטעים מקוריים בעברית וביידיש",
-  "status": "pending_reconciliation",
-  "reconciliation_status": "pending_reconciliation",
+  "status": "reconciled_with_variance",
+  "reconciliation_status": "reconciled_with_variance",
   "reviewed_item_count": 14,
   "source_bodies_inspected": 13,
   "source_body_pages_opened": 14,
@@ -106,9 +106,22 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3810
   },
-  "metrics_actual_before": null,
-  "metrics_actual_after": null,
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1474,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3793
+  },
+  "metrics_actual_after": {
+    "answer_eligible_unique_sources": 1485,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3804,
+    "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+  },
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 11,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 11
+  },
   "metrics_public_snapshot_before": {
     "generated": "2026-11-15",
     "answer_eligible_unique_sources": 977,
@@ -127,8 +140,8 @@
     "answer_eligible_propositions": 13
   },
   "deduplication_check": {
-    "full_index_scan_available": false,
-    "full_index_scan_pending_reconciliation": true,
+    "full_index_scan_available": true,
+    "full_index_scan_pending_reconciliation": false,
     "index_generated": "2026-11-15",
     "index_entry_count": 9122,
     "checked_aids": [
@@ -146,8 +159,8 @@
       3315415,
       528832
     ],
-    "canonical_identity_collisions": null,
-    "missing_canonical_identities": null,
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
     "new_aids_unique": true,
     "source_urls_unique": true,
     "evidence_family_ids_unique": true,
@@ -164,15 +177,28 @@
     "review_queue_matches": 0,
     "filename_matches": 0,
     "code_search_matches": 0,
-    "all_target_identities_answer_eligible": null,
-    "post_addition_canonical_scan_pending": true,
+    "all_target_identities_answer_eligible": true,
+    "post_addition_canonical_scan_pending": false,
     "note": "בדיקת כפילויות חלקית: כל 12 ה-AID לא נמצאו בתור הביקורת או בחיפוש קוד מדויק; קובץ public-search-index.json הוחזר ריק בכלי GitHub ולכן לא בוצעה סריקה קנונית מלאה. ה-reconciliation חייב לבצע סריקת AID/URL/Evidence Family לפני אישור כשירות.",
     "existing_identity_update": {
       "aid": 528832,
       "canonical_file": "data/items/content-research-batch-127-2026-11-16.json",
       "evidence_family_id": "hayom-yom-528832-5703",
       "propositions_added": 1
-    }
+    },
+    "canonical_identity_collision_details": [],
+    "same_family_duplicate_presentations": [
+      {
+        "aid": 3318017,
+        "evidence_family_id": "hayom-yom-entry-21-cheshvan-aid-3318017",
+        "files": [
+          "data/items/content-research-batch-091-2026-11-15.json",
+          "data/items/content-research-batch-145-2026-11-17.json"
+        ]
+      }
+    ],
+    "full_index_scan_completed_at": "2026-12-13",
+    "reconciled_identity_count": 13
   },
   "source_body_review": [
     {
@@ -1889,5 +1915,33 @@
       "The entries are not empirical evidence of educational causality.",
       "Runtime inclusion of AID 3317931 and passing readiness checks remain unverified until Actions execute."
     ]
+  },
+  "metrics_actual_before_status": "previous_batch_measured_snapshot",
+  "reconciliation_snapshot_adjustment": {
+    "excluded_later_in_place_proposition_count": 22,
+    "affected_canonical_identity_count": 19,
+    "later_batches_with_in_place_updates": [
+      "147",
+      "148",
+      "149",
+      "151",
+      "153",
+      "155",
+      "156"
+    ],
+    "policy": "Historical batch snapshots exclude all later manual batch files and proposition indices documented by later existing_identity_updates, including later batches that were already reconciled in a separate chain."
+  },
+  "reconciliation_variance": {
+    "answer_eligible_unique_sources": -4,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": -6
+  },
+  "reconciliation_comparison_status": "compared_to_projection",
+  "reconciled_at": "2026-12-13T13:06:58.322928+00:00",
+  "reconciliation_identity_integrity": {
+    "canonical_identity_collisions": [],
+    "missing_canonical_identities": [],
+    "all_target_identities_answer_eligible": true,
+    "passed": true
   }
 }
