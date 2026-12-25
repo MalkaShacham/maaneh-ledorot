@@ -4,7 +4,7 @@
    translations from being counted as independent witnesses/families.
    Citation validation is claim-local: a citation may support only a proposition
    actually present in that witness, and contextual fields may not leak across witnesses. */
-import {buildAnswerModel as buildCoreAnswerModel,supportsDifficultyPattern} from './answer-engine.js?v=20261122-paraphrase-routing-v3';
+import {buildAnswerModel as buildCoreAnswerModel,supportsDifficultyPattern} from './answer-engine.js?v=20261226-claim-retrieval';
 
 const TOPIC_ALIASES={
  'מוח ולב בשיטת חב״ד':['מוח ולב בשיטת חב״ד','מוח ולב','המוח והלב','המוח ללב','מוח שליט על הלב','לשעבד את הלב','השגה שכלית ורגש הלב','mind and heart in Chabad','mind rules the heart'],
@@ -536,9 +536,22 @@ const institutionalEducationClaimsValid=!isInstitutionalEducation||(claimLocator
 export function comparativeCoverage(model){
  if(model?.understanding?.intent!=='comparative')return null;
  const requested=[...new Set(model.understanding.topics||[])],claims=model.claims||[];
- const explicitSides=/(?:\bbetween\b.*\band\b|\bcompare\b|בין.+לבין)/.test(norm(model.understanding.query||''));
+ const normalizedQuery=norm(model.understanding.query||'');
+ const explicitSides=/(?:\bbetween\b.*\band\b|\bcompare\b|בין.+לבין)/.test(normalizedQuery);
  const citedNumbers=new Set(claims.flatMap(c=>arr(c.source_numbers)).filter(Number.isFinite));
  const citedFamilies=new Set([...citedNumbers].map(n=>model.sources?.[n-1]).filter(Boolean).map(e=>e.evidence_family_id||e.aid||e.source_url||e.key).filter(Boolean));
+ // "A לעומת B" may compare two aspects inside one inspected proposition, so
+ // it must not require two unrelated Evidence Families.  Accept it only when
+ // a displayed, cited claim contains at least two substantive terms from each
+ // query side; metadata and uncited source text cannot satisfy this gate.
+ const versusParts=normalizedQuery.split(/\s+לעומת\s+/);
+ if(versusParts.length===2){
+  const framing=new Set(['מה','השיחה','אומרת','אומר','אמר','על','של','את','עם','כלפי','לגבי','the','what','does','say','about','versus','vs']);
+  const sideTokens=part=>part.split(/\s+/).filter(token=>token.length>2&&!framing.has(token));
+  const sides=versusParts.map(sideTokens),claimTexts=claims.filter(c=>arr(c.source_numbers).length>0).map(c=>norm(c.text));
+  const supportsSide=tokens=>tokens.length>0&&claimTexts.some(body=>tokens.filter(token=>body.includes(token)).length>=Math.min(2,tokens.length));
+  if(sides.every(supportsSide))return {enforceable:true,requested_topics:['explicit_proposition_side_1','explicit_proposition_side_2'],supported_topics:['explicit_proposition_side_1','explicit_proposition_side_2'],missing_topics:[],scope:'displayed_cited_claim_with_explicit_versus_sides'};
+ }
  if(requested.length<2){
   if(explicitSides&&citedFamilies.size>=2)return {enforceable:true,requested_topics:['explicit_source_side_1','explicit_source_side_2'],supported_topics:['explicit_source_side_1','explicit_source_side_2'],missing_topics:[],scope:'displayed_claims_with_explicit_source_sides'};
   return {enforceable:false,requested_topics:requested,supported_topics:[],missing_topics:[],reason:'comparison_sides_not_fully_parsed'};

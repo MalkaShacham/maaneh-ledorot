@@ -216,6 +216,16 @@ for fp in items:
         if response_props and proposition_origin != "editorial_summary_derived":
             entry["proposition_verification"]=x.get("proposition_verification") or prop.get("proposition_verification")
             entry["proposition_source_locator"]=x.get("proposition_source_locator") or prop.get("proposition_source_locator")
+            # Older inspected batches sometimes stored one shared locator for
+            # several paraphrased claims.  The public answer index is claim-level:
+            # expand the verified fallback so every proposition carries a usable
+            # locator, while preserving any more-specific locators already stored.
+            locators=list(entry.get("response_proposition_locators") or [])[:len(response_props)]
+            fallback=entry.get("proposition_source_locator")
+            for i in range(len(response_props)):
+                if i>=len(locators): locators.append(fallback)
+                elif not locators[i]: locators[i]=fallback
+            entry["response_proposition_locators"]=locators
         # Persist the same content-readiness decision used by reconciliation and answer ranking.
         # Consumers must not infer eligibility from a title, synopsis, or pipeline status.
         entry["answer_eligible"]=bool(answer_eligible(entry))
@@ -223,9 +233,38 @@ for fp in items:
         all_search_entries.append(entry)
         old=search_entries.get(key)
         # Prefer inspected answer evidence over a duplicate catalog-only record.
-        # Keep the entire witness together; never mix propositions/context fields.
+        # Multiple inspected batches may enrich the *same* source identity and
+        # Evidence Family in place.  Preserve one witness, but union its
+        # proposition/locator pairs so a later enrichment cannot disappear merely
+        # because an earlier record had the same eligibility/status rank.
         priority=lambda e:(bool(answer_eligible(e)),rank.get(e.get("status"),0))
-        if old is None or priority(entry)>priority(old):search_entries[key]=entry
+        if old is None:
+            search_entries[key]=entry
+        elif old.get("evidence_family_id") and old.get("evidence_family_id")==entry.get("evidence_family_id"):
+            preferred=entry if priority(entry)>priority(old) else old
+            other=old if preferred is entry else entry
+            merged=dict(preferred)
+            merged_props=[]
+            merged_locs=[]
+            seen_props=set()
+            for witness in (preferred,other):
+                props=witness.get("response_propositions") or []
+                locs=witness.get("response_proposition_locators") or []
+                fallback=witness.get("proposition_source_locator")
+                for i,prop_text in enumerate(props):
+                    normalized=re.sub(r"\s+"," ",str(prop_text).strip()).casefold()
+                    if not normalized or normalized in seen_props:continue
+                    seen_props.add(normalized)
+                    merged_props.append(prop_text)
+                    merged_locs.append(locs[i] if i<len(locs) else fallback)
+            merged["response_propositions"]=merged_props
+            merged["response_proposition_locators"]=merged_locs
+            merged["has_content_evidence"]=bool(merged_props)
+            merged["answer_eligible"]=bool(answer_eligible(merged))
+            merged["search_text"]=" ".join(flatten_terms([merged["title"],merged["summary"],merged["source_class"],merged["author_role"],merged["author_name"],merged["signatory"],merged["signatory_role"],merged["authorship_status"],merged["date"],merged["language"],merged["original_language"],merged["proposition_language"],merged["publisher_terms"],merged["research_terms"],merged["question_or_problem"],merged["response_propositions"],merged["witness_group_id"],merged["conditions_or_qualifications"],merged["audience"],merged["aid"],merged["locator"]]))
+            search_entries[key]=merged
+        elif priority(entry)>priority(old):
+            search_entries[key]=entry
 search_index={"generated":today,"count":len(search_entries),"entries":sorted(search_entries.values(),key=lambda e:(0 if e.get("status")=="Verified" else 1,str(e.get("date") or ""),str(e.get("title") or "")))}
 # This generated index is shipped to browsers; compact JSON cuts repository and
 # deployment transfer size without changing any record or field.
@@ -240,6 +279,28 @@ for fp in manual_batch_paths:
     try: data=json.loads(fp.read_text(encoding="utf-8"))
     except Exception: continue
     if isinstance(data,dict): manual_batches.append({"path":fp,"data":data})
+
+# Repair stale/null historical boundaries from measured adjacent snapshots.  This
+# is deliberately limited to consecutive, completed manual batches; gaps,
+# excluded preflights and pending batches are never bridged with an assumption.
+readiness_keys=("answer_eligible_unique_sources","content_verified_unique_sources","answer_eligible_propositions")
+for previous_info,current_info in zip(manual_batches,manual_batches[1:]):
+    previous,current=previous_info["data"],current_info["data"]
+    try: consecutive=int(str(current.get("batch_id")))==int(str(previous.get("batch_id")))+1
+    except (TypeError,ValueError): consecutive=False
+    previous_after=previous.get("metrics_actual_after")
+    current_after=current.get("metrics_actual_after")
+    completed=current.get("reconciliation_status") in ("reconciled","reconciled_with_variance")
+    missing_before=not isinstance(current.get("metrics_actual_before"),dict)
+    measurable=(isinstance(previous_after,dict) and isinstance(current_after,dict)
+                and all(k in previous_after and k in current_after for k in readiness_keys))
+    if not (consecutive and completed and missing_before and measurable
+            and current.get("reconciliation_excluded") is not True):
+        continue
+    current["metrics_actual_before"]={k:int(previous_after[k]) for k in readiness_keys}
+    current["metrics_actual_before_status"]="backfilled_from_previous_consecutive_measured_snapshot"
+    current["metrics_delta_actual"]={k:int(current_after[k])-int(previous_after[k]) for k in readiness_keys}
+    current_info["path"].write_text(json.dumps(current,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 def is_pending_batch(data):
     # Historical batches explicitly marked as outside the active contiguous
@@ -569,6 +630,26 @@ if isinstance(state.get("metrics_integrity"),dict):
         integrity["last_reconciled_at"]=today
 
 actual_metrics={k:out[k] for k in ("answer_eligible_unique_sources","content_verified_unique_sources","answer_eligible_propositions")}
+# A no-op batch run can still change the measured corpus when reconciliation
+# logic is corrected (for example, recovering distinct inspected propositions
+# that were previously shadowed by an earlier record of the same identity).
+# Keep the live/current summary aligned with the freshly derived metrics rather
+# than leaving a stale snapshot merely because no new batch was pending.
+current_id=str(state.get("current_batch") or "")
+current_summary=state.setdefault("development_recovery",{}).get("last_batch_summary")
+if isinstance(current_summary,dict) and str(current_summary.get("batch_id") or "")==current_id and current_summary.get("reconciliation_status") in ("reconciled","reconciled_with_variance"):
+    before=current_summary.get("metrics_actual_before") or current_summary.get("metrics_actual_after") or actual_metrics
+    current_summary["metrics_actual_after"]=actual_metrics
+    current_summary["metrics_after_actual"]=actual_metrics
+    current_summary["metrics_delta_actual"]={k:actual_metrics[k]-int(before.get(k,actual_metrics[k])) for k in actual_metrics}
+    current_summary["content_readiness_note"]="Current metrics were re-derived from the corpus; same-identity/same-family presentations are one source while their distinct inspected propositions are merged."
+current_history=next((x for x in reconciliation_audit_history if str(x.get("batch_id") or "")==current_id),None)
+if isinstance(current_history,dict):
+    before=current_history.get("metrics_actual_before") or current_history.get("metrics_actual_after") or actual_metrics
+    current_history["metrics_actual_after"]=actual_metrics
+    current_history["metrics_delta_actual"]={k:actual_metrics[k]-int(before.get(k,actual_metrics[k])) for k in actual_metrics}
+    state["development_recovery"]["reconciliation_chain"]=reconciliation_audit_history
+    state["development_recovery"]["last_reconciliation"]={**current_history,"generated":today}
 if selected_batches:
     acquisition_path=ROOT/"data/acquisition/latest.json"
     if acquisition_path.exists():
@@ -591,6 +672,59 @@ if selected_batches:
                 update_review(review,batch_info)
         acquisition["manual_web_review_current_metrics"]=actual_metrics
         acquisition_path.write_text(json.dumps(acquisition,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+# Also repair the current acquisition snapshot on reconciliation-only runs.
+acquisition_path=ROOT/"data/acquisition/latest.json"
+if acquisition_path.exists():
+    acquisition=json.loads(acquisition_path.read_text(encoding="utf-8"))
+    history=acquisition.setdefault("manual_web_review_history",[])
+    history_by_id={str(x.get("batch_id")):x for x in history if isinstance(x,dict) and x.get("batch_id") is not None}
+    history_fields=("batch_id","batch_date","status","reconciliation_status","new_source_identities","existing_identities_enriched","new_response_propositions","existing_response_propositions_added","total_new_paraphrase_entries","source_bodies_inspected","content_verified_unique_sources_added","metrics_actual_before","metrics_actual_after","metrics_delta_actual","reconciliation_variance","reconciled_at")
+    for batch_info in manual_batches:
+        batch_data=batch_info["data"]
+        batch_id=str(batch_data.get("batch_id") or "")
+        if not batch_id or batch_data.get("reconciliation_status") not in ("reconciled","reconciled_with_variance"):continue
+        if batch_id not in history_by_id:
+            review={k:batch_data.get(k) for k in history_fields}
+            review["batch_id"]=batch_id
+            review["batch_file"]=str(batch_info["path"].relative_to(ROOT))
+            history.append(review)
+            history_by_id[batch_id]=review
+    history.sort(key=lambda x:int(str(x.get("batch_id") or "-1")) if str(x.get("batch_id") or "").isdigit() else -1)
+    for field in ("manual_web_review","last_manual_web_review"):
+        review=acquisition.get(field)
+        if isinstance(review,dict) and str(review.get("batch_id") or "")==current_id and review.get("reconciliation_status") in ("reconciled","reconciled_with_variance"):
+            before=review.get("metrics_actual_before") or review.get("metrics_actual_after") or actual_metrics
+            review["metrics_actual_after"]={**actual_metrics,"content_readiness_note":"Re-derived from the corpus with same-identity proposition merging."}
+            review["metrics_delta_actual"]={k:actual_metrics[k]-int(before.get(k,actual_metrics[k])) for k in actual_metrics}
+    acquisition["manual_web_review_current_metrics"]=actual_metrics
+    acquisition_path.write_text(json.dumps(acquisition,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+# Carry the most specific recorded access/content blocker into the regenerated
+# queue.  Rebuilding the queue from canonical catalog entries must not erase the
+# result of a later manual inspection (for example: a playable audio page with
+# no readable transcript).
+blocked_review_scope={}
+for batch_info in manual_batches:
+    batch_data=batch_info["data"]
+    for field in ("blocked_candidates","excluded_candidates"):
+        for candidate in batch_data.get(field) or []:
+            if not isinstance(candidate,dict) or not candidate.get("reason"):continue
+            scope="content_not_inspected: "+str(candidate["reason"])
+            aid=str(candidate.get("aid") or "").strip()
+            url=str(candidate.get("url") or candidate.get("source_url") or "").strip()
+            if aid: blocked_review_scope["aid:"+aid]=scope
+            if url: blocked_review_scope["url:"+url]=scope
+
+def queue_record(entry):
+    record={k:entry.get(k) for k in
+            ("key","id","title","source_url","aid","language","canonical_file",
+             "evidence_family_id","verification_scope")}
+    aid=str(entry.get("aid") or "").strip()
+    url=str(entry.get("source_url") or "").strip()
+    recorded=blocked_review_scope.get("aid:"+aid) if aid else None
+    recorded=recorded or (blocked_review_scope.get("url:"+url) if url else None)
+    if recorded:record["verification_scope"]=recorded
+    return record
+
 ready_keys={e["key"] for e in search_index["entries"] if answer_eligible(e)}
 review_candidates=[e for e in search_index["entries"]
                    if e.get("id") and e.get("source_url") and e["key"] not in ready_keys]
@@ -599,9 +733,7 @@ queue={"schema":"content-review-queue-v1","generated":today,
        "policy":"Navigation only. Open and inspect the authorized item text before adding "
                 "propositions; never infer content from a title or scan index. "
                 "A blocked source must be recorded and another candidate tried.",
-       "records":[{k:e.get(k) for k in
-                   ("key","id","title","source_url","aid","language","canonical_file",
-                    "evidence_family_id","verification_scope")}
+       "records":[queue_record(e)
                   for e in sorted(review_candidates,key=lambda e:(
                       0 if str(e.get("language","")).lower() in {"hebrew","he"} else 1,
                       str(e.get("canonical_file")),str(e["key"])))]}
