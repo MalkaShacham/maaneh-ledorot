@@ -59,4 +59,11 @@ const explicitObjectTopics = understandQuestion('מה ידוע על אהבת י�
 assert(!explicitObjectTopics.includes('אהבת התורה') && !explicitObjectTopics.includes('אהבת ה׳'));
 assert(understandQuestion('מה ההבדל בין אהבת התורה לבין אהבת ה׳?').topics.includes('אהבת ה׳'));
 
-console.log('Unseen question generalization, compound scope and explicit topic objects: 10 checks passed');
+answer=buildValidatedAnswer(corpus,'כיצד משלבים חשבון נפש בחודש אלול עם עבודה בכוח עצמו?',{mode:'researcher'});
+for(const aid of ['3316856','3316863']){
+ const position=answer.sources.findIndex(e=>String(e.aid)===aid)+1;
+ assert(position>0 && answer.claims.some(c=>c.source_numbers.includes(position)&&c.source_locators.length));
+}
+assert(answer.answerable && answer.research.depth==='deep');
+
+console.log('Unseen question generalization, compound scope and joined facets checks passed');

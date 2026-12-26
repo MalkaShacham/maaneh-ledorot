@@ -626,6 +626,11 @@ function compositeQueryClauses(query){
  // to repeat every other axis in the same proposition.
  const rawQuery=String(query||'');
  const normalized=norm(rawQuery);
+ const joined=normalized.match(/^(?:איך משלבים|כיצד משלבים|איך לשלב|כיצד לשלב|how to combine|how can we combine)\s+(.+)$/);
+ if(joined){
+  const sides=joined[1].split(/\s+(?:עם|with)\s+/);
+  if(sides.length===2&&sides.every(side=>contentWords(side).length>=2))return sides;
+ }
  // A comma-separated request is also a genuine compound question.  This is a
  // common form for previously unseen questions ("X, Y and Z") and must not be
  // collapsed into whichever list member happens to have the most witnesses.
@@ -642,7 +647,8 @@ function compositeQueryClauses(query){
 }
 
 function supportsCompositeQueryClause(p,u){
- if(!u.subtopic?.length||u.specific_topic_match)return false;
+ const joinsExplicitSides=/^(?:איך משלבים|כיצד משלבים|איך לשלב|כיצד לשלב|how to combine|how can we combine)\s/.test(u.query);
+ if(!u.subtopic?.length||(u.specific_topic_match&&!joinsExplicitSides))return false;
  const clauses=compositeQueryClauses(u.raw_query||u.query);
  if(clauses.length<2)return false;
  const body=norm(p);
@@ -657,8 +663,21 @@ function supportsCompositeQueryClause(p,u){
  });
 }
 
+function joinedFacetCoverage(p,u){
+ if(!/^(?:איך משלבים|כיצד משלבים|איך לשלב|כיצד לשלב|how to combine|how can we combine)\s/.test(u.query))return 0;
+ const facets=compositeQueryClauses(u.raw_query||u.query);
+ if(facets.length!==2)return 0;
+ const stem=t=>t.replace(/(?:יות|ים|ות|ו)$/,'');
+ const words=contentWords(p).map(t=>stem(queryToken(t)));
+ return Math.max(0,...facets.map(f=>{
+  const terms=[...new Set(contentWords(f).map(t=>stem(queryToken(t))))];
+  const hits=terms.filter(t=>t.length>=2&&words.includes(t)).length;
+  return hits>=Math.max(2,terms.length-1)?hits/terms.length:0;
+ }));
+}
+
 function hasCompositeQueryBoundary(query){
- return /[,;]/.test(String(query))||/(?:^|\s)(?:ואת|וכן|לעומת|מול|ובין|ובפרט|בפרט|ובכלל\s+זה|בכלל\s+זה)(?:\s|$)/.test(norm(query));
+ return /[,;]/.test(String(query))||/^(?:איך משלבים|כיצד משלבים|איך לשלב|כיצד לשלב|how to combine|how can we combine)\s.+\s(?:עם|with)\s/.test(norm(query))||/(?:^|\s)(?:ואת|וכן|לעומת|מול|ובין|ובפרט|בפרט|ובכלל\s+זה|בכלל\s+זה)(?:\s|$)/.test(norm(query));
 }
 
 // A named collection plus an explicit relationship is a scope constraint,
@@ -679,6 +698,10 @@ function collectionRelationship(query){
 // derived solely from query concepts and inspected propositions: it does not
 // route by a known wording or source id.
 function prioritizeCompositeQueryEvidence(selected,u){
+ if(compositeQueryClauses(u.raw_query||u.query).length===2&&selected.some(e=>arr(e.response_propositions).some(p=>joinedFacetCoverage(p,u)))){
+  const score=e=>Math.max(0,...arr(e.response_propositions).map(p=>joinedFacetCoverage(p,u)));
+  return selected.slice().sort((a,b)=>score(b)-score(a));
+ }
  if(!hasCompositeQueryBoundary(u.raw_query||u.query)||!u.subtopic?.length||u.specific_topic_match)return selected;
  return selected.map((e,index)=>({e,index,
   qualifierCoverage:semanticOverlap(evidenceText(e),u.subtopic),
@@ -728,6 +751,8 @@ export function propositionRelevance(e,u){
  const asksRebbeAuthorship=/הרבי|רבי|the rebbe/.test(norm(u.query));
  if(isSecretariat&&asksRebbeAuthorship)return{score:0,support:'insufficient_authorship_evidence',reasons:['matched item is a secretariat office letter, not a Rebbe-authored letter']};
  const body=evidenceText(e);if(!body)return{score:0,support:'unknown_content',reasons:['empty evidence body']};
+ const facetProps=arr(e.response_propositions).filter(p=>joinedFacetCoverage(p,u));
+ if(facetProps.length)return{score:65,support:'direct_support',reasons:['inspected proposition supports an explicit facet; the relationship itself is not asserted'],supportingProps:facetProps};
  const relationship=collectionRelationship(u.query);
  if(relationship){
   const inCollection=norm(e.source_class)===relationship.collection||e.type==='hayom_yom_entry';
