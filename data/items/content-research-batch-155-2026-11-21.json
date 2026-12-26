@@ -815,6 +815,11 @@
       "evidence_family_id": "igrot-letter-5711-22-sivan-letter1061-aid3906843",
       "identity_note": "This AID represents one underlying letter. Any original-language edition, scan, reprint or other translation must be linked to the same Evidence Family and must not be counted as an independent witness.",
       "question_or_problem": "The recipient reported a safe journey and described feeling broken-spirited; the response addresses emotional state and physical health.",
+      "publisher_body_recheck": {
+        "review_date": "2026-12-26",
+        "locator": "Chabad.org, Letter 1061, line 293, parenthetical explanation of the Zohar",
+        "scope": "Rechecked in Eli Touger’s published translation: the contrast concerns bodily desires, not weakening bodily health. No original-language witness or additional proposition was added."
+      },
       "documented_circumstances": "The letter distinguishes spiritual humility from a harmful state of despondency and invokes Rambam's Hilchot De'ot 4:1.",
       "response_propositions": [
         "המכתב מבחין בין ״לב נשבר״ במובן רוחני לבין מצב של שברון רוח; הוא מציין שמצב נפשי כזה עלול לפגוע בבריאות ובעצבים ולגרום לאדם לחוות אירועים בעוצמה קשה יותר.",
@@ -1993,9 +1998,17 @@
     },
     "notes": "No new Verified status was created. Two existing Verified identities were enriched in place. All new correspondence translations and the Hebrew adaptation remain Parsed and non-independent; the recipient's testimony is independent only for the narrator's own recollection, not for the translated letter text."
   },
-  "metrics_actual_before": null,
-  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1550,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3918
+  },
+  "metrics_actual_before_status": "backfilled_from_previous_consecutive_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 11,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 26
+  },
   "reconciliation_snapshot_adjustment": {
     "excluded_later_in_place_proposition_count": 4,
     "affected_canonical_identity_count": 1,
