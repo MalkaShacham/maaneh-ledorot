@@ -66,4 +66,10 @@ for(const aid of ['3316856','3316863']){
 }
 assert(answer.answerable && answer.research.depth==='deep');
 
+answer=buildValidatedAnswer(corpus,'מה הורה המכתב על גיוס מעות חיטים ועל הקמת מושבה על מאדים?',{mode:'researcher'});
+assert.equal(answer.answerable,false);
+assert.equal(answer.reason,'compound_subject_evidence_missing');
+assert.deepEqual(answer.research.claim_source_map,[]);
+assert(answer.insufficient_evidence.some(x=>x.includes('מושבה')));
+
 console.log('Unseen question generalization, compound scope and joined facets checks passed');
