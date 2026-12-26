@@ -4480,7 +4480,14 @@ assert.equal(batch130Data.fallback_source_results.accessible_item_level_bodies,1
 assert.equal(batch130Data.crawler_retry,false);assert.equal(batch130Data.access_control_bypassed,false);assert.equal(batch130Data.full_text_copied,false);assert.equal(batch130Data.scan_only_verification_used,false);assert.equal(batch130Data.translations_counted_as_independent_witnesses,0);
 assert.deepEqual(batch130Data.metrics_before,{answer_eligible_unique_sources:1302,content_verified_unique_sources:854,answer_eligible_propositions:3470});
 assert.deepEqual(batch130Data.metrics_expected_after,{answer_eligible_unique_sources:1317,content_verified_unique_sources:854,answer_eligible_propositions:3494});
-assert.deepEqual(batch130Data.metrics_delta_at_batch_boundary,{answer_eligible_unique_sources:16,content_verified_unique_sources:0,answer_eligible_propositions:26});
+// The unpromoted date-page fallback is not a source. The in-place update
+// contributes one proposition, not another evidence family.
+assert.deepEqual(batch130Data.metrics_delta_at_batch_boundary,{
+ answer_eligible_unique_sources:new Set(batch130Data.records.map(r=>r.evidence_family_id)).size,
+ content_verified_unique_sources:0,
+ answer_eligible_propositions:batch130Data.records.reduce((n,r)=>n+r.response_propositions.length,0)
+  +batch130Data.existing_identity_updates.reduce((n,r)=>n+r.propositions_added,0)
+});
 assert.equal(batch130Data.deduplication_check.full_index_scan_available,true);assert.equal(batch130Data.deduplication_check.full_index_scan_pending_reconciliation,false);
 assert.deepEqual(batch130Data.deduplication_check.canonical_identity_collisions,[]);assert.deepEqual(batch130Data.deduplication_check.missing_canonical_identities,[]);assert.equal(batch130Data.deduplication_check.all_target_identities_answer_eligible,true);
 assert(['reconciled','reconciled_with_variance'].includes(batch130Data.reconciliation_status));
