@@ -37,6 +37,8 @@ def is_source_record(d):
     audit_row = (
         str(d.get("action") or "").startswith("enriched_existing_identity")
         or d.get("existing_identity") is True
+        # A recorded redirect is not the body of a separately indexed item.
+        or (d.get("redirected_to_canonical") is True and d.get("canonical_aid") and d.get("relationship") == "same_evidence_family")
         or d.get("body_text_inspected") is True
         or d.get("inspected_original_language_body") is True
         or ("reason" in d and "handling" in d and "aid" in d)
