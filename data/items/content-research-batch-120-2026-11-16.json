@@ -2266,7 +2266,7 @@
       ],
       "response_proposition_locators": [
         "Chabad.org AID 3906812, גוף התרגום האנגלי, שורות 272–287.",
-        "Chabad.org AID 3906812, גוף התרגום האנגלי, שורות 272–287."
+        "Chabad.org AID 3906812, גוף התרגום האנגלי, פסקאות על התחדשות רוחנית ואחריות ההורים בחופשה, L294–296 בתצוגת 2026-12-26."
       ],
       "proposition_language": "Hebrew",
       "proposition_origin": "source_grounded_paraphrase",
@@ -2447,9 +2447,17 @@
       "canonical_file": "data/items/content-research-batch-120-2026-11-16.json"
     }
   ],
-  "metrics_actual_before": null,
-  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1155,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3248
+  },
+  "metrics_actual_before_status": "backfilled_from_previous_consecutive_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 18,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 26
+  },
   "reconciliation_snapshot_adjustment": {
     "excluded_later_in_place_proposition_count": 37,
     "affected_canonical_identity_count": 15,

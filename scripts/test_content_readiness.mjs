@@ -3867,7 +3867,20 @@ assert(projectState.development_recovery.reconciliation_chain.some(x=>String(x.b
 assert(acquisitionState.manual_web_review_history.some(x=>String(x.batch_id)==='122'));assert(acquisitionState.manual_web_review_history.some(x=>String(x.batch_id)==='121'));assert.deepEqual(readinessMetrics(acquisitionState.manual_web_review_current_metrics),readinessMetrics(metrics));
 assert(acquisitionState.manual_web_review_history.some(x=>String(x.batch_id)==='120'));assert(acquisitionState.manual_web_review_history.some(x=>String(x.batch_id)==='119'));assert(acquisitionState.manual_web_review_history.some(x=>String(x.batch_id)==='118'));
 const translatedLettersEducationQuestion='מה המכתבים מתעדים על אחריות ההורים והקהילה לחינוך ילדים, ובפרט לימוד בקיץ והקמת בתי ספר לבנות?';
-for(const mode of ['regular','researcher']){const m=buildAnswerModel(idx.entries,translatedLettersEducationQuestion,{mode});assert(m.answerable,mode+': multi-source education responsibility synthesis must be answerable');assert(m.sources.some(e=>sourceAID(e)==='3906812'));assert(m.sources.some(e=>sourceAID(e)==='5920863'));assert(m.claims.length>0&&m.claims.every(c=>c.source_numbers.length));if(mode==='researcher'){assert(m.research&&m.research.depth==='deep'&&m.research.claim_source_map.some(c=>c.source_locators.some(l=>String(l?.locator??l).includes('272–287')))&&m.research.claim_source_map.some(c=>c.source_locators.some(l=>String(l?.locator??l).includes('272–288'))),'researcher mode must expose both translated-letter locators in the claim-source map');assert(m.research.synthesis_constraints.non_independent_sources>=2,'deep researcher must mark both English translations as non-independent presentations');assert(m.research.evidence_witnesses.filter(w=>['3906812','5920863'].includes(String(w.aid))).every(w=>w.independent_witness===false),'deep researcher must preserve translation non-independence');}}
+for(const mode of ['regular','researcher']){
+ const m=buildAnswerModel(idx.entries,translatedLettersEducationQuestion,{mode});
+ assert(m.answerable,mode+': education evidence must support both facets');
+ assert(m.claims.some(c=>/(?:קיץ|חופשה)/.test(c.text)&&/(?:לימוד|תורה|חינוך)/.test(c.text)));
+ assert(m.claims.some(c=>/בנות/.test(c.text)&&/בתי ספר|בית ספר/.test(c.text)));
+ assert(new Set(m.claims.flatMap(c=>c.evidence_family_ids)).size>=2);
+ assert(m.claims.every(c=>c.source_numbers.length&&c.source_locators?.length));
+ assert(m.citation_entailment.every(c=>c.valid)&&m.context_boundary.every(c=>c.valid));
+ if(mode==='researcher'){
+  assert.equal(m.research?.depth,'deep');
+  assert(m.research.claim_source_map.every(c=>c.source_locators.length));
+  assert(m.sources.filter(e=>e.translation_of_evidence_family_id).every(e=>e._independent_witness===false));
+ }
+}
 
 
 // Batch 121 assertions
