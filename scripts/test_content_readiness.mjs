@@ -4547,23 +4547,23 @@ for(const mode of ['regular','researcher']){
  assert(m.answerable);
  assert(m.sources.some(e=>sourceAID(e)==='528896'));
  assert(m.sources.some(e=>sourceAID(e)==='528897'));
- assert(m.sources.some(e=>sourceAID(e)==='3317931'),'new original-Hebrew influence entry must enter the existing cross-family synthesis');
+ assert(!m.sources.some(e=>sourceAID(e)==='3317931'),'parallel 5 Cheshvan presentation must not count as another synthesis witness');
  assert.equal(m.synthesis?.topic,'hayom_yom_household_and_influence');
  assert.equal(m.synthesis?.attribution,'system_synthesis_not_rebbe_quote');
  assert.equal(m.synthesis?.claims.length,2);
  const influenceClaim=m.synthesis.claims.find(c=>c.topic==='individual_influence');
- assert(influenceClaim&&influenceClaim.source_numbers.some(n=>sourceAID(m.sources[n-1])==='3317931'));
+ assert(influenceClaim&&influenceClaim.source_numbers.some(n=>sourceAID(m.sources[n-1])==='528897'));
  assert(m.pattern_synthesis_integrity?.valid===true,'household/influence synthesis must pass the explicit witness-level integrity branch');
  assert(m.claims.every(c=>c.source_locators.length));
  assert(m.citation_entailment.every(x=>x.valid));
  assert(m.context_boundary.every(x=>x.valid));
  if(mode==='researcher'){
   assert.equal(m.research.depth,'deep');
-  assert(m.research.evidence_families>=3);
-  assert(m.research.independent_evidence_families>=3);
+  assert.equal(m.research.evidence_families,2);
+  assert.equal(m.research.independent_evidence_families,2);
   assert(m.research.claim_source_map.every(c=>c.source_locators.length));
-  const influenceSourceNumber=m.sources.findIndex(e=>sourceAID(e)==='3317931')+1;
-  assert(m.research.claim_source_map.find(c=>c.text===influenceClaim.text).source_locators.some(x=>x.source_number===influenceSourceNumber));
+  const influenceSourceNumber=m.sources.findIndex(e=>sourceAID(e)==='528897')+1;
+  assert(m.research.claim_source_map.some(c=>c.source_locators.some(x=>x.source_number===influenceSourceNumber&&x.locator)));
  }
 }
 const livingTorahQ='בשלושת תקצירי Living Torah על גאווה יהודית, מעשי טוב וחסד והפצת יהדות בסביבה הקרובה, מה מתועד בכל תקציר?';
@@ -5061,7 +5061,8 @@ for(const r of batch145Data.records){
  assert.equal(r.pipeline_status,'Parsed');
  assert.equal(r.canonical_status,'Parsed');
  assert.equal(r.has_content_evidence,true);
- assert.equal(r.independent_witness,true);
+ assert.equal(r.independent_witness,String(r.aid)!=='3317931');
+ if(String(r.aid)==='3317931')assert.equal(r.evidence_family_id,idx.entries.find(e=>sourceAID(e)==='528897').evidence_family_id);
  assert.equal(r.translation_of_evidence_family_id,null);
  assert.equal(r.proposition_origin,'source_grounded_paraphrase');
  assert.equal(r.proposition_verbatim,false);
