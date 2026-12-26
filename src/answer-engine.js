@@ -749,6 +749,9 @@ export function propositionRelevance(e,u){
  const witnessDescriptor=norm([e.type,e.source_class,e.source_class_detail,e.witness_type,e.author_role,e.author_name,e.signatory,e.signatory_role,e.authorship_status].join(' '));
  const isSecretariat=/secretariat|מזכירות/.test(witnessDescriptor);
  const asksRebbeAuthorship=/הרבי|רבי|the rebbe/.test(norm(u.query));
+ const isIncoming=e.author_role==='correspondent'||e.source_role==='correspondent_question_not_rebbe_answer';
+ const asksForRebbesAnswer=/(?:מה (?:ענה|השיב|אמר|כתב) הרבי|כיצד (?:ענה|השיב) הרבי|תשובת הרבי|what did the rebbe (?:answer|say|write)|how did the rebbe (?:respond|reply)|the rebbe s (?:reply|answer))/.test(norm(u.query));
+ if(isIncoming&&asksForRebbesAnswer)return{score:0,support:'insufficient_authorship_evidence',reasons:['incoming correspondence documents the correspondent’s question, not the Rebbe’s response']};
  if(isSecretariat&&asksRebbeAuthorship)return{score:0,support:'insufficient_authorship_evidence',reasons:['matched item is a secretariat office letter, not a Rebbe-authored letter']};
  const body=evidenceText(e);if(!body)return{score:0,support:'unknown_content',reasons:['empty evidence body']};
  const facetProps=arr(e.response_propositions).filter(p=>joinedFacetCoverage(p,u));
