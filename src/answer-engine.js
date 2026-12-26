@@ -663,7 +663,9 @@ function hasCompositeQueryBoundary(query){
 // must cover every named facet; separate mentions don't establish a relation.
 function collectionRelationship(query){
  const q=norm(query);
- const match=q.match(/(?:^|\s)(היום יום|hayom yom)(?:\s|$).*?(?:היחס בין|הקשר בין|relationship between|connection between)\s+(.+)$/);
+ // Do not reinterpret the second half of a compound question as the whole
+ // question. Only take this path when the relationship is the main request.
+ const match=q.match(/(?:^|\s)(היום יום|hayom yom)\s+(?:(?:על|מתעד על|מהו|מה|what is the|on the)\s+)?(?:היחס בין|הקשר בין|relationship between|connection between)\s+(.+)$/);
  if(!match)return null;
  const facets=contentWords(match[2]).map(queryToken).filter(Boolean);
  return new Set(facets).size>=2?{collection:'hayom yom',facets:[...new Set(facets)]}:null;

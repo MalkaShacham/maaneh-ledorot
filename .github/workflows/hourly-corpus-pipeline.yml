@@ -31,7 +31,9 @@ concurrency:
 jobs:
   corpus-production:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # The real-corpus readiness gate alone took over 28 minutes on hosted CI.
+    # Keep the hourly cadence, but allow that gate to finish before publishing.
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:

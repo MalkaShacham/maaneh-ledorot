@@ -50,4 +50,9 @@ assert.equal(answer.research.depth,'deep');
 answer=buildValidatedAnswer(corpus,'בספר היום יום מה הקשר בין יראת שמים למושבה על מאדים?');
 assert.equal(answer.answerable,false,'missing facets cannot be supplied from an unrelated source');
 
-console.log('Unseen question generalization: 7 checks passed');
+answer=buildValidatedAnswer(corpus,'מה היום יום מתעד על שליחותו של חסיד ועל הקשר בין השליח למשלח בפעולות היום־יום?',{mode:'researcher'});
+assert(answer.answerable,'a relationship in a later clause must not replace the whole compound request');
+assert(answer.sources.some(e=>String(e.aid)==='528717'));
+assert(answer.research.claim_source_map.some(c=>c.source_locators.some(l=>String(l?.locator??l).includes('172–173'))));
+
+console.log('Unseen question generalization and compound-scope regression: 8 checks passed');
