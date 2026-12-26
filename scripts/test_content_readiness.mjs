@@ -4589,7 +4589,7 @@ assert.equal(batch132Data.answer_eligible_source_families_added,16);assert.equal
 assert.equal(batch132Data.reviewed_item_count,19);assert.equal(batch132Data.source_bodies_inspected,17);assert.equal(batch132Data.source_body_pages_opened,19);assert.equal(batch132Data.source_body_review.length,19);
 assert.equal(batch132Data.records.reduce((n,r)=>n+r.response_propositions.length,0),23);
 // Fifteen dated anthology entries plus one incoming English letter.
-assert.deepEqual(batch132Data.records.map(r=>String(r.aid)).sort(),[...batch132Aids].sort());
+assert.deepEqual(batch132Data.records.map(sourceAID).sort(),batch132Aids.map(String).sort());
 assert.equal(new Set(batch132Data.records.map(r=>r.evidence_family_id)).size,batch132Aids.length);
 assert.deepEqual(batch132Data.language_distribution,{Hebrew:9,Yiddish:5,'Hebrew/Yiddish':1,English:1});
 assert.deepEqual(batch132Data.source_type_distribution,{published_hebrew_hayom_yom_entry:9,published_yiddish_hayom_yom_entry:5,published_hebrew_yiddish_hayom_yom_entry:1,published_english_incoming_correspondence_letter:1});
