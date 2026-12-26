@@ -582,12 +582,16 @@ function explicitSubjectCoverage(q,claims){
     .match(/[\p{L}\p{N}]+/gu)||[];
   const bodies=claims.filter(c=>arr(c.source_numbers).length&&arr(c.source_locators).length)
     .map(c=>new Set(words(c.text)));
+  const hebrewForms=w=>w.length>=5&&/^[א-ת]+$/u.test(w)
+    ? [w,...(/^[ובכלמשה]/u.test(w)?[w.slice(1)]:[])] : [w];
+  const closeHebrew=(left,right)=>hebrewForms(left).some(a=>hebrewForms(right).some(b=>
+    a===b||(a.length>=4&&b.length>=4&&/^[א-ת]+$/u.test(a)&&/^[א-ת]+$/u.test(b)&&
+      (a.startsWith(b)||b.startsWith(a))&&Math.abs(a.length-b.length)<=2)));
   const stop=new Set(['את','של','איך','כיצד','לגבי','the','for','with','and','how','was','were']);
   return parts.filter(part=>{
     const terms=[...new Set(words(part).filter(w=>w.length>=3&&!stop.has(w)))];
     return terms.length>=2&&!bodies.some(body=>terms.filter(w=>body.has(w)||
-      (w.length>=4&&/^[א-ת]+$/u.test(w)&&[...body].some(token=>
-        token.length>=4&&(token.startsWith(w)||w.startsWith(token))&&Math.abs(token.length-w.length)<=2))||
+      (w.length>=4&&/^[א-ת]+$/u.test(w)&&[...body].some(token=>closeHebrew(w,token)))||
       (w.length>=4&&/^[ובכלמשה]/u.test(w)&&body.has(w.slice(1)))||
       (w.length>=3&&['ו','ב','כ','ל','מ','ש','ה'].some(prefix=>body.has(prefix+w)))).length>=2);
   });

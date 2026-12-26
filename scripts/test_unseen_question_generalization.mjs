@@ -54,6 +54,9 @@ answer=buildValidatedAnswer(corpus,'מה היום יום מתעד על שליח�
 assert(answer.answerable,'a relationship in a later clause must not replace the whole compound request');
 assert(answer.sources.some(e=>String(e.aid)==='528717'));
 assert(answer.research.claim_source_map.some(c=>c.source_locators.some(l=>String(l?.locator??l).includes('172–173'))));
+const regularMission=buildValidatedAnswer(corpus,'מה היום יום מתעד על שליחותו של חסיד ועל הקשר בין השליח למשלח בפעולות היום־יום?');
+assert(regularMission.answerable,'the regular claim budget must also support inflected Hebrew subjects');
+assert(regularMission.sources.some(e=>String(e.aid)==='528717'));
 
 const explicitObjectTopics = understandQuestion('מה ידוע על אהבת ישראל וקביעות בלימוד תורה?').topics;
 assert(!explicitObjectTopics.includes('אהבת התורה') && !explicitObjectTopics.includes('אהבת ה׳'));
