@@ -4013,7 +4013,8 @@ for(const mode of ['regular','researcher']){
   assert(m.research.claim_source_map.length>0);
   assert(m.research.citation_entailment.every(x=>x.valid));
   assert(m.research.context_boundary.every(x=>x.valid));
-  assert(m.research.evidence_families.length>=3);
+  assert.equal(m.research.evidence_families,new Set(m.sources.map(e=>e.evidence_family_id).filter(Boolean)).size);
+  assert(m.research.evidence_families>=3);
  }
 }
 const farbrengenSynthesisQuestion='מה השיחה מתעדת על תפילה בציבור, תורה וגמילות חסדים?';
