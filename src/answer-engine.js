@@ -461,6 +461,9 @@ const isIntentFramingTerm=(term,intent)=>{
 export function understandQuestion(q){
  const original=String(q||''),query=norm(original);
  let topics=Object.entries(TOPICS).filter(([,vs])=>vs.some(v=>topicAliasMatches(query,v))).map(([k])=>k);
+ // Love takes an explicit object. A shared word and a distant mention of
+ // Torah must not turn "love of Israel ... Torah study" into another topic.
+ topics=topics.filter(t=>!['אהבת התורה','אהבת ה׳'].includes(t)||TOPICS[t].some(alias=>containsTerm(query,alias)));
  if(topics.includes('תניא פרק מט התבוננות ודיבור'))topics=topics.filter(t=>!['שמירת עיניים ולשון הדרכה אישית','שיעורי חומש תהילים ותניא','שיעורי חומש תהלים ותניא'].includes(t));
  // Multi-clause Hebrew phrasing can split a topic's canonical phrase (e.g. "תוספת אברכים והרחבת שיעור חסידות"). Treat the conjunction as one specific topic so generic livelihood/business matches cannot leak into the answer.
  if(containsTerm(query,'תוספת אברכים')&&containsTerm(query,'שיעור חסידות'))topics=['הרחבת שיעור חסידות'];

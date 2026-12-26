@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {buildAnswerModel} from '../src/answer-engine.js';
+import {buildAnswerModel, understandQuestion} from '../src/answer-engine.js';
 import {buildAnswerModel as buildValidatedAnswer} from '../src/answer-engine-validated.js';
 
 const corpus=JSON.parse(fs.readFileSync(new URL('../data/public-search-index.json',import.meta.url),'utf8')).entries;
@@ -55,4 +55,8 @@ assert(answer.answerable,'a relationship in a later clause must not replace the 
 assert(answer.sources.some(e=>String(e.aid)==='528717'));
 assert(answer.research.claim_source_map.some(c=>c.source_locators.some(l=>String(l?.locator??l).includes('172–173'))));
 
-console.log('Unseen question generalization and compound-scope regression: 8 checks passed');
+const explicitObjectTopics = understandQuestion('מה ידוע על אהבת ישראל וקביעות בלימוד תורה?').topics;
+assert(!explicitObjectTopics.includes('אהבת התורה') && !explicitObjectTopics.includes('אהבת ה׳'));
+assert(understandQuestion('מה ההבדל בין אהבת התורה לבין אהבת ה׳?').topics.includes('אהבת ה׳'));
+
+console.log('Unseen question generalization, compound scope and explicit topic objects: 10 checks passed');
