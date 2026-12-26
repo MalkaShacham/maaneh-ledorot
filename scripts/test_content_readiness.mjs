@@ -569,7 +569,12 @@ const blockedErev=buildAnswerModel(idx.entries,'מה נאמר על ברכה בע
  assert(m.answerable,mode+': inspected publication and editorial evidence must answer');
  assert(m.sources.length>=3,mode+': publication synthesis must use at least three source families');
  assert(new Set(m.sources.map(e=>e.evidence_family_id)).size>=3,mode+': duplicate witnesses must not inflate publication synthesis');
- for(const aid of [4666289,4666300,4666301]) assert(m.sources.some(e=>sourceAID(e)===String(aid)),mode+': AID '+aid+' must support publication synthesis');
+ const publicationClaims=m.claims.map(c=>c.text);
+ for(const [axis,pattern] of [
+  ['printing',/הדפס|דפוס/],
+  ['editorial corrections',/תיקונ|מילואים|השמט|שינויי נוסח/],
+  ['circulation',/הפצ|משלוח|לעיון הציבור|תפוצ/]
+ ]) assert(publicationClaims.some(claim=>pattern.test(claim)),mode+': cited propositions must cover '+axis);
  assert(m.claims.length>0&&m.claims.every(c=>c.source_numbers.length),mode+': every publication claim needs claim-local citations');
  assert(m.citation_entailment.every(x=>x.valid),mode+': publication citations must pass proposition entailment');
  assert(m.context_boundary.every(x=>x.valid),mode+': publication synthesis must preserve witness-local context');
