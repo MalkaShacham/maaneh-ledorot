@@ -72,4 +72,8 @@ assert.equal(answer.reason,'compound_subject_evidence_missing');
 assert.deepEqual(answer.research.claim_source_map,[]);
 assert(answer.insufficient_evidence.some(x=>x.includes('מושבה')));
 
+answer=buildValidatedAnswer(corpus,'מה כתב הרבי על השפעה על יהודי אחד ועל חינוך ילדים יהודים במעשה ולא בדיבור?');
+assert(answer.answerable,'evidence about אדם יחיד covers a question phrased as יהודי אחד');
+assert(answer.claims.some(c=>c.text.includes('אדם יחיד')&&c.source_locators.length));
+
 console.log('Unseen question generalization, compound scope and joined facets checks passed');

@@ -575,7 +575,11 @@ function explicitSubjectCoverage(q,claims){
   const first=parts[0].match(/(?:^|\s)(?:על|about)\s+(.+)$/u);
   if(!first)return [];
   parts[0]=first[1];
-  const words=text=>norm(text).match(/[\p{L}\p{N}]+/gu)||[];
+  // Resolve common scope paraphrases before measuring lexical coverage.
+  // Keep the pair as two terms so a reference to a person alone is insufficient.
+  const words=text=>norm(text).replace(/\b(?:a single person|one individual)\b/g,'one person')
+    .replace(/(^|\s)(?:יהודי אחד|אדם יחיד|אדם אחד|יהודי יחיד)(?=$|[^א-ת])/gu,'$1אדם יחיד')
+    .match(/[\p{L}\p{N}]+/gu)||[];
   const bodies=claims.filter(c=>arr(c.source_numbers).length&&arr(c.source_locators).length)
     .map(c=>new Set(words(c.text)));
   const stop=new Set(['את','של','איך','כיצד','לגבי','the','for','with','and','how','was','were']);
