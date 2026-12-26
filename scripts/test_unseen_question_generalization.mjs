@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {buildAnswerModel} from '../src/answer-engine.js';
+import {buildAnswerModel as buildValidatedAnswer} from '../src/answer-engine-validated.js';
 
 const corpus=JSON.parse(fs.readFileSync(new URL('../data/public-search-index.json',import.meta.url),'utf8')).entries;
 const synthetic=(proposition,{title='',family='synthetic-family'}={})=>({
@@ -40,4 +41,13 @@ answer=buildAnswerModel(corpus,'מה נאמר על מסע למאדים והקמ�
 assert.equal(answer.answerable,false,'the engine must abstain when no inspected proposition covers the novel subject');
 assert.equal(answer.reason,'insufficient_evidence');
 
-console.log('Unseen question generalization: 5 checks passed');
+answer=buildValidatedAnswer(corpus,'בספר היום יום, מה הקשר בין אהבת ישראל ליראת שמים ולחסידות?',{mode:'researcher'});
+assert.equal(answer.answerable,true);
+assert.deepEqual(answer.sources.map(e=>String(e.aid)),['528808']);
+assert(answer.claims.every(c=>c.witnesses?.some(w=>w.proposition_source_locator||w.locator)));
+assert.equal(answer.research.depth,'deep');
+
+answer=buildValidatedAnswer(corpus,'בספר היום יום מה הקשר בין יראת שמים למושבה על מאדים?');
+assert.equal(answer.answerable,false,'missing facets cannot be supplied from an unrelated source');
+
+console.log('Unseen question generalization: 7 checks passed');

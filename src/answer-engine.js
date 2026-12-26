@@ -658,6 +658,17 @@ function hasCompositeQueryBoundary(query){
  return /[,;]/.test(String(query))||/(?:^|\s)(?:ואת|וכן|לעומת|מול|ובין|ובפרט|בפרט|ובכלל\s+זה|בכלל\s+זה)(?:\s|$)/.test(norm(query));
 }
 
+// A named collection plus an explicit relationship is a scope constraint,
+// not a signal to infer familiar topics from partial matches. A proposition
+// must cover every named facet; separate mentions don't establish a relation.
+function collectionRelationship(query){
+ const q=norm(query);
+ const match=q.match(/(?:^|\s)(היום יום|hayom yom)(?:\s|$).*?(?:היחס בין|הקשר בין|relationship between|connection between)\s+(.+)$/);
+ if(!match)return null;
+ const facets=contentWords(match[2]).map(queryToken).filter(Boolean);
+ return new Set(facets).size>=2?{collection:'hayom yom',facets:[...new Set(facets)]}:null;
+}
+
 // Preserve evidence for the explicit qualifiers of a compound question before
 // the generic topic expansion fills the source budget.  The re-ranking is
 // derived solely from query concepts and inspected propositions: it does not
@@ -712,6 +723,14 @@ export function propositionRelevance(e,u){
  const asksRebbeAuthorship=/הרבי|רבי|the rebbe/.test(norm(u.query));
  if(isSecretariat&&asksRebbeAuthorship)return{score:0,support:'insufficient_authorship_evidence',reasons:['matched item is a secretariat office letter, not a Rebbe-authored letter']};
  const body=evidenceText(e);if(!body)return{score:0,support:'unknown_content',reasons:['empty evidence body']};
+ const relationship=collectionRelationship(u.query);
+ if(relationship){
+  const inCollection=norm(e.source_class)===relationship.collection||e.type==='hayom_yom_entry';
+  const supportingProps=inCollection?arr(e.response_propositions).filter(p=>relationship.facets.every(t=>containsTerm(p,t))):[];
+  return supportingProps.length
+   ?{score:60,support:'direct_support',reasons:['one inspected proposition covers all explicit relationship facets in the requested collection'],supportingProps}
+   :{score:0,support:'insufficient_specific_evidence',reasons:['no single inspected proposition covers the relationship within the requested collection']};
+ }
  const hospitalInstructionsQuestion=containsTerm(u.query,'הוראות')&&containsTerm(u.query,'רופאים')&&containsTerm(u.query,'אשפוז');
  if(hospitalInstructionsQuestion){
   const supportingProps=arr(e.response_propositions).filter(p=>{
