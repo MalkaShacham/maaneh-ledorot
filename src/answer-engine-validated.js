@@ -4,7 +4,7 @@
    translations from being counted as independent witnesses/families.
    Citation validation is claim-local: a citation may support only a proposition
    actually present in that witness, and contextual fields may not leak across witnesses. */
-import {buildAnswerModel as buildCoreAnswerModel,supportsDifficultyPattern,hayomYomThoughtPrayerActionCategory,cheshvan5711EducationOutreachCategory} from './answer-engine.js?v=20261227-cheshvan-evidence';
+import {buildAnswerModel as buildCoreAnswerModel,supportsDifficultyPattern,hayomYomThoughtPrayerActionCategory,cheshvan5711EducationOutreachCategory,yechidusUnityMissionCategory} from './answer-engine.js?v=20261227-yechidus-evidence';
 
 const TOPIC_ALIASES={
  'מוח ולב בשיטת חב״ד':['מוח ולב בשיטת חב״ד','מוח ולב','המוח והלב','המוח ללב','מוח שליט על הלב','לשעבד את הלב','השגה שכלית ורגש הלב','mind and heart in Chabad','mind rules the heart'],
@@ -407,7 +407,7 @@ function patternSynthesisIntegrity(model){
  const educationPublicationLettersSupport=p=>{const t=norm(p);return(t.includes('חומרי הקריאה')&&t.includes('בית הספר'))||(t.includes('ביקורי מורים')&&t.includes('בבתיהם'))||(t.includes('ספרינו')&&t.includes('החינוך')&&t.includes('שמועסן'))||(t.includes('מוסד מסוים')&&t.includes('אופיו')&&t.includes('האחראים'))||(t.includes('לימוד חסידות')&&t.includes('חבריו'));};
  const cheshvanEducationOutreachSupport=p=>!!cheshvan5711EducationOutreachCategory(p);
  const northAfricaEducationSupport=p=>{const t=norm(p),place=['צפון אפריקה','מרוקו','מרסיי','ליפסקר','גורודצקי','אוצר התורה'].some(x=>t.includes(x)),work=['חינוך','שליחות','מוסדות','מורים','ויזה','אשרה','פעילות','יהדות'].some(x=>t.includes(x));return place&&work;};
- const yechidusUnityMissionSupport=p=>{const t=norm(p);return(t.includes('שליחותו')&&t.includes('ההשגחה הפרטית'))||(t.includes('ההישגים')&&t.includes('המעשים הטובים')&&t.includes('בעתיד'))||(t.includes('להאיר')&&t.includes('ההשגחה הפרטית'))||(t.includes('אחדות')&&t.includes('פיזור גאוגרפי'))||(t.includes('דוגמה חיה')&&t.includes('השפעה'));};
+ const yechidusUnityMissionSupport=p=>!!yechidusUnityMissionCategory(p);
  const yechidusPeaceMissionSupport=p=>{const t=norm(p);return(t.includes('ברכות')&&t.includes('ימי החול'))||(t.includes('שלום בעולם')&&t.includes('הפצת המעיינות'))||(t.includes('לאחר חודש תשרי')&&t.includes('כל יהודי'))||(t.includes('פיזור גאוגרפי')&&t.includes('אחדות'))||(t.includes('רחוקים')&&t.includes('שליחות'))||(t.includes('ילדים')&&t.includes('שלום')&&t.includes('אחדות ישראל'))||(t.includes('ימי תשרי')&&t.includes('אחדות')&&t.includes('תחום האישי'))||(t.includes('שלום ואהבת ישראל')&&t.includes('יסוד'));};
  const yudTesKislevSupport=p=>{const t=norm(p);return(t.includes('כסלו')&&t.includes('ראש השנה'))||(t.includes('מטוסוב')&&t.includes('אפריקה')&&t.includes('מעיינות'))||(t.includes('מנהיגי')&&t.includes('התוועדויות'))||(t.includes('מוסדות')&&(t.includes('מימון')||t.includes('תמיכה')));};
  const activeFarbrengenSupport=p=>{const t=norm(p);return /(?:התוועד|farbrengen)/.test(t)&&/(?:פעיל|פעילות|ממשי|להמשיכ|כל השנה|active|throughout the year|practical)/.test(t);};

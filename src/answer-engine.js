@@ -1965,7 +1965,7 @@ function buildYudTesKislevLettersSynthesis(selected){
   limits:['הסינתזה נכתבה בידי המערכת ואינה ציטוט או ייחוס מילולי לרבי.','ארבע האיגרות הן מקרים נפרדים עם תאריכים, נמענים ונסיבות שונים; אין למזג אותן לאירוע אחד או למדיניות אחידה.','כל ארבעת העדים הם תרגומים אנגליים נגזרים; המקור העברי/יידי וכתבי היד לא נבדקו והתרגומים אינם עדים עצמאיים.','הטענות מוגבלות למקטעי הגוף ולמיקומים המצוינים; אין להסיק שהיוזמות המתוארות הושלמו או שהתקיימו בכל הקהילות.']
  };
 }
-function yechidusUnityMissionCategory(p){
+export function yechidusUnityMissionCategory(p){
  const t=norm(p);
  if(t.includes('שליחותו')&&t.includes('ההשגחה הפרטית'))return 'mission_in_providence_place';
  if(t.includes('יחיד')&&t.includes('קריעת ים סוף')&&t.includes('לפתוח דרך'))return 'individual_action_overcomes_environmental_barriers';
