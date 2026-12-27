@@ -4902,7 +4902,17 @@ assert.equal(batch140Data.deduplication_check.all_target_identities_answer_eligi
 assert.deepEqual(readinessMetrics(batch140Data.metrics_actual_before),readinessMetrics(batch139Data.metrics_actual_after));
 for(const aid of batch140Aids){
  const matches=idx.entries.filter(e=>sourceAID(e)===aid);assert.equal(matches.length,1,'batch-140 AID '+aid+' must have exactly one canonical identity');
- const e=matches[0];assert(e.has_content_evidence);assert.equal(e.status,'Parsed');assert.equal(e.canonical_file,batch140Path);
+ const e=matches[0];assert(e.has_content_evidence);assert.equal(e.status,'Parsed');
+ if(aid==='2989411'){
+  const manifestation=batch140Data.records.find(r=>String(r.aid)===aid);
+  assert.equal(e.canonical_file,'data/items/content-research-batch-112-2026-11-16.json');
+  assert.equal(e.language,'Hebrew');assert.equal(e.original_language,'Hebrew');
+  assert.equal(e.evidence_family_id,manifestation.translation_of_evidence_family_id);
+  assert.equal(e.independent_witness,true);
+  assert(manifestation.response_propositions.every((p,i)=>e.response_propositions.some((q,j)=>q===p&&e.response_proposition_locators[j]===manifestation.response_proposition_locators[i])));
+  continue;
+ }
+ assert.equal(e.canonical_file,batch140Path);
  assert.equal(e.language,'Hebrew');assert.equal(e.original_language,'Hebrew');assert.equal(e.independent_witness,true);
  assert.equal(e.proposition_origin,'source_grounded_paraphrase');assert.equal(e.proposition_verbatim,false);assert.equal(e.proposition_verification,'source_text_inspected');
  assert(e.proposition_source_locator&&e.verification_scope);assert.equal(e.response_propositions.length,2);assert.equal(e.response_propositions.length,e.response_proposition_locators.length);
