@@ -2324,7 +2324,7 @@ function buildChassidicPracticeSynthesis(index){
   {aid:'2988940',topic:'chassidic_learning_and_daily_practice',predicate:p=>p.includes('קיום המצוות')&&p.includes('חיות')},
   {aid:'2989044',topic:'yeshiva_learning_as_practical_core',predicate:p=>p.includes('לימוד בפועל')&&p.includes('נגלה')&&p.includes('חסידות')},
   {aid:'4280106',topic:'yud_tes_kislev_continuity',predicate:p=>p.includes('השפעתו')&&p.includes('ימים שלאחריו')&&p.includes('החג הבא')},
-  {aid:'4385534',topic:'collaborative_outreach',predicate:p=>p.includes('שותפים פעילים')&&p.includes('הפצת המעיינות')&&p.includes('דרכי נועם')}
+  {aid:'4385534',topic:'collaborative_outreach',predicate:p=>p.includes('שותפים פעילים')&&/(?:הפצת|להפיץ את) המעיינות/.test(p)&&/(?:דרכי נועם|בנועם ובשלום)/.test(p)}
  ];
  const sources=[],basis=[],claims=[];
  for(const spec of specs){

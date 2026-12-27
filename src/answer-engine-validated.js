@@ -412,7 +412,7 @@ function patternSynthesisIntegrity(model){
  const yudTesKislevSupport=p=>!!yudTesKislevLettersCategory(p);
  const activeFarbrengenSupport=p=>{const t=norm(p);return /(?:התוועד|farbrengen)/.test(t)&&/(?:פעיל|פעילות|ממשי|להמשיכ|כל השנה|active|throughout the year|practical)/.test(t);};
  const hospitalitySupport=p=>{const t=norm(p);return t.includes('אורחים')&&t.includes('לימוד תורה')&&t.includes('סבר פנים יפות');};
- const chassidicPracticeSupport=p=>{const t=norm(p);return(t.includes('תורת החסידות')&&t.includes('קיום המצוות')&&t.includes('חיות'))||(t.includes('נגלה')&&t.includes('חסידות')&&t.includes('לימוד בפועל'))||(t.includes('השפעתו')&&t.includes('ימים שלאחריו')&&t.includes('החג הבא'))||(t.includes('שותפים פעילים')&&t.includes('הפצת המעיינות')&&t.includes('דרכי נועם'));};
+ const chassidicPracticeSupport=p=>{const t=norm(p);return(t.includes('תורת החסידות')&&t.includes('קיום המצוות')&&t.includes('חיות'))||(t.includes('נגלה')&&t.includes('חסידות')&&t.includes('לימוד בפועל'))||(t.includes('השפעתו')&&t.includes('ימים שלאחריו')&&t.includes('החג הבא'))||(t.includes('שותפים פעילים')&&/(?:הפצת|להפיץ את) המעיינות/.test(t)&&/(?:דרכי נועם|בנועם ובשלום)/.test(t));};
  const livingTorahIntegritySupport=p=>{const t=norm(p);return(t.includes('שלמה גזית')&&t.includes('ארץ ישראל')&&t.includes('משא ומתן'))||(t.includes('שלמות הארץ')&&t.includes('שלמות העם')&&t.includes('שלמות התורה'));};
 
  const adarIISpecs=[
