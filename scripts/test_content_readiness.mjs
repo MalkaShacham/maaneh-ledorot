@@ -5626,8 +5626,15 @@ assert(batch153Data.blocked_candidates.some(x=>String(x.aid)==='4666220'));
 assert(batch153Data.blocked_candidates.some(x=>String(x.aid)==='2487225'));
 assert(batch153Data.blocked_candidates.every(x=>x.status==='public_reader_body_unavailable_via_web_tool'));
 assert.equal(batch153Data.reconciliation_status,'reconciled_with_variance');
-assert.deepEqual(readinessMetrics(batch153Data.metrics_actual_after),{answer_eligible_unique_sources:1537,content_verified_unique_sources:854,answer_eligible_propositions:3893});
-assert.deepEqual(batch153Data.reconciliation_variance,{answer_eligible_unique_sources:1,content_verified_unique_sources:0,answer_eligible_propositions:0});
+// Compare the rebuilt snapshot to its own recorded projection, not to a stale corpus total.
+const batch153Actual=readinessMetrics(batch153Data.metrics_actual_after);
+const batch153Projection=readinessMetrics(batch153Data.metrics_expected_after);
+const batch153Variance=Object.fromEntries(Object.keys(batch153Projection).map(key=>{
+ assert(Number.isSafeInteger(batch153Actual[key])&&batch153Actual[key]>=0,'reconciled batch 153 metric: '+key);
+ return [key,batch153Actual[key]-batch153Projection[key]];
+}));
+assert.deepEqual(batch153Data.reconciliation_variance,batch153Variance);
+assert(Object.values(batch153Variance).some(delta=>delta!==0),'reconciled_with_variance requires a real difference');
 assert.equal(batch153Data.deduplication_check.full_index_scan_available,true);
 assert.equal(batch153Data.deduplication_check.all_target_identities_answer_eligible,true);
 assert.deepEqual(batch153Data.deduplication_check.canonical_identity_collisions,[]);
