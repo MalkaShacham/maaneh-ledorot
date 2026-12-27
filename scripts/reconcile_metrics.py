@@ -10,12 +10,19 @@ manifests=sorted((ROOT/"data/staging/manifests").glob("*.json"))
 # Ordered highest-to-lowest so reconciliation and serialized metrics are
 # deterministic across Python processes (a set's iteration order is randomized).
 PIPE=("Verified","Linked","Parsed","Indexed","Discovered")
+def manifestation_url(record, provenance):
+    # A bibliography may cite the translation page as evidence for identifying
+    # the original. Its citation is not the URL or AID of the original.
+    if record.get("type") == "bibliographic_identity_only":
+        return record.get("source_url")
+    return record.get("source_url") or (provenance.get("source_url") if isinstance(provenance,dict) else None)
+
 def identity_keys(d):
     if not isinstance(d,dict): return []
     out=[]
     loc=d.get("locator") or {}
     prov=d.get("provenance") or {}
-    url=d.get("source_url") or (prov.get("source_url") if isinstance(prov,dict) else None)
+    url=manifestation_url(d,prov)
     aid=d.get("aid") or (loc.get("aid") if isinstance(loc,dict) else None)
     if not aid and url:
         match=re.search(r"/aid/(\d+)(?:/|$)",str(url))
@@ -200,7 +207,7 @@ for fp in items:
             response_props=[]
             proposition_origin=None
             proposition_verbatim=None
-        source_url=x.get("source_url") or prov.get("source_url")
+        source_url=manifestation_url(x,prov)
         aid_value=x.get("aid") or loc.get("aid")
         if not aid_value and source_url:
             match=re.search(r"/aid/(\d+)(?:/|$)",str(source_url))
