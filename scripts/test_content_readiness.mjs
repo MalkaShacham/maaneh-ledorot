@@ -5499,7 +5499,16 @@ assert.equal(batch151Data.scan_only_verification_used,false);
 assert.equal(batch151Data.source_body_review.length,11);
 assert.equal(batch151Data.existing_identity_updates.length,6);
 assert.equal(batch151Data.existing_identity_rechecks.length,2);
-assert.equal(batch151Data.deduplication_check.full_index_scan_pending_reconciliation,true);
+function assertReconciledIdentityAudit(batch){
+ assert(['reconciled','reconciled_with_variance'].includes(batch.reconciliation_status));
+ const audit=batch.deduplication_check;
+ assert.equal(audit.full_index_scan_available,true);
+ assert.equal(audit.full_index_scan_pending_reconciliation,false);
+ assert.deepEqual(audit.canonical_identity_collisions,[]);
+ assert.deepEqual(audit.missing_canonical_identities,[]);
+ assert.equal(audit.all_target_identities_answer_eligible,true);
+}
+assertReconciledIdentityAudit(batch151Data);
 assert.deepEqual(batch151Data.retrieval_synthesis.source_aids.map(String),batch151SynthesisAids);
 assert(batch151Data.records.every(r=>r.proposition_origin==='source_grounded_paraphrase'&&r.proposition_verbatim===false&&r.proposition_verification==='source_text_inspected'&&r.proposition_source_locator&&r.independent_witness===false&&r.status==='Parsed'));
 for(const aid of batch151SynthesisAids){
@@ -5559,7 +5568,7 @@ assert.equal(batch152Data.answer_eligible_source_families_added,8);assert.equal(
 assert.equal(batch152Data.content_verified_unique_sources_added,0);assert.equal(batch152Data.translations_counted_as_independent_witnesses,0);assert.equal(batch152Data.blocked_candidate_count,2);
 assert.equal(batch152Data.fallback_source_attempted,true);assert.equal(batch152Data.crawler_retry,false);assert.equal(batch152Data.access_control_bypassed,false);assert.equal(batch152Data.full_text_copied,false);assert.equal(batch152Data.scan_only_verification_used,false);
 assert.equal(batch152Data.source_body_review.length,8);assert.equal(batch152Data.existing_identity_updates.length,1);
-assert.equal(batch152Data.deduplication_check.full_index_scan_available,false);assert.equal(batch152Data.deduplication_check.full_index_scan_pending_reconciliation,true);assert.equal(batch152Data.deduplication_check.review_queue_matches,0);
+assertReconciledIdentityAudit(batch152Data);assert.equal(batch152Data.deduplication_check.review_queue_matches,0);
 assert.equal(batch152Data.reconciliation_status,'pending_reconciliation');assert.equal(batch152Data.metrics_actual_after,null);
 assert.equal(new Set(batch152Data.records.map(r=>r.aid)).size,8);assert.equal(new Set(batch152Data.records.map(r=>r.source_url)).size,8);assert.equal(new Set(batch152Data.records.map(r=>r.evidence_family_id)).size,8);
 assert(batch152Data.records.every(r=>r.source_class==='Testimonies'&&r.type==='testimony'&&r.status==='Parsed'&&r.pipeline_status==='Parsed'&&r.canonical_status==='Parsed'&&r.context_status==='partial'&&r.has_content_evidence===true));
@@ -5738,8 +5747,7 @@ assert.equal(batch155Data.deduplication_check.duplicate_source_url_explained,tru
 assert.equal(batch155Data.deduplication_check.unique_new_evidence_families,11);
 assert.equal(batch155Data.deduplication_check.same_family_memberships,1);
 assert.equal(batch155Data.deduplication_check.translations_counted_as_independent_witnesses,0);
-assert.equal(batch155Data.deduplication_check.full_index_scan_available,true);
-assert.equal(batch155Data.deduplication_check.full_index_scan_pending_reconciliation,true);
+assertReconciledIdentityAudit(batch155Data);
 const koreaComponents155=batch155Data.records.filter(r=>String(r.aid)==='2377430');
 assert.equal(koreaComponents155.length,2);
 assert.equal(new Set(koreaComponents155.map(r=>r.evidence_family_id)).size,1);
