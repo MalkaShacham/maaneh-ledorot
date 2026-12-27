@@ -4949,9 +4949,10 @@ assert.equal(batch144Data.crawler_retry,false);
 assert.equal(batch144Data.access_control_bypassed,false);
 assert.equal(batch144Data.full_text_copied,false);
 assert.equal(typeof batch144Data.deduplication_check.full_index_scan_available,'boolean');
-if(batch144Data.reconciliation_status==='reconciled'){
+if(['reconciled','reconciled_with_variance'].includes(batch144Data.reconciliation_status)){
  assert.equal(batch144Data.deduplication_check.full_index_scan_available,true);
  assert.equal(batch144Data.deduplication_check.full_index_scan_pending_reconciliation,false);
+ assert(Number.isInteger(batch144Data.metrics_actual_after?.answer_eligible_unique_sources));
 }else{
  assert.equal(batch144Data.deduplication_check.full_index_scan_available,false);
  assert.equal(batch144Data.deduplication_check.full_index_scan_pending_reconciliation,true);
