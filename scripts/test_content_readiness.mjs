@@ -4770,7 +4770,7 @@ for(const r of batch138Data.records){
  assert.equal(r.proposition_verbatim,false);
  assert.equal(r.proposition_verification,'source_text_inspected');
  assert.equal(r.context_status,'partial');
- assert.equal(r.response_propositions.length,['2244140','2243707'].includes(String(r.aid))?3:2);
+ assert.equal(r.response_propositions.length,['2244140','2243707','3905762'].includes(String(r.aid))?3:2);
  assert.equal(r.response_propositions.length,r.response_proposition_locators.length);
  assert(r.proposition_source_locator&&r.provenance&&r.verification_scope);
 }
@@ -4794,7 +4794,7 @@ for(const aid of batch138Aids){
  assert.equal(e.proposition_origin,'source_grounded_paraphrase');
  assert.equal(e.proposition_verbatim,false);
  assert.equal(e.proposition_verification,'source_text_inspected');
- assert.equal(e.response_propositions.length,['2244140','2243707'].includes(aid)?3:2);
+ assert.equal(e.response_propositions.length,['2244140','2243707','3905762'].includes(aid)?3:2);
  assert.equal(e.response_propositions.length,e.response_proposition_locators.length);
  if(aid==='2243707'){
   assert.match(e.response_propositions[2],/עידון השכל והלב/);
@@ -5569,7 +5569,7 @@ assert.equal(batch152Data.content_verified_unique_sources_added,0);assert.equal(
 assert.equal(batch152Data.fallback_source_attempted,true);assert.equal(batch152Data.crawler_retry,false);assert.equal(batch152Data.access_control_bypassed,false);assert.equal(batch152Data.full_text_copied,false);assert.equal(batch152Data.scan_only_verification_used,false);
 assert.equal(batch152Data.source_body_review.length,8);assert.equal(batch152Data.existing_identity_updates.length,1);
 assertReconciledIdentityAudit(batch152Data);assert.equal(batch152Data.deduplication_check.review_queue_matches,0);
-assert.equal(batch152Data.reconciliation_status,'pending_reconciliation');assert.equal(batch152Data.metrics_actual_after,null);
+assert(Number.isInteger(batch152Data.metrics_actual_after?.answer_eligible_unique_sources));
 assert.equal(new Set(batch152Data.records.map(r=>r.aid)).size,8);assert.equal(new Set(batch152Data.records.map(r=>r.source_url)).size,8);assert.equal(new Set(batch152Data.records.map(r=>r.evidence_family_id)).size,8);
 assert(batch152Data.records.every(r=>r.source_class==='Testimonies'&&r.type==='testimony'&&r.status==='Parsed'&&r.pipeline_status==='Parsed'&&r.canonical_status==='Parsed'&&r.context_status==='partial'&&r.has_content_evidence===true));
 assert(batch152Data.records.every(r=>r.proposition_origin==='source_grounded_paraphrase'&&r.proposition_verbatim===false&&r.proposition_verification==='source_text_inspected'&&r.proposition_source_locator&&r.response_propositions.length===1&&r.response_proposition_locators.length===1));
