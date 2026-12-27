@@ -5036,6 +5036,7 @@ for(const mode of ['regular','researcher']){
  assert.equal(m.synthesis?.topic,'active_farbrengen_messages');
  assert.equal(m.synthesis?.attribution,'system_synthesis_not_rebbe_quote');
  assert(m.sources.length>=2);
+ assert(m.sources.every(e=>/telegram|מברק/i.test(e.source_class||'')&&e.independent_witness===true));
  assert(!m.sources.some(e=>e.evidence_family_id===translatedYiddish259799.evidence_family_id),'translated Yiddish presentation must not be counted as an independent farbrengen witness');
  assert(new Set(m.sources.map(e=>e.evidence_family_id)).size>=2);
  assert(m.claims.length>=2);
@@ -5044,6 +5045,7 @@ for(const mode of ['regular','researcher']){
  assert(m.synthesis.claims.every(c=>c.source_numbers.length>0&&c.source_locators.length>0));
  const yearRoundClaim=m.synthesis.claims.find(c=>c.topic==='year_round_continuity');
  assert(yearRoundClaim&&yearRoundClaim.source_locators.length===1,'year-round continuation must remain attached only to the telegram that explicitly states it');
+ assert.equal(String(m.sources[yearRoundClaim.source_numbers[0]-1].aid),'4385646');
  if(mode==='researcher'){
   assert(m.research&&m.research.depth==='deep');
   assert.equal(m.research.synthesis_scope,'cross_family');

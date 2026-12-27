@@ -2094,6 +2094,17 @@ function buildNorthAfricaEducationSynthesis(selected){
  if(claims.some(c=>!c))return null;const usedNumbers=[...new Set(claims.flatMap(c=>c.source_numbers))],usedBasis=basis.filter(b=>usedNumbers.includes(b.source_number)),families=[...new Set(usedBasis.map(b=>b.evidence_family_id).filter(Boolean))];if(families.length<4||usedBasis.some(b=>!b.propositions.length||b.propositions.some(p=>!p.source_locator)))return null;
  return{kind:'case_comparison_across_distinct_letters',topic:'north_africa_education_mission',attribution:'system_synthesis_not_rebbe_quote',label:'סינתזה מחקרית של המערכת — לא ציטוט ולא ייחוס לרבי',text:'ארבע איגרות נפרדות מתארות היבטים שונים של פעילות חינוכית בצפון אפריקה: הגדרת יעד של מוסדות חינוך והכשרת מורים; תיאום תחילת השליחות; פעילות חינוכית במרסיי לצד תקווה להרחבה; וסיוע לוגיסטי ואפשרות לתמיכה במוסדות לאחר הקמתם. זהו מיפוי השוואתי של מכתבים שונים, לא הוכחה שכל התוכניות בוצעו ולא הוראה אחידה.',source_numbers:usedNumbers,evidence_family_ids:families,independent_evidence_family_ids:[],basis:usedBasis,claims,method:'Claim-level case comparison across four distinct dated correspondence Evidence Families. Each claim is tied to one inspected publisher-body proposition and locator. All four items are published English translations; the original-language witnesses were not inspected and the translations are not independent corroboration.',limits:['הסינתזה נכתבה בידי המערכת ואינה ציטוט או ייחוס של מסקנה לרבי.','כל ארבע הרשומות הן תרגומים אנגליים של המו״ל; שפת המקור והעדים המקוריים לא נבדקו. אין לספור את התרגומים כעדים עצמאיים.','המכתבים נכתבו בתאריכים שונים לנמענים שונים; הקישור ביניהם הוא קשר מחקרי לפרויקט חינוכי, לא אותה Evidence Family.','תיאור תכנית, תקווה להרחבה או נכונות אפשרית למימון אינם הוכחה לביצוע בפועל או להסכם מימון מחייב.','הטענות מוגבלות למקטעי הגוף ולמיקומים המצוינים; ההקשר חלקי.']};
 }
+function activeFarbrengenTelegramEvidence(index){
+ const matches=new Map();
+ for(const e of index){
+  if(e.has_content_evidence!==true||e.independent_witness!==true||e._independent_witness===false||e.translation_of_evidence_family_id||
+   !/telegram|מברק/i.test(e.source_class||'')||!/^hebrew$/i.test(e.language||'')||!e.date)continue;
+  const props=arr(e.response_propositions).filter((p,i)=>arr(e.response_proposition_locators)[i]&&supportsActiveFarbrengenProposition(p));
+  const family=familyKey(e);
+  if(props.length&&family&&!matches.has(family))matches.set(family,{...e,_supporting_propositions:props});
+ }
+ return [...matches.values()];
+}
 function buildActiveFarbrengenSynthesis(selected){
  const rows=selected.map((e,index)=>{
   const props=arr(e._supporting_propositions?.length?e._supporting_propositions:e.response_propositions).filter(supportsActiveFarbrengenProposition);
@@ -2110,9 +2121,13 @@ function buildActiveFarbrengenSynthesis(selected){
    conditions_or_qualifications:[...new Set(matching.flatMap(r=>arr(r.e.conditions_or_qualifications)))],
    audiences:[...new Set(matching.flatMap(r=>arr(r.e.audience)))]};
  };
- const active=rows.filter(r=>r.props.some(p=>/(?:פעיל|פעילות|שמחה)/.test(norm(p.text))));
- const yearRound=rows.filter(r=>r.props.some(p=>/(?:להמשיכ|כל השנה|throughout the year)/.test(norm(p.text))));
- const content=rows.filter(r=>r.props.some(p=>/(?:לימוד החסידות|הפצת המעיינות|אוצרות.{0,6}טובים)/.test(norm(p.text))));
+ const subset=pred=>rows.map(r=>({...r,props:r.props.filter(p=>pred(norm(p.text)))})).filter(r=>r.props.length);
+ const active=subset(t=>/(?:פעיל|פעילות|שמחה)/.test(t));
+ const yearRound=subset(t=>/(?:כל השנה|לאורך השנה כולה|throughout the year)/.test(t));
+ const kislev=subset(t=>/כסלו/.test(t)&&/לימוד החסידות/.test(t)&&/הפצת המעיינות/.test(t));
+ const shevat=subset(t=>/שבט/.test(t)&&/אוצרות/.test(t)&&/דורות/.test(t));
+ if(new Set(active.map(r=>r.family)).size<2||yearRound.length!==1||!kislev.length||!shevat.length)return null;
+ const content=[...kislev,...shevat];
  const claims=[
   claim('active_gathering','במדגם המברקים שנבדק חוזרת קריאה להתוועדות פעילה או שמחה לקראת מועדים חסידיים שונים; זהו דפוס במדגם ולא כלל לכל המברקים.',active),
   claim('year_round_continuity','רק המברק לקראת י״ב–י״ג תמוז תשכ״ו מנסח במפורש המשכיות של ההתוועדויות לאורך השנה כולה.',yearRound),
@@ -2862,6 +2877,8 @@ else if(educationGovernanceQuestion){
   answerEvidence=[...merged.values()];
   const dailyFamilies=new Set(answerEvidence.map(familyKey).filter(Boolean));
   if(dailyFamilies.size<3)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_daily_routine_families',claims:[],sources:answerEvidence,answered_well:['נמצאו מענים אישיים על הרגלים יומיים'],insufficient_evidence:['לא נמצאו שלוש משפחות ראיות נפרדות עם תוכן שנבדק על סדרי לימוד ותפילה יומיים.']};
+ }else if(activeFarbrengenQuestion){
+  answerEvidence=activeFarbrengenTelegramEvidence(index);
  }else if(understanding.intent==='pattern'){
   answerEvidence=crossFamilyPatternEvidence(usable,understanding);
   const recurringFamilies=new Set(answerEvidence.map(familyKey).filter(Boolean));
@@ -2911,6 +2928,14 @@ else if(educationGovernanceQuestion){
   forcedSynthesis=buildCheshvan5711EducationOutreachSynthesis(candidates);
   if(!forcedSynthesis)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_cheshvan_claim_locators',claims:[],sources:candidates,answered_well:[],insufficient_evidence:[q]};
   selected=candidates.slice();claims=forcedSynthesis.claims;
+ }
+ if(activeFarbrengenQuestion){
+  const telegrams=answerEvidence;
+  forcedSynthesis=buildActiveFarbrengenSynthesis(telegrams);
+  if(!forcedSynthesis)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_telegram_claim_evidence',claims:[],sources:telegrams,answered_well:[],insufficient_evidence:['לא נמצאה תמיכה ממוקמת הן בדפוס החוזר והן בטענה על המשכיות לאורך השנה.']};
+  selected=telegrams;
+  // Present source paraphrases separately from the cross-family observations.
+  claims=synthesizeClaims(selected,understanding,Math.max(queryBudget.claims,selected.length));
  }
  if(practicalGuidanceBundle){selected=practicalGuidanceBundle.sources;claims=practicalGuidanceBundle.claims;forcedSynthesis=practicalGuidanceBundle.synthesis;}
  if(institutionalEducationQuestion){const educationSynthesis=buildInstitutionalEducationSynthesis(index);if(!educationSynthesis)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_institutional_education_claim_evidence',claims:[],sources:[],answered_well:[],insufficient_evidence:['לא נמצאו עשר איגרות עבריות נפרדות עם פרופוזיציות מאומתות ומיקומי גוף לכל טענה.']};selected=educationSynthesis.sources;claims=educationSynthesis.claims;forcedSynthesis=educationSynthesis.synthesis;}
