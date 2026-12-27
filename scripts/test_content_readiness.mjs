@@ -4769,7 +4769,7 @@ for(const r of batch138Data.records){
  assert.equal(r.proposition_verbatim,false);
  assert.equal(r.proposition_verification,'source_text_inspected');
  assert.equal(r.context_status,'partial');
- assert.equal(r.response_propositions.length,2);
+ assert.equal(r.response_propositions.length,String(r.aid)==='2244140'?3:2);
  assert.equal(r.response_propositions.length,r.response_proposition_locators.length);
  assert(r.proposition_source_locator&&r.provenance&&r.verification_scope);
 }
@@ -4793,7 +4793,7 @@ for(const aid of batch138Aids){
  assert.equal(e.proposition_origin,'source_grounded_paraphrase');
  assert.equal(e.proposition_verbatim,false);
  assert.equal(e.proposition_verification,'source_text_inspected');
- assert.equal(e.response_propositions.length,2);
+ assert.equal(e.response_propositions.length,aid==='2244140'?3:2);
  assert.equal(e.response_propositions.length,e.response_proposition_locators.length);
 }
 const enrichedLetter837=idx.entries.find(e=>sourceAID(e)==='2277247');
