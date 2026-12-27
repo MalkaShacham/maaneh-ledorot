@@ -4770,7 +4770,7 @@ for(const r of batch138Data.records){
  assert.equal(r.proposition_verbatim,false);
  assert.equal(r.proposition_verification,'source_text_inspected');
  assert.equal(r.context_status,'partial');
- assert.equal(r.response_propositions.length,String(r.aid)==='2244140'?3:2);
+ assert.equal(r.response_propositions.length,['2244140','2243707'].includes(String(r.aid))?3:2);
  assert.equal(r.response_propositions.length,r.response_proposition_locators.length);
  assert(r.proposition_source_locator&&r.provenance&&r.verification_scope);
 }
@@ -4794,8 +4794,12 @@ for(const aid of batch138Aids){
  assert.equal(e.proposition_origin,'source_grounded_paraphrase');
  assert.equal(e.proposition_verbatim,false);
  assert.equal(e.proposition_verification,'source_text_inspected');
- assert.equal(e.response_propositions.length,aid==='2244140'?3:2);
+ assert.equal(e.response_propositions.length,['2244140','2243707'].includes(aid)?3:2);
  assert.equal(e.response_propositions.length,e.response_proposition_locators.length);
+ if(aid==='2243707'){
+  assert.match(e.response_propositions[2],/עידון השכל והלב/);
+  assert.match(e.response_proposition_locators[2],/L291/);
+ }
 }
 const enrichedLetter837=idx.entries.find(e=>sourceAID(e)==='2277247');
 assert(enrichedLetter837&&enrichedLetter837.response_propositions.length===3);
@@ -4958,9 +4962,16 @@ if(['reconciled','reconciled_with_variance'].includes(batch144Data.reconciliatio
  assert.equal(batch144Data.deduplication_check.full_index_scan_pending_reconciliation,true);
  assert.equal(batch144Data.metrics_actual_after,null);
 }
+// These inspected presentations were reconciled into existing canonical identities.
+const batch144CanonicalReuse=new Map([
+ [4280036,['data/items/content-research-batch-105-2026-11-15.json','Parsed']],
+ [5959941,['data/items/content-research-batch-105-2026-11-15.json','Parsed']],
+ [2989328,['data/items/content-research-batch-070-2026-11-13.json','Verified']],
+]);
 for(const record of batch144Data.records){
  assert.equal(record.status,'Parsed');
- if(record.independent_witness===true)assert.match(record.primary_secondary_status,/^Primary published text witness:/);
+ const reused=batch144CanonicalReuse.get(Number(record.aid));
+ if(record.independent_witness===true||reused)assert.match(record.primary_secondary_status,/^Primary published text witness:/);
  else assert.match(record.primary_secondary_status,/secondary|testimony|translated/i);
  assert.equal(record.has_content_evidence,true);
  assert.equal(record.proposition_origin,'source_grounded_paraphrase');
@@ -4970,18 +4981,26 @@ for(const record of batch144Data.records){
  assert.equal(record.response_propositions.length,record.response_proposition_locators.length);
  assert(record.evidence_family_id);
  const matches=idx.entries.filter(e=>sourceAID(e)===String(record.aid));
- assert.equal(matches.length,1,'batch-144 AID '+record.aid+' must have exactly one canonical identity after reconciliation');
- const e=matches[0];
+ // The Jaffe publication reproduces two different letters, not two witnesses to one letter.
+ if(Number(record.aid)===259799){
+  assert.equal(matches.length,2);
+  assert.equal(new Set(matches.map(x=>x.evidence_family_id)).size,2);
+  assert(matches.some(x=>x.canonical_file==='data/items/content-research-batch-098-2026-11-15.json'&&x.original_language==='English'));
+ }else assert.equal(matches.length,1,'batch-144 AID '+record.aid+' must have exactly one canonical identity after reconciliation');
+ const e=matches.find(x=>x.canonical_file===(reused?.[0]||batch144Path));
+ assert(e);
  assert(e.has_content_evidence);
- assert.equal(e.status,'Parsed');
- assert.equal(e.canonical_file,batch144Path);
+ assert.equal(e.status,reused?.[1]||'Parsed');
  assert.equal(e.proposition_origin,'source_grounded_paraphrase');
  assert.equal(e.proposition_verbatim,false);
  assert.equal(e.proposition_verification,'source_text_inspected');
  assert(e.proposition_source_locator&&e.verification_scope);
  assert.equal(e.response_propositions.length,e.response_proposition_locators.length);
  assert.equal(e.evidence_family_id,record.evidence_family_id);
- assert.equal(e.independent_witness,record.independent_witness);
+ if(reused){
+  assert.equal(record.independent_witness,false);
+  assert.equal(e.independent_witness,true);
+ }else assert.equal(e.independent_witness,record.independent_witness);
 }
 const shavuot5720=idx.entries.find(e=>sourceAID(e)==='4280139');
 const shavuot5730=idx.entries.find(e=>sourceAID(e)==='5959973');
@@ -4989,7 +5008,7 @@ assert(shavuot5720&&shavuot5730);
 assert.notEqual(shavuot5720.evidence_family_id,shavuot5730.evidence_family_id,'same-theme Shavuot telegrams from distinct years must remain separate Evidence Families');
 const shavuot5720Record=batch144Data.records.find(x=>String(x.aid)==='4280139');
 assert(shavuot5720Record.relations.some(r=>r.target_aid===5959973&&r.relation==='parallel_theme_distinct_date'));
-const translatedYiddish259799=idx.entries.find(e=>sourceAID(e)==='259799');
+const translatedYiddish259799=idx.entries.find(e=>sourceAID(e)==='259799'&&e.canonical_file===batch144Path);
 assert(translatedYiddish259799);
 assert.equal(translatedYiddish259799.language,'English');
 assert.equal(translatedYiddish259799.original_language,'Yiddish');
@@ -5017,7 +5036,7 @@ for(const mode of ['regular','researcher']){
  assert.equal(m.synthesis?.topic,'active_farbrengen_messages');
  assert.equal(m.synthesis?.attribution,'system_synthesis_not_rebbe_quote');
  assert(m.sources.length>=2);
- assert(!m.sources.some(e=>sourceAID(e)==='259799'),'translated Yiddish presentation must not be counted as an independent farbrengen witness');
+ assert(!m.sources.some(e=>e.evidence_family_id===translatedYiddish259799.evidence_family_id),'translated Yiddish presentation must not be counted as an independent farbrengen witness');
  assert(new Set(m.sources.map(e=>e.evidence_family_id)).size>=2);
  assert(m.claims.length>=2);
  assert(m.claims.every(c=>c.source_numbers.length>0&&c.source_locators.length>0));
