@@ -1929,10 +1929,10 @@ function isYechidusUnityMissionQuestion(q){const t=norm(q);return (t.includes('�
 function isJaffeMemoirSynthesisQuestion(q){const t=norm(q);return t.includes('זלמן יפה')&&t.includes('יחידות')&&(t.includes('עדויות')||t.includes('יומן')||t.includes('מקרים'))&&(t.includes('חינוך')||t.includes('הדרכה')||t.includes('צדקה')||t.includes('עומס'));}
 function isYechidusPeaceMissionQuestion(q){const t=norm(q);return t.includes('יחידות')&&t.includes('שלום')&&(t.includes('אחדות')||t.includes('שליחות')||t.includes('ילדים'));}
 function isYudTesKislevLettersQuestion(q){const t=norm(q);return t.includes('כסלו')&&t.includes('הפצת המעיינות')&&t.includes('מנהיגי')&&t.includes('מוסדות');}
-function yudTesKislevLettersCategory(p){
+export function yudTesKislevLettersCategory(p){
  const t=norm(p);
  if(t.includes('כסלו')&&t.includes('ראש השנה'))return 'yud_tes_kislev_framing';
- if(t.includes('מטוסוב')&&t.includes('אפריקה')&&t.includes('מעיינות'))return 'north_africa_shlichus';
+ if(t.includes('אפריקה')&&t.includes('חסידות')&&(t.includes('שליחות')||t.includes('מעיינות')))return 'north_africa_shlichus';
  if(t.includes('מנהיגי')&&t.includes('התוועדויות'))return 'community_leadership';
  if(t.includes('מוסדות')&&(t.includes('מימון')||t.includes('תמיכה')))return 'institutional_support';
  return null;
