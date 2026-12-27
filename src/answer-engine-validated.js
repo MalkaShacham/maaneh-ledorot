@@ -393,6 +393,24 @@ function supportsTzedakahSynthesisProposition(p){
 function patternSynthesisIntegrity(model){
  const s=model?.synthesis;if(!s)return{valid:true,required:false};
  const sources=model?.sources||[],numbers=arr(s.source_numbers).map(Number).filter(Number.isInteger),families=new Set(),allFamilies=new Set(),unsupported=[],nonIndependent=[];
+ if(s.topic==='jaffe_memoir_practical_guidance'){
+  const groups=new Set(), used=new Set();
+  for(const c of arr(s.claims)){
+   const n=c.source_numbers?.[0],e=sources[n-1],ref=c.source_locators?.[0];
+   const position=arr(e?.response_propositions).findIndex((p,i)=>p===c.text&&e.response_proposition_locators?.[i]===ref?.locator);
+   if(c.source_numbers?.length!==1||c.source_locators?.length!==1||!numbers.includes(n)||used.has(n)||
+    !ref?.locator||ref.source_number!==n||position<0||e?.has_content_evidence!==true||
+    e.source_class!=='Testimonies'||!e.evidence_family_id||!e.witness_group_id||
+    c.evidence_family_ids?.length!==1||c.evidence_family_ids[0]!==e.evidence_family_id||
+    c.witnesses?.length!==1||c.witnesses[0].witness_group_id!==e.witness_group_id){unsupported.push(n);continue;}
+   used.add(n);allFamilies.add(e.evidence_family_id);groups.add(e.witness_group_id);
+  }
+  const valid=s.kind==='case_comparison_across_distinct_testimony_events'&&s.attribution==='system_synthesis_not_rebbe_quote'&&
+   numbers.length===8&&used.size===8&&allFamilies.size===8&&groups.size===1&&unsupported.length===0&&
+   arr(s.independent_evidence_family_ids).length===0&&arr(s.independent_witness_group_ids).length===1&&groups.has(s.independent_witness_group_ids[0]);
+  return {valid,required:true,source_numbers:numbers,evidence_families:0,distinct_evidence_families:allFamilies.size,
+   independent_witness_groups:groups.size,unsupported_source_numbers:unsupported,attribution:s.attribution};
+ }
  const isCheshvanEducationOutreach=s.topic==='cheshvan_5711_education_outreach_letters',isEducationPublicationLetters=s.topic==='education_publication_letters_comparison',isDailyRoutine=s.topic==='daily_study_prayer_routine',isTzedakah=s.topic==='tzedakah_contexts_and_allocation',isStudyFarming=s.topic==='study_routine_and_farming',isEducationYouthGuidance=s.topic==='education_youth_guidance',isStudyYouthEducation=s.topic==='study_and_youth_education',isTeshuvahLevels=s.topic==='teshuvah_levels',isEducationCorrespondence=s.topic==='education_correspondence_comparison',isHomeDedication=s.topic==='jewish_home_and_house_dedication',isHayomYomMindHeart=s.topic==='hayom_yom_mind_heart',isHayomYomHouseholdInfluence=s.topic==='hayom_yom_household_and_influence',isHayomYomPrayerVitality=s.topic==='hayom_yom_prayer_vitality_community_practice',isHayomYomBodyRefinement=s.topic==='hayom_yom_education_love_body_refinement_and_soul_work',isHayomYomAdarICommunity=s.topic==='hayom_yom_adar_i_inner_work_community_and_prayer',isHayomYomChanukahOverview=s.topic==='hayom_yom_chanukah_practices_and_religious_identity',isHayomYomAdarIIStudyAction=s.topic==='hayom_yom_adar_ii_study_and_practical_action',isNissanDailyLife=s.topic==='nissan_daily_life_and_work',isNorthAfricaEducation=s.topic==='north_africa_education_mission',isYechidusPeaceMission=s.topic==='yechidus_peace_and_mission',isYechidusUnityMission=s.topic==='yechidus_unity_and_mission',isYudTesKislevLetters=s.topic==='yud_tes_kislev_dissemination_letters',isActiveFarbrengen=s.topic==='active_farbrengen_messages',isCommunityUnityHospitality=s.topic==='community_unity_and_hospitality',isChassidicPractice=s.topic==='chassidic_learning_practical_action';const isInstitutionalEducation=s.topic==='institutional_education_and_public_influence',isPracticalGuidanceLetters=s.topic==='cross_family_practical_guidance_letters',isLivingTorahIntegrity=s.topic==='living_torah_integrity_comparison';
  const studySupport=p=>['זמני לימוד','קביעות עתים','ללמוד יחד עם אדם נוסף','לימוד יחד עם חבר','לימוד בצוותא'].some(t=>norm(p).includes(norm(t)));
  const farmingSupport=p=>['חקלאים ובעלי משק','עבודה במשק חקלאי','לימוד תורה לצד עבודה במשק','לימוד תורה במשק','עוסק בחקלאות ולומד תורה'].some(t=>norm(p).includes(norm(t)));
