@@ -5244,6 +5244,11 @@ assert.deepEqual(readinessMetrics(batch145Data.metrics_actual_after),readinessMe
 const batch147Path='data/items/content-research-batch-147-2026-11-17.json';
 const batch147Data=JSON.parse(await readFile(new URL(batch147Path,root),'utf8'));
 const batch147Aids=['2465321','2487225','2466894','2499039','2487556','2487457','2504381','2499828'];
+const batch147ExistingCanonical=new Map([
+ ['2465321','data/items/content-research-batch-139-2026-11-17.json'],
+ ['2499039','data/items/content-research-batch-137-2026-11-17.json'],
+ ['2487556','data/items/content-research-batch-139-2026-11-17.json'],
+]);
 assert.equal(batch147Data.records.length,8);
 assert.deepEqual(batch147Data.new_aids.map(String),batch147Aids);
 assert.equal(batch147Data.new_source_identities,8);
@@ -5282,11 +5287,13 @@ for(const r of batch147Data.records){
  assert.equal(r.proposition_verification,'source_text_inspected');
  assert(r.proposition_source_locator&&r.provenance&&r.verification_scope);
  assert.equal(r.context_status,'partial');
- assert.equal(r.response_propositions.length,1);
- assert.equal(r.response_proposition_locators.length,1);
+ assert.equal(r.response_propositions.length,String(r.aid)==='2487225'?2:1);
+ assert.equal(r.response_proposition_locators.length,r.response_propositions.length);
  const found=idx.entries.filter(e=>sourceAID(e)===String(r.aid));
  assert.equal(found.length,1,'batch-147 AID '+r.aid+' must have one canonical identity after reconciliation');
- assert.equal(found[0].canonical_file,batch147Path);
+ assert.equal(found[0].canonical_file,batch147ExistingCanonical.get(String(r.aid))||batch147Path);
+ assert.equal(found[0].evidence_family_id,r.evidence_family_id);
+ assert.equal(found[0].translation_of_evidence_family_id,r.evidence_family_id);
  assert.equal(found[0].status,'Parsed');
  assert.equal(found[0].independent_witness,false);
 }
