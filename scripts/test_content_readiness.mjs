@@ -5098,8 +5098,10 @@ for(const r of batch145Data.records){
  assert.equal(r.pipeline_status,'Parsed');
  assert.equal(r.canonical_status,'Parsed');
  assert.equal(r.has_content_evidence,true);
- assert.equal(r.independent_witness,String(r.aid)!=='3317931');
- if(String(r.aid)==='3317931')assert.equal(r.evidence_family_id,idx.entries.find(e=>sourceAID(e)==='528897').evidence_family_id);
+ const aid=String(r.aid);
+ const isPriorPresentation=aid==='3318017';
+ assert.equal(r.independent_witness,!['3317931','3318017'].includes(aid));
+ if(aid==='3317931')assert.equal(r.evidence_family_id,idx.entries.find(e=>sourceAID(e)==='528897').evidence_family_id);
  assert.equal(r.translation_of_evidence_family_id,null);
  assert.equal(r.proposition_origin,'source_grounded_paraphrase');
  assert.equal(r.proposition_verbatim,false);
@@ -5110,7 +5112,9 @@ for(const r of batch145Data.records){
  assert.equal(r.response_propositions.length,r.response_proposition_locators.length);
  const found=idx.entries.filter(e=>sourceAID(e)===String(r.aid));
  assert.equal(found.length,1,'batch-145 AID '+r.aid+' must have one canonical identity after reconciliation');
- assert.equal(found[0].canonical_file,batch145Path);
+ assert.equal(found[0].canonical_file,isPriorPresentation?batch091Path:batch145Path);
+ assert.equal(found[0].evidence_family_id,r.evidence_family_id);
+ assert.equal(found[0].independent_witness,isPriorPresentation||r.independent_witness);
  assert.equal(found[0].status,'Parsed');
 }
 const enriched528832=idx.entries.find(e=>sourceAID(e)==='528832');
@@ -5118,7 +5122,10 @@ assert(enriched528832&&enriched528832.response_propositions.length===3);
 assert(enriched528832.response_propositions.some(p=>p.includes('שלושים ושישה פרקי תהילים')&&p.includes('כל נדרי')&&p.includes('לאחר נעילה')));
 assert.equal(enriched528832.evidence_family_id,'hayom-yom-528832-5703');
 assert.equal(enriched528832.canonical_file,'data/items/content-research-batch-127-2026-11-16.json');
-assert.equal(enriched528832.content_enrichment_batch_id,'145');
+const canonical528832=JSON.parse(await readFile(new URL(enriched528832.canonical_file,root),'utf8'))
+ .records.find(e=>sourceAID(e)==='528832');
+assert.equal(canonical528832?.content_enrichment_batch_id,'145');
+assert.deepEqual(enriched528832.response_proposition_locators,canonical528832.response_proposition_locators);
 assert.equal(enriched528832.response_proposition_locators.length,3);
 assert.equal(batch145Data.translations_counted_as_independent_witnesses,0);
 assert(['reconciled','reconciled_with_variance'].includes(batch145Data.reconciliation_status),'batch 145 must be reconciled before readiness is reported');
