@@ -2140,10 +2140,15 @@ function buildActiveFarbrengenSynthesis(selected){
   method:'Cross-family comparison of distinct dated Hebrew telegrams. Each claim is tied to inspected propositions and body locators; no phrase is treated as a general rule beyond this sample.',
   limits:['הסינתזה היא ניתוח של המערכת ואינה ציטוט או ייחוס מילולי לרבי.','המברקים קצרים; עותקי השיגור, כתבי היד וההקשר המלא לא נבדקו.','ב-AID 5959941 הביטוי ״תקופת העשרים״ אינו מוסבר בגוף המברק ולכן אינו מפורש בסינתזה.','הסינתזה מתארת את תוכן המברקים ואינה מעידה על ביצוע בפועל או על היקף השתתפות.']};
 }
+export function supportsCovenantUnity(p){
+ const t=norm(p);
+ return t.includes('רצונו')&&((t.includes('אחדות')&&t.includes('כולכם'))||
+  (t.includes('שכבות ישראל')&&t.includes('יחד')&&t.includes('ברית')));
+}
 function buildCommunityUnityHospitalitySynthesis(selected){
  const specs=[
   {topic:'hospitality_to_guests',text:'',predicate:p=>{const t=norm(p);return t.includes('אורחים')&&t.includes('לימוד תורה')&&t.includes('סבר פנים יפות');}},
-  {topic:'unity_across_israel',text:'',predicate:p=>{const t=norm(p);return t.includes('אחדות')&&t.includes('כולכם')&&t.includes('רצונו');}}
+  {topic:'unity_across_israel',text:'',predicate:supportsCovenantUnity}
  ];
  const basis=specs.map((spec,i)=>{
   const e=selected[i];if(!e)return null;
@@ -2685,7 +2690,7 @@ else if(educationPublicationLettersQuestion){
  }
 
   else if(communityUnityHospitalityQuestion){
-  const specs=[{aid:'4304437',predicate:p=>{const t=norm(p);return t.includes('אורחים')&&t.includes('לימוד תורה')&&t.includes('סבר פנים יפות');}},{aid:'4304438',predicate:p=>{const t=norm(p);return t.includes('אחדות')&&t.includes('כולכם')&&t.includes('רצונו');}}];
+  const specs=[{aid:'4304437',predicate:p=>{const t=norm(p);return t.includes('אורחים')&&t.includes('לימוד תורה')&&t.includes('סבר פנים יפות');}},{aid:'4304438',predicate:supportsCovenantUnity}];
   const chosen=specs.map(spec=>{const e=index.find(x=>String(sourceAIDValue(x))===spec.aid&&x.has_content_evidence===true);if(!e)return null;const ps=arr(e.response_propositions).filter(spec.predicate);return ps.length?{...e,_supporting_propositions:ps}:null;}).filter(Boolean);
   if(chosen.length!==2||new Set(chosen.map(familyKey)).size!==2)return{mode:answerMode,presentation,understanding,answerable:false,reason:'insufficient_community_unity_hospitality_families',claims:[],sources:chosen,answered_well:[],insufficient_evidence:['לא נמצאו שתי שיחות עבריות נפרדות עם פרופוזיציות שנבדקו ומיקומי גוף מקור על הכנסת אורחים ועל אחדות ישראל.']};
   answerEvidence=chosen;

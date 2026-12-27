@@ -4,7 +4,7 @@
    translations from being counted as independent witnesses/families.
    Citation validation is claim-local: a citation may support only a proposition
    actually present in that witness, and contextual fields may not leak across witnesses. */
-import {buildAnswerModel as buildCoreAnswerModel,supportsDifficultyPattern,hayomYomThoughtPrayerActionCategory,cheshvan5711EducationOutreachCategory,yechidusUnityMissionCategory,yudTesKislevLettersCategory} from './answer-engine.js?v=20261227-telegram-evidence';
+import {buildAnswerModel as buildCoreAnswerModel,supportsDifficultyPattern,hayomYomThoughtPrayerActionCategory,cheshvan5711EducationOutreachCategory,yechidusUnityMissionCategory,yudTesKislevLettersCategory,supportsCovenantUnity} from './answer-engine.js?v=20261227-covenant-evidence';
 
 const TOPIC_ALIASES={
  'מוח ולב בשיטת חב״ד':['מוח ולב בשיטת חב״ד','מוח ולב','המוח והלב','המוח ללב','מוח שליט על הלב','לשעבד את הלב','השגה שכלית ורגש הלב','mind and heart in Chabad','mind rules the heart'],
@@ -490,7 +490,7 @@ const institutionalEducationSpecs=[
   {topic:'individual_responsibility_for_public_judaism',predicate:p=>norm(p).includes('הפצת היהדות המסורתית')&&norm(p).includes('כל אחד')}
  ];
  const institutionalEducationSupport=p=>institutionalEducationSpecs.some(spec=>spec.predicate(p));
- const unitySupport=p=>{const t=norm(p);return t.includes('אחדות')&&t.includes('כולכם')&&t.includes('רצונו');};
+ const unitySupport=supportsCovenantUnity;
  const hayomYomHouseholdSupport=p=>{const t=norm(p);return (t.includes('לימוד תורה בכל יום')||t.includes('לימוד התורה בכל יום'))&&t.includes('בני בית')&&(t.includes('אווירה ביתית')||t.includes('אווירת הבית')||t.includes('אויר הבית')||t.includes('אוויר הבית'));};
  const hayomYomInfluenceSupport=p=>{const t=norm(p);return (t.includes('כל אישה ואיש')||t.includes('כל אחד מישראל'))&&t.includes('להשפיע')&&(t.includes('מכריו')||t.includes('מכריהם')||t.includes('מיודעיו'));};
  const hayomYomChanukahOverviewSupport=p=>{const t=norm(p);return (t.includes('מאסרו השני')&&t.includes('נר השלישי')&&t.includes('חנוכה'))||(t.includes('התוועדות')&&t.includes('חנוכה')&&(t.includes('כלותיו')||t.includes('דמי חנוכה')||t.includes('לאטקעס')))||(t.includes('היוונים')&&t.includes('תרבות יוון')&&t.includes('חילול שבת')&&t.includes('מצוות'))||(t.includes('מאבק היוונים')&&t.includes('האלוקות')&&t.includes('תורה')&&t.includes('מצוות'))||(t.includes('הלל')||(t.includes('תפילין')&&t.includes('מוסף')));};

@@ -5186,13 +5186,13 @@ assert.equal(idx.entries.find(e=>sourceAID(e)==='4304431').response_propositions
 const sameEventPair=batch146Data.records.filter(r=>['4304430','4304429'].includes(String(r.aid)));
 assert.equal(sameEventPair.length,2);
 assert.equal(sameEventPair[0].evidence_family_id,sameEventPair[1].evidence_family_id);
-assert(sameEventPair.every(r=>r.relations.some(x=>x.type==='same_evidence_family')));
+assert(sameEventPair.find(r=>r.aid===4304429).relations.some(x=>x.type==='same_evidence_family'&&x.target_id===idx.entries.find(e=>sourceAID(e)==='4304430')?.id));
 for(const r of batch146Data.records){
  assert.equal(r.status,'Parsed');
  assert.equal(r.pipeline_status,'Parsed');
  assert.equal(r.canonical_status,'Parsed');
  assert.equal(r.has_content_evidence,true);
- assert.equal(r.independent_witness,true);
+ assert.equal(r.independent_witness,r.aid!==4304430);
  assert.equal(r.translation_of_evidence_family_id,null);
  assert.equal(r.proposition_origin,'source_grounded_paraphrase');
  assert.equal(r.proposition_verbatim,false);
@@ -5203,7 +5203,8 @@ for(const r of batch146Data.records){
  assert.equal(r.response_propositions.length,r.response_proposition_locators.length);
  const found=idx.entries.filter(e=>sourceAID(e)===String(r.aid));
  assert.equal(found.length,1,'batch-146 AID '+r.aid+' must have one canonical identity after reconciliation');
- assert.equal(found[0].canonical_file,batch146Path);
+ assert.equal(found[0].canonical_file,r.aid===4304430?batch101Path:batch146Path);
+ assert.equal(found[0].evidence_family_id,r.evidence_family_id);
  assert.equal(found[0].status,'Parsed');
 }
 assert(['reconciled','reconciled_with_variance'].includes(batch146Data.reconciliation_status),'batch 146 must be reconciled before readiness is reported');
