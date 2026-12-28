@@ -1273,7 +1273,7 @@ export function synthesizeClaims(selected,u,limit){
  // For unrouted questions, rank located claims on the claim body, not the
  // containing document. Keep stable diversity order when coverage is tied.
  const ranked=ordered.filter(g=>!prioritized.includes(g));
- if(!u.topics.length&&u.intent!=='comparative'){
+ if(!u.topics.length&&u.intent!=='comparative'&&compositeQueryClauses(u.raw_query||u.query).length<2){
   const coverage=new Map(ranked.map(g=>[g,semanticOverlap(norm(g.text),u.terms)]));
   ranked.sort((a,b)=>coverage.get(b)-coverage.get(a));
  }
