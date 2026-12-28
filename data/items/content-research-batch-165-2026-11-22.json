@@ -23,14 +23,22 @@
   "recovered_candidate_count": 1,
   "metrics_before": null,
   "metrics_expected_after": null,
-  "metrics_actual_before": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1652,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 4076
+  },
   "metrics_actual_after": {
     "answer_eligible_unique_sources": 1661,
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 4086,
     "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
   },
-  "metrics_delta_actual": null,
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 9,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 10
+  },
   "reconciliation_variance": null,
   "new_aids": [
     528634,
@@ -1971,7 +1979,7 @@
       "evidence_family_id": "hayom-yom-27-adar-i-aid6108"
     }
   ],
-  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
+  "metrics_actual_before_status": "backfilled_from_previous_consecutive_measured_snapshot",
   "reconciliation_snapshot_adjustment": {
     "excluded_later_in_place_proposition_count": 0,
     "affected_canonical_identity_count": 0,

@@ -85,14 +85,22 @@
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3776
   },
-  "metrics_actual_before": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 1450,
+    "content_verified_unique_sources": 854,
+    "answer_eligible_propositions": 3754
+  },
   "metrics_actual_after": {
     "answer_eligible_unique_sources": 1462,
     "content_verified_unique_sources": 854,
     "answer_eligible_propositions": 3776,
     "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
   },
-  "metrics_delta_actual": null,
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 12,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 22
+  },
   "metrics_public_snapshot_before": {
     "generated": "2026-11-15",
     "answer_eligible_unique_sources": 977,
@@ -1634,7 +1642,7 @@
       "last_content_enriched_at": "2026-11-17"
     }
   ],
-  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
+  "metrics_actual_before_status": "backfilled_from_previous_consecutive_measured_snapshot",
   "reconciliation_snapshot_adjustment": {
     "excluded_later_in_place_proposition_count": 23,
     "affected_canonical_identity_count": 20,

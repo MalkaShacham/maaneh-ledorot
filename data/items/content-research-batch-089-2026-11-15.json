@@ -528,9 +528,17 @@
   "note": "This batch adds no new bibliographic identities. It converts 14 existing metadata-only Living Torah identities into answer-eligible, partial-context, Parsed publisher-synopsis records. Expected change: 886→900 answer-eligible Evidence Families; content-verified remains 852; propositions 2,818→2,832.",
   "records": [],
   "reconciled_at": "2026-12-13T13:06:40.377464+00:00",
-  "metrics_actual_before": null,
-  "metrics_actual_before_status": "not_measured_at_start_of_pending_chain",
-  "metrics_delta_actual": null,
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 886,
+    "content_verified_unique_sources": 852,
+    "answer_eligible_propositions": 2818
+  },
+  "metrics_actual_before_status": "backfilled_from_previous_consecutive_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 15,
+    "content_verified_unique_sources": 1,
+    "answer_eligible_propositions": 17
+  },
   "reconciliation_snapshot_adjustment": {
     "excluded_later_in_place_proposition_count": 15,
     "affected_canonical_identity_count": 9,

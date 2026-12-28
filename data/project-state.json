@@ -2,7 +2,7 @@
   "project": "מענה לדורות",
   "visual_space": "וחי בהם",
   "canonical_since": "2026-09-17",
-  "last_updated": "2026-12-16",
+  "last_updated": "2026-12-28",
   "source_of_truth": "PROJECT_CANON.md",
   "operating_model": "verification-surge plus answer-quality surge: evidence-grounded answering is top product priority while promotion/verification backlog continues",
   "pipeline": [
@@ -20,20 +20,20 @@
     "promotion_queue_physical_records": 526,
     "promotion_queue_already_canonical": 526,
     "promotion_ready_records": 0,
-    "canonical_json_files": 541,
-    "canonical_unique_item_keys": 9983,
+    "canonical_json_files": 587,
+    "canonical_unique_item_keys": 10225,
     "evidence_family_files": 56,
     "verified_unique_item_keys": 7756,
     "status_counts_unique_keys": {
       "Verified": 7756,
       "Linked": 52,
-      "Parsed": 807,
+      "Parsed": 1093,
       "Indexed": 1147,
       "Discovered": 4
     },
-    "answer_eligible_unique_sources": 1662,
+    "answer_eligible_unique_sources": 1946,
     "content_verified_unique_sources": 854,
-    "answer_eligible_propositions": 4088
+    "answer_eligible_propositions": 4684
   },
   "counting_note": "Committed answer-readiness metrics remain the last measured baseline (977 / 870 / 2950) until contiguous full-corpus reconciliation through batch 165 completes. Batch contributions and CI projections are not measured after counts.",
   "verified_promotions_latest_run": 0,
@@ -116,9 +116,9 @@
         "answer_eligible_propositions": 2709
       },
       "actual_after": {
-        "answer_eligible_unique_sources": 1662,
+        "answer_eligible_unique_sources": 1946,
         "content_verified_unique_sources": 854,
-        "answer_eligible_propositions": 4088
+        "answer_eligible_propositions": 4684
       },
       "reconciliation_status": "reconciled_with_variance",
       "before": {
@@ -133,9 +133,9 @@
       },
       "actual_delta": null,
       "reconciliation_variance": {
-        "answer_eligible_unique_sources": 732,
+        "answer_eligible_unique_sources": 1016,
         "content_verified_unique_sources": 1,
-        "answer_eligible_propositions": 1213
+        "answer_eligible_propositions": 1809
       },
       "pending_batches": [
         "093"
@@ -670,7 +670,7 @@
       "last_deployed_commit": "312745ef33bfc3cc453b8b03238cd8d3e8aa9a3b",
       "note": "Pages must be checked after the batch166 main push; no deployment or live-site content claim is made yet."
     },
-    "last_reconciled_at": "2026-12-16",
+    "last_reconciled_at": "2026-12-28",
     "last_generated_index_snapshot": {
       "commit_sha": "a7b495f5c7f30b047686815e74b31531f48aa494",
       "measured_in_ci": true,
@@ -1486,9 +1486,9 @@
       "answer_eligible_propositions": 2875
     },
     "actual_after": {
-      "answer_eligible_unique_sources": 1662,
+      "answer_eligible_unique_sources": 1946,
       "content_verified_unique_sources": 854,
-      "answer_eligible_propositions": 4088
+      "answer_eligible_propositions": 4684
     },
     "reconciliation_status": "reconciled_with_variance",
     "baseline_correction": "The last committed project-state counts remain 977 answer-eligible unique sources / 870 content-verified unique sources / 2,950 propositions. public-metrics.json remains the 2026-11-15 snapshot at 977 / 878 / 2,950, retaining the known eight-source Verified mismatch. The CI workspace measurement after batch154 (1,550 / 854 / 3,918) was uncommitted and is not a current after-count. Batches 157–166 remain pending contiguous reconciliation; batch deltas are not measured metrics.",
@@ -1518,9 +1518,9 @@
     "pending_reconciliation": true,
     "next_expected_after_projection": null,
     "reconciliation_variance": {
-      "answer_eligible_unique_sources": 732,
+      "answer_eligible_unique_sources": 1016,
       "content_verified_unique_sources": 1,
-      "answer_eligible_propositions": 1213
+      "answer_eligible_propositions": 1809
     }
   },
   "ux": {
@@ -1591,14 +1591,14 @@
         "answer_eligible_propositions": 4088
       },
       "metrics_actual_after": {
-        "answer_eligible_unique_sources": 1662,
+        "answer_eligible_unique_sources": 1946,
         "content_verified_unique_sources": 854,
-        "answer_eligible_propositions": 4088
+        "answer_eligible_propositions": 4684
       },
       "metrics_delta_actual": {
-        "answer_eligible_unique_sources": 0,
+        "answer_eligible_unique_sources": 284,
         "content_verified_unique_sources": 0,
-        "answer_eligible_propositions": 0
+        "answer_eligible_propositions": 596
       },
       "reconciliation_variance": null,
       "new_aids": [
@@ -2275,10 +2275,11 @@
         "Rebbe correspondence letter": 1
       },
       "metrics_after_actual": {
-        "answer_eligible_unique_sources": 1662,
+        "answer_eligible_unique_sources": 1946,
         "content_verified_unique_sources": 854,
-        "answer_eligible_propositions": 4088
-      }
+        "answer_eligible_propositions": 4684
+      },
+      "content_readiness_note": "Current metrics were re-derived from the corpus; same-identity/same-family presentations are one source while their distinct inspected propositions are merged."
     },
     "last_run_note": "Batch 167: 12 original-language Hebrew/Yiddish Hayom Yom bodies and one English publisher translation of Rebbe correspondence inspected; AID 528659 enriched in place; one translated presentation explicitly marked non-independent. Canonical reconciliation and post-addition metrics remain pending.",
     "last_batch_blocked_count": 1,
@@ -2293,15 +2294,14 @@
         "answer_eligible_propositions": 4088
       },
       "metrics_actual_after": {
-        "answer_eligible_unique_sources": 1662,
+        "answer_eligible_unique_sources": 1946,
         "content_verified_unique_sources": 854,
-        "answer_eligible_propositions": 4088,
-        "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+        "answer_eligible_propositions": 4684
       },
       "metrics_delta_actual": {
-        "answer_eligible_unique_sources": 0,
+        "answer_eligible_unique_sources": 284,
         "content_verified_unique_sources": 0,
-        "answer_eligible_propositions": 0
+        "answer_eligible_propositions": 596
       },
       "reconciliation_variance": null,
       "reconciliation_status": "reconciled",
@@ -2943,7 +2943,7 @@
           }
         }
       ],
-      "generated": "2026-12-16"
+      "generated": "2026-12-28"
     },
     "last_manual_web_review": {
       "schema": "content-research-batch-v1",
@@ -6570,16 +6570,16 @@
         "batch_file": "data/items/content-research-batch-093-2026-11-15.json",
         "metrics_actual_before": null,
         "metrics_actual_after": {
-          "answer_eligible_unique_sources": 931,
+          "answer_eligible_unique_sources": 1217,
           "content_verified_unique_sources": 854,
-          "answer_eligible_propositions": 2885,
+          "answer_eligible_propositions": 3377,
           "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
         },
         "metrics_delta_actual": null,
         "reconciliation_variance": {
-          "answer_eligible_unique_sources": 1,
+          "answer_eligible_unique_sources": 287,
           "content_verified_unique_sources": 1,
-          "answer_eligible_propositions": 10
+          "answer_eligible_propositions": 502
         },
         "reconciliation_status": "reconciled_with_variance",
         "identity_count": 12,
@@ -42985,15 +42985,14 @@
           "answer_eligible_propositions": 4088
         },
         "metrics_actual_after": {
-          "answer_eligible_unique_sources": 1662,
+          "answer_eligible_unique_sources": 1946,
           "content_verified_unique_sources": 854,
-          "answer_eligible_propositions": 4088,
-          "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
+          "answer_eligible_propositions": 4684
         },
         "metrics_delta_actual": {
-          "answer_eligible_unique_sources": 0,
+          "answer_eligible_unique_sources": 284,
           "content_verified_unique_sources": 0,
-          "answer_eligible_propositions": 0
+          "answer_eligible_propositions": 596
         },
         "reconciliation_variance": null,
         "reconciliation_status": "reconciled",

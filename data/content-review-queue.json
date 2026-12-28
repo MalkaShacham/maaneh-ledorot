@@ -1,6 +1,6 @@
 {
   "schema": "content-review-queue-v1",
-  "generated": "2026-12-16",
+  "generated": "2026-12-28",
   "pending_online_items": 1019,
   "policy": "Navigation only. Open and inspect the authorized item text before adding propositions; never infer content from a title or scan index. A blocked source must be recorded and another candidate tried.",
   "records": [
@@ -13,7 +13,7 @@
       "language": "Hebrew",
       "canonical_file": "data/items/content-research-batch-069-2026-11-13.json",
       "evidence_family_id": "yechidus-5743-21-kislev-parallel-language-audio",
-      "verification_scope": "Only title, date, language and publisher attribution inspected; no audio played and no transcript read."
+      "verification_scope": "content_not_inspected: אין גוף טקסטואלי או תמליל נגיש בעמוד; כותרת ומיקום אינם אימות תוכן."
     },
     {
       "key": "aid:4783983",
@@ -24,7 +24,7 @@
       "language": "Hebrew",
       "canonical_file": "data/items/content-research-batch-073-2026-11-13.json",
       "evidence_family_id": "torat-menachem-letter-5712-11-nissan-yeshiva-students-4279887",
-      "verification_scope": "Chabad.org/TheRebbe.org AID 4783983, body lines 288–315, inspected and compared with AID 4279887; same date, letter number and body. The canonical content record remains AID 4279887; this mirror is linked and has no separate propositions."
+      "verification_scope": "content_not_inspected: העמוד הפנה ל-Torah Texts summary shell ולא הציג גוף מכתב קריא; לא נעשה שימוש בתקציר כתוכן."
     },
     {
       "key": "aid:5413573",
@@ -35,7 +35,7 @@
       "language": "Hebrew",
       "canonical_file": "data/items/content-research-batch-073-2026-11-13.json",
       "evidence_family_id": "igrot-letter-5714-lag-baomer-beit-rivka-btersemb-aid4854544",
-      "verification_scope": "AID 5413573 body and publisher duplicate note lines 263–267 inspected; publisher explicitly identifies it as the same letter mistakenly printed earlier in volume 9, letter ב’תרסב. The page date differs from AID 4854544; this remains a publisher metadata conflict, not a second event."
+      "verification_scope": "content_not_inspected: פתיחת העמוד החזירה Internal Error; תור הביקורת מזהה אותו כהדפסה חוזרת של AID 4854544. לא נוצרה זהות כפולה."
     },
     {
       "key": "aid:553671",
@@ -46,7 +46,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: פתיחת העמוד החזירה Internal Error; רשומת התור מתארת עמוד מדיה/אודיו ללא תמליל גוף נגיש. לא נוצרה פרופוזיציה על סמך מטא־נתונים."
     },
     {
       "key": "aid:553673",
@@ -57,7 +57,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": "yechidus-5743-21-kislev-parallel-language-audio",
-      "verification_scope": "Publisher item metadata only; no transcript or audio content was inspected."
+      "verification_scope": "content_not_inspected: עמוד הפריט הציג מטא-נתונים/נגן בלבד; לא נמצא תמליל או גוף מקור נגיש."
     },
     {
       "key": "aid:553674",
@@ -68,7 +68,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: פתיחת העמוד החזירה Internal Error; רשומת התור מתארת עמוד מדיה/אודיו ללא תמליל גוף נגיש. לא נוצרה פרופוזיציה על סמך מטא־נתונים."
     },
     {
       "key": "aid:553675",
@@ -79,7 +79,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: פתיחת העמוד החזירה Internal Error; רשומת התור מתארת עמוד מדיה/אודיו ללא תמליל גוף נגיש. לא נוצרה פרופוזיציה על סמך מטא־נתונים."
     },
     {
       "key": "aid:553690",
@@ -90,7 +90,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: פתיחת העמוד החזירה Internal Error; רשומת התור מתארת עמוד מדיה/אודיו ללא תמליל גוף נגיש. לא נוצרה פרופוזיציה על סמך מטא־נתונים."
     },
     {
       "key": "aid:553691",
@@ -101,7 +101,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: העמוד הציבורי נפתח אך מציג כותרת, שיוך ל-Jewish Educational Media וקישורי אודיו בלבד; לא נמצא תמליל או גוף טקסט קריא. לא הושמע אודיו ולא הוסק ממנו תוכן."
     },
     {
       "key": "aid:553692",
@@ -112,7 +112,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: פתיחת העמוד החזירה Internal Error; רשומת התור מתארת עמוד מדיה/אודיו ללא תמליל גוף נגיש. לא נוצרה פרופוזיציה על סמך מטא־נתונים."
     },
     {
       "key": "aid:553693",
@@ -145,7 +145,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: עמוד הפריט הציג מטא-נתונים/נגן בלבד; לא נמצא תמליל או גוף מקור נגיש."
     },
     {
       "key": "aid:553737",
@@ -156,7 +156,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: עמוד הפריט הציג מטא-נתונים/נגן בלבד; לא נמצא תמליל או גוף מקור נגיש."
     },
     {
       "key": "aid:553738",
@@ -167,7 +167,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: עמוד הפריט הציג מטא-נתונים/נגן בלבד; לא נמצא תמליל או גוף מקור נגיש."
     },
     {
       "key": "aid:553739",
@@ -233,7 +233,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: Public item/page results exposed title and audio/navigation metadata but no readable transcript or textual synopsis; no proposition created."
     },
     {
       "key": "aid:553960",
@@ -1377,7 +1377,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-002.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: נפתח גוף דף המו״ל; מוצגים כותרת שיחה, ניווט למדיה ותיאור ארכיון האודיו, אך לא תמליל או גוף שיחה."
     },
     {
       "key": "aid:550378",
@@ -1399,7 +1399,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-002.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: נפתח גוף דף המו״ל; הדף מציג כותרת, קישורי מדיה וארכיון אודיו, ללא תמליל שיחה."
     },
     {
       "key": "aid:550380",
@@ -1421,7 +1421,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-24-002.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: נפתח גוף דף המדיה ללא תמליל. חיפוש חלופי מצא פרסום טקסטואלי תואם לאותו מאמר ב-Torah Texts (AID 3050000 / 3140478), אך פתיחת דפי הטקסט החזירה מסך תאימות דפדפן/שגיאה; נצפה רק קטע תוצאת חיפוש ולא גוף מלא."
     },
     {
       "key": "aid:550382",
@@ -3753,7 +3753,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-25-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: The opened page identified archival film/event context but exposed no inspectable teaching synopsis or transcript."
     },
     {
       "key": "url:https://www.chabad.org/therebbe/livingtorah/default_cdo/day/17/month/6/year/5749",
@@ -3797,7 +3797,7 @@
       "language": "unknown",
       "canonical_file": "data/items/bulk-indexed-2026-09-25-001.json",
       "evidence_family_id": null,
-      "verification_scope": "content_not_inspected"
+      "verification_scope": "content_not_inspected: Archive-date page did not contain the queued title 'Kfar Chabad and Brooklyn - Healthy Competition'. The clicked segment was 'Keep On Your Toes' (AID 1558542), a different item; withheld rather than silently relabelled."
     },
     {
       "key": "url:https://www.chabad.org/therebbe/livingtorah/default_cdo/day/25/month/2/year/5750",
@@ -9594,7 +9594,7 @@
       "language": "Yiddish/Hebrew",
       "canonical_file": "data/items/igrot-kodesh-v1-letter-159-aid-4646121.json",
       "evidence_family_id": null,
-      "verification_scope": "stable publisher URL/aid, letter number, displayed date, authorship/signature and publisher provenance note"
+      "verification_scope": "content_not_inspected: העמוד שנפתח הציג מעטפת/תקציר מערכת ללא גוף המקור; אין בסיס לפרופוזיציות."
     },
     {
       "key": "aid:4646123",
@@ -9605,7 +9605,7 @@
       "language": "Hebrew/Yiddish",
       "canonical_file": "data/items/igrot-kodesh-v1-letter-161-aid-4646123.json",
       "evidence_family_id": null,
-      "verification_scope": "stable publisher URL/aid, letter number, displayed date and response framing"
+      "verification_scope": "content_not_inspected: העמוד שנפתח הציג מעטפת/תקציר מערכת ללא גוף המקור; אין בסיס לפרופוזיציות."
     },
     {
       "key": "aid:4646126",
@@ -9616,7 +9616,7 @@
       "language": "Hebrew/Yiddish",
       "canonical_file": "data/items/igrot-kodesh-v1-letter-164-aid-4646126.json",
       "evidence_family_id": null,
-      "verification_scope": "stable publisher URL/aid, letter number and displayed date"
+      "verification_scope": "content_not_inspected: העמוד שנפתח הציג מעטפת/תקציר מערכת ללא גוף המקור; אין בסיס לפרופוזיציות."
     },
     {
       "key": "aid:4646127",
@@ -9627,7 +9627,7 @@
       "language": "Hebrew/Yiddish",
       "canonical_file": "data/items/igrot-kodesh-v1-letter-165-aid-4646127.json",
       "evidence_family_id": null,
-      "verification_scope": "stable publisher URL/aid, letter number, displayed date and response framing"
+      "verification_scope": "content_not_inspected: העמוד שנפתח הציג מעטפת/תקציר מערכת ללא גוף המקור; אין בסיס לפרופוזיציות."
     },
     {
       "key": "aid:4646128",
@@ -9638,7 +9638,7 @@
       "language": "Hebrew/Yiddish",
       "canonical_file": "data/items/igrot-kodesh-v1-letter-166-aid-4646128.json",
       "evidence_family_id": null,
-      "verification_scope": "stable publisher URL/aid, letter number, displayed date and response framing"
+      "verification_scope": "content_not_inspected: העמוד שנפתח הציג מעטפת/תקציר מערכת ללא גוף המקור; אין בסיס לפרופוזיציות."
     },
     {
       "key": "aid:4646129",
@@ -9649,7 +9649,7 @@
       "language": "Hebrew/Yiddish",
       "canonical_file": "data/items/igrot-kodesh-v1-letter-167-aid-4646129.json",
       "evidence_family_id": null,
-      "verification_scope": "stable publisher URL/aid, letter number and displayed date"
+      "verification_scope": "content_not_inspected: העמוד שנפתח הציג מעטפת/תקציר מערכת ללא גוף המקור; אין בסיס לפרופוזיציות."
     },
     {
       "key": "aid:4646130",
@@ -9660,7 +9660,7 @@
       "language": "Hebrew/Yiddish",
       "canonical_file": "data/items/igrot-kodesh-v1-letter-168-aid-4646130.json",
       "evidence_family_id": null,
-      "verification_scope": "stable publisher URL/aid, letter number, displayed date, response framing and publisher witness note"
+      "verification_scope": "content_not_inspected: העמוד שנפתח הציג מעטפת/תקציר מערכת ללא גוף המקור; אין בסיס לפרופוזיציות."
     },
     {
       "key": "aid:4666265",
@@ -9671,7 +9671,7 @@
       "language": "Hebrew/Yiddish as published",
       "canonical_file": "data/items/igrot-kodesh-v2-letter-226-aid-4666265.json",
       "evidence_family_id": "evidence-family-rebbe-mother-exit-certificate-5706",
-      "verification_scope": "item-level publisher witness checked; no missing context reconstructed"
+      "verification_scope": "content_not_inspected: העמוד שנפתח הציג מעטפת/תקציר מערכת ללא גוף המקור; אין בסיס לפרופוזיציות."
     },
     {
       "key": "aid:4666267",
@@ -9682,7 +9682,7 @@
       "language": "Hebrew/Yiddish as published",
       "canonical_file": "data/items/igrot-kodesh-v2-letter-228-aid-4666267.json",
       "evidence_family_id": null,
-      "verification_scope": "item-level publisher witness checked; underlying secretariat copy not independently inspected"
+      "verification_scope": "content_not_inspected: העמוד שנפתח הציג מעטפת/תקציר מערכת ללא גוף המקור; אין בסיס לפרופוזיציות."
     },
     {
       "key": "aid:4666268",
@@ -9693,7 +9693,7 @@
       "language": "Hebrew/Yiddish as published",
       "canonical_file": "data/items/igrot-kodesh-v2-letter-229-aid-4666268.json",
       "evidence_family_id": null,
-      "verification_scope": "item-level publisher witness checked; underlying secretariat copy not independently inspected"
+      "verification_scope": "content_not_inspected: העמוד שנפתח הציג מעטפת/תקציר מערכת ללא גוף המקור; אין בסיס לפרופוזיציות."
     },
     {
       "key": "aid:4666269",
@@ -9704,7 +9704,7 @@
       "language": "Hebrew/Yiddish as published",
       "canonical_file": "data/items/igrot-kodesh-v2-letter-230-aid-4666269.json",
       "evidence_family_id": "evidence-family-rebbe-mother-exit-certificate-5706",
-      "verification_scope": "item-level publisher witness checked; no missing context reconstructed"
+      "verification_scope": "content_not_inspected: העמוד הציג מעטפת תקציר/ניווט משוכתבת ולא גוף פרסום ברמת הפריט."
     },
     {
       "key": "aid:4666270",
@@ -10936,7 +10936,7 @@
       "language": "English metadata; testimony audiovisual source",
       "canonical_file": "data/items/living-torah-4477459.json",
       "evidence_family_id": null,
-      "verification_scope": "Direct authorized item-level testimony page inspected; title, interviewee context, year, disc/program and item identity verified. Verified applies to the published testimony witness, not independently to the underlying 1968 audience."
+      "verification_scope": "content_not_inspected: The opened page described a retrospective interview/testimony context but did not expose the Rebbe's words or substantive testimony text."
     },
     {
       "key": "aid:550474",

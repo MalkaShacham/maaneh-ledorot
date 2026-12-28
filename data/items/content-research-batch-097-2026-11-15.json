@@ -964,5 +964,16 @@
     }
   ],
   "status": "reconciled",
-  "metrics_baseline_correction": "The 878 content-verified family count is the full-corpus count before batch 097; the previous 870 expectation omitted eight already-Verified families. No batch-097 source was promoted."
+  "metrics_baseline_correction": "The 878 content-verified family count is the full-corpus count before batch 097; the previous 870 expectation omitted eight already-Verified families. No batch-097 source was promoted.",
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 948,
+    "content_verified_unique_sources": 870,
+    "answer_eligible_propositions": 2906
+  },
+  "metrics_actual_before_status": "backfilled_from_previous_consecutive_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 8,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 12
+  }
 }

@@ -1062,5 +1062,16 @@
     }
   ],
   "notes": "The batch contains nine new source identities and one in-place enrichment. Chabad Library AID 1200720068 returned no readable body through the public reader, so its search extract was excluded. AID 4666220 likewise yielded no readable letter body. The canonical reconciliation audit must confirm there is exactly one selected identity per new AID and report any collisions or metric variance.",
-  "metrics_baseline_correction": "The full-corpus reconciliation found 878 content-verified Evidence Families, not the stale expected 870. This is a correction to the baseline, not a new promotion."
+  "metrics_baseline_correction": "The full-corpus reconciliation found 878 content-verified Evidence Families, not the stale expected 870. This is a correction to the baseline, not a new promotion.",
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 956,
+    "content_verified_unique_sources": 870,
+    "answer_eligible_propositions": 2918
+  },
+  "metrics_actual_before_status": "backfilled_from_previous_consecutive_measured_snapshot",
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 9,
+    "content_verified_unique_sources": 0,
+    "answer_eligible_propositions": 11
+  }
 }

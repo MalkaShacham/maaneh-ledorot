@@ -549,7 +549,17 @@
     "לא יוחסה ל-AI או למערכת מסקנה לרבי; כל פרופוזיציה נגזרה מהקטע המפורסם בלבד."
   ],
   "reconciled_at": "2026-11-14T08:52:03+02:00",
-  "metrics_delta_actual": null,
+  "metrics_delta_actual": {
+    "answer_eligible_unique_sources": 4,
+    "content_verified_unique_sources": 4,
+    "answer_eligible_propositions": 8
+  },
   "reconciliation_completed_at": null,
-  "reconciliation_notes": "Pending deterministic reconciliation on main. Expected delta is provisional; actual answer-eligible families and propositions must be taken from the rebuilt index and audit."
+  "reconciliation_notes": "Pending deterministic reconciliation on main. Expected delta is provisional; actual answer-eligible families and propositions must be taken from the rebuilt index and audit.",
+  "metrics_actual_before": {
+    "answer_eligible_unique_sources": 799,
+    "content_verified_unique_sources": 796,
+    "answer_eligible_propositions": 2627
+  },
+  "metrics_actual_before_status": "backfilled_from_previous_consecutive_measured_snapshot"
 }
