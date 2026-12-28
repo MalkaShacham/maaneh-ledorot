@@ -6245,7 +6245,10 @@ for(const r of batch168Data.records){
  assert.equal(r.proposition_origin,'source_grounded_paraphrase');assert.equal(r.proposition_verbatim,false);assert.equal(r.proposition_verification,'source_text_inspected');
  assert(r.proposition_source_locator&&r.provenance&&r.verification_scope&&r.context_status==='partial'&&r.has_content_evidence);
  assert.equal(r.response_propositions.length,r.response_proposition_locators.length);assert(r.response_proposition_locators.every(Boolean));
- assert.equal(r.independent_witness,true);assert.equal(r.translation_of_evidence_family_id,null);
+ // The English AID repeats the publisher item already canonical in batch 105.
+ assert.equal(r.independent_witness,String(r.aid)!=='2216588');
+ if(String(r.aid)==='2216588')assert.equal(r.evidence_family_id,'letter-5713-5-shevat-aid2216588');
+ assert.equal(r.translation_of_evidence_family_id,null);
 }
 assert.equal(batch168Data.metrics_delta_at_batch_boundary.answer_eligible_propositions,17);assert.equal(batch168Data.retrieval_synthesis.topic,'nissan_daily_life_and_work');
 assert.equal(batch168Data.retrieval_synthesis.attribution,'system_synthesis_not_rebbe_quote');
@@ -6271,7 +6274,7 @@ for(const mode of ['regular','researcher']){
   assert.equal(m.research.claim_source_map.length,7);
   assert(m.research.claim_source_map.every(c=>c.source_numbers.length===1&&c.source_locators.length===1&&c.source_locators.every(x=>x.locator)));
   assert.equal(m.research.evidence_integrity.derived_non_independent,0);
-  assert(m.research.synthesis_constraints.rule.includes('not independent archival corroboration')||m.research.pattern_synthesis.limits.some(x=>x.includes('ארכיוני')));
+  assert(m.synthesis.limits.some(x=>x.includes('אין כאן אימות ארכיוני עצמאי')));
  }else assert.equal(m.research,undefined);
 }
 const indexed528659=idx.entries.find(e=>sourceAID(e)==='528659');assert(indexed528659);assert.equal(indexed528659.response_propositions.length,4);assert.equal(indexed528659.evidence_family_id,'hayom-yom-528659-5703');
