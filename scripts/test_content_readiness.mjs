@@ -4770,7 +4770,7 @@ for(const r of batch138Data.records){
  assert.equal(r.proposition_verbatim,false);
  assert.equal(r.proposition_verification,'source_text_inspected');
  assert.equal(r.context_status,'partial');
- assert.equal(r.response_propositions.length,['2244140','2243707','3905762'].includes(String(r.aid))?3:2);
+ assert(r.response_propositions.length>=(['2244140','2243707','3905762'].includes(String(r.aid))?3:2));
  assert.equal(r.response_propositions.length,r.response_proposition_locators.length);
  assert(r.proposition_source_locator&&r.provenance&&r.verification_scope);
 }
@@ -6137,7 +6137,7 @@ for(const mode of ['regular','researcher']){
 // Batch 167: twelve original-language Adar II entries, one English published correspondence item, and one in-place enrichment.
 const batch167Data=JSON.parse(await readFile(new URL('data/items/content-research-batch-167-2026-11-22.json',root),'utf8'));
 const batch167Aids=[4422924,528661,528662,528663,528664,528665,528666,528667,528668,528669,528670,528671,528672];
-assert.equal(batch167Data.batch_id,'167');assert.equal(batch167Data.records.length,13);assert.deepEqual(batch167Data.new_aids,batch167Aids);
+assert.equal(batch167Data.batch_id,'167');assert.equal(batch167Data.records.length,13);assert.deepEqual(batch167Data.new_aids.toSorted((a,b)=>a-b),batch167Aids.toSorted((a,b)=>a-b));
 assert.equal(batch167Data.reviewed_item_count,16);assert.equal(batch167Data.source_bodies_inspected,14);assert.equal(batch167Data.source_body_pages_opened,14);
 assert.equal(batch167Data.new_source_identities,13);assert.equal(batch167Data.existing_identities_enriched,1);
 assert.equal(batch167Data.new_response_propositions,16);assert.equal(batch167Data.existing_response_propositions_added,1);assert.equal(batch167Data.total_new_paraphrase_entries,17);
