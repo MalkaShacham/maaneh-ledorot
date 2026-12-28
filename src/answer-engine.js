@@ -1764,7 +1764,7 @@ function supportsHayomYomDomesticChanukahProposition(p){
  const t=norm(p);return t.includes('התוועדות')&&t.includes('חנוכה')&&(t.includes('כלותיו')||t.includes('דמי חנוכה')||t.includes('לאטקעס'));
 }
 function supportsHayomYomGreekEraProposition(p){
- const t=norm(p);return t.includes('היוונים')&&t.includes('תרבות יוון')&&t.includes('חילול שבת')&&t.includes('מצוות');
+ const t=norm(p);return t.includes('היוונים')&&t.includes('תרבות יוון')&&t.includes('חילול שבת')&&(t.includes('מצוות')||t.includes('מזון לא כשר'));
 }
 function supportsHayomYomGreekDivinityProposition(p){
  const t=norm(p);return t.includes('מאבק היוונים')&&t.includes('האלוקות')&&t.includes('תורה')&&t.includes('מצוות');
@@ -2568,7 +2568,7 @@ export function buildAnswerModel(index,q,{mode='regular'}={}){
  const hayomYomAdarICommunityQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('אדר א')&&(understanding.query.includes('עבודה פנימית')||understanding.query.includes('אהבת ישראל')||understanding.query.includes('שליחות')||understanding.query.includes('תפילה')||understanding.query.includes('צדקה'));
  const hayomYomAdarIIStudyActionQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('אדר ב')&&!understanding.query.includes('ניסן')&&(understanding.query.includes('לימוד')||understanding.query.includes('הכנה')||understanding.query.includes('עבודה מעשית'));
  const nissanDailyLifeQuestion=understanding.query.includes('היום יום')&&(understanding.query.includes('אדר ב')||understanding.query.includes('ניסן'))&&(understanding.query.includes('חיי היום יום')||understanding.query.includes('עבודה'))&&understanding.query.includes('שפה');
-  const hayomYomChanukahShabbatQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('חנוכה')&&understanding.topics.includes('מנהגי חנוכה ושבת מברכים בערכי היום יום');
+  const hayomYomChanukahShabbatQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('חנוכה')&&/(?:שבת|שבתות) מברכים/.test(understanding.query);
  const hayomYomChanukahOverviewQuestion=!hayomYomChanukahShabbatQuestion&&understanding.query.includes('היום יום')&&understanding.query.includes('חנוכה')&&understanding.topics.includes('ערכי היום יום על חנוכה');
  const northAfricaEducationQuestion=isNorthAfricaEducationQuestion(understanding.query);
  const educationPublicationLettersQuestion=isEducationPublicationLettersQuestion(understanding.query);
