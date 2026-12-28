@@ -1228,7 +1228,7 @@ return{understanding,hits};}
    Round-robin extraction prevents a single verbose witness from monopolizing the
    answer budget. Only identical normalized propositions with identical documented
    context are grouped; lexical similarity is NOT semantic entailment. */
-function synthesizeClaims(selected,u,limit){
+export function synthesizeClaims(selected,u,limit){
  const grouped=new Map(),ordered=[];
  const perSource=selected.map(e=>(e._supporting_propositions?.length
   ?e._supporting_propositions:arr(e.response_propositions).filter(p=>propositionSupportsQuery(p,u)))
@@ -1270,7 +1270,14 @@ function synthesizeClaims(selected,u,limit){
   const aliases=(TOPICS[topic]||[]).map(norm),match=ordered.find(g=>!prioritized.includes(g)&&aliases.some(alias=>containsTerm(g.text,alias)));
   if(match)prioritized.push(match);
  }
- const withinBudget=[...prioritized,...ordered.filter(g=>!prioritized.includes(g))].slice(0,limit);
+ // For unrouted questions, rank located claims on the claim body, not the
+ // containing document. Keep stable diversity order when coverage is tied.
+ const ranked=ordered.filter(g=>!prioritized.includes(g));
+ if(!u.topics.length&&u.intent!=='comparative'){
+  const coverage=new Map(ranked.map(g=>[g,semanticOverlap(norm(g.text),u.terms)]));
+  ranked.sort((a,b)=>coverage.get(b)-coverage.get(a));
+ }
+ const withinBudget=[...prioritized,...ranked].slice(0,limit);
  return withinBudget.map(g=>({text:g.text,
   source_numbers:[...new Set(g.source_numbers)],
   evidence_family_ids:[...g.families],verification_status:[...g.statuses],

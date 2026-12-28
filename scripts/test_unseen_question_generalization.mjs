@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {buildAnswerModel, understandQuestion} from '../src/answer-engine.js';
+import {buildAnswerModel, understandQuestion, synthesizeClaims} from '../src/answer-engine.js';
 import {buildAnswerModel as buildValidatedAnswer} from '../src/answer-engine-validated.js';
 
 const corpus=JSON.parse(fs.readFileSync(new URL('../data/public-search-index.json',import.meta.url),'utf8')).entries;
@@ -80,3 +80,12 @@ assert(answer.answerable,'evidence about אדם יחיד covers a question phras
 assert(answer.claims.some(c=>c.text.includes('אדם יחיד')&&c.source_locators.length));
 
 console.log('Unseen question generalization, compound scope and joined facets checks passed');
+
+// The claim budget must favor the body that covers the question more fully,
+// even when a less specific witness is listed first.
+const detailTerms=['זיכרונות','רוסטוב','זמן','מקום','סביבה'];
+const detailClaims=['הסופר תיעד זיכרונות מרוסטוב.','הסופר תיעד זיכרונות מרוסטוב וציין זמן מקום וסביבה.'];
+const detailSources=detailClaims.map((claim,i)=>({...synthetic(claim,{family:'detail-'+i}),_supporting_propositions:[claim],response_proposition_locators:['body '+i]}));
+const detailRank=synthesizeClaims(detailSources,{topics:[],intent:'explanation',terms:detailTerms},1);
+assert.equal(detailRank[0].text,detailClaims[1]);
+assert.equal(detailRank[0].source_locators[0].locator,'body 1');
