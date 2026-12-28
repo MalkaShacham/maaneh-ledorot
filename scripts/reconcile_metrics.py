@@ -226,6 +226,11 @@ for fp in items:
         # Preserve it so the answer engine can distinguish a letter to the Rebbe
         # from a reply authored by him.
         entry["source_role"]=x.get("source_role") or prop.get("source_role")
+        # One publisher URL may contain separate document components, such as
+        # a recipient's testimony and a letter excerpt in the same family.
+        component_id=x.get("document_component_id") or x.get("source_component_id")
+        if component_id:
+            entry["document_component_id"]=str(component_id)
         if response_props and proposition_origin != "editorial_summary_derived":
             entry["proposition_verification"]=x.get("proposition_verification") or prop.get("proposition_verification")
             entry["proposition_source_locator"]=x.get("proposition_source_locator") or prop.get("proposition_source_locator")
