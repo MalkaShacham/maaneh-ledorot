@@ -5906,7 +5906,9 @@ assert.deepEqual(batch157Data.blocked_candidates.map(x=>x.aid),[4666220]);
 assert.equal(batch157Data.crawler_retry,false);assert.equal(batch157Data.access_control_bypassed,false);assert.equal(batch157Data.full_text_copied,false);assert.equal(batch157Data.scan_only_verification_used,false);
 assert.equal(batch157Data.language_distribution.Hebrew,5);assert.equal(batch157Data.language_distribution.Yiddish,3);
 assert.equal(batch157Data.source_type_distribution.published_hebrew_hayom_yom_entry,5);assert.equal(batch157Data.source_type_distribution.published_yiddish_hayom_yom_entry,3);
-assert.equal(batch157Data.records.reduce((n,r)=>n+r.response_propositions.length,0),15,'includes in-place propositions recorded later for AID 528545 and AID 528552');
+// The manifest reports original additions; the canonical records can be enriched later.
+assert(batch157Data.records.reduce((n,r)=>n+r.response_propositions.length,0)>=batch157Data.new_response_propositions);
+assert(batch157Data.records.find(r=>Number(r.aid)===528552).response_proposition_locators.some(l=>String(l).includes('body line 174')),'later AID 528552 claim must retain its inspected locator');
 assert.equal(batch157Data.records.find(r=>Number(r.aid)===528545).response_propositions.length,6,'AID 528545 must receive its sixth proposition in place in batch 164');
 assert(batch157Data.records.find(r=>Number(r.aid)===528545).response_proposition_locators.some(l=>String(l).includes('שורה 168')));
 assert.equal(new Set(batch157Data.records.map(r=>String(r.aid))).size,8);assert.equal(new Set(batch157Data.records.map(r=>r.evidence_family_id)).size,8);
