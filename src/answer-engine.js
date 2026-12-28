@@ -2196,7 +2196,7 @@ function crossFamilyPatternEvidence(selected,u){
  }
  return rows.filter(r=>matched.has(r.index)).map(r=>({...r.e,_supporting_propositions:[...matched.get(r.index)]}));
 }
-function classifyWitness(e){const s=norm([e.primary_secondary_status,e.source_class,e.witness_type,e.author_role,e.signatory_role,e.authorship_status].join(' ')).replace(/no translation notice|translation not indicated|original language not independently established|not a translation/g,'');return /secretariat|מזכירות/.test(s)?'secretariat':/primary|ראשוני|direct/.test(s)?'primary':/translation|תרגום|translated|derived/.test(s)?'derived':/secondary|מאוחר|עיבוד/.test(s)?'secondary':'unspecified';}
+function classifyWitness(e){const s=norm([e.primary_secondary_status,e.source_class,e.witness_type,e.author_role,e.signatory_role,e.authorship_status].join(' ')).replace(/no translation\/transcription notice|no translation notice|translation not indicated|original language not independently established|not a translation/g,'');return /secretariat|מזכירות/.test(s)?'secretariat':/primary|ראשוני|direct/.test(s)?'primary':/translation|תרגום|translated|derived/.test(s)?'derived':/secondary|מאוחר|עיבוד/.test(s)?'secondary':'unspecified';}
 function coverageFor(selected,u){const covered=[],missing=[];if(selected.length)covered.push('תוכן המענה');if(u.intent==='circumstances')(selected.some(e=>text(e.documented_circumstances)||text(e.conditions_or_qualifications)||text(e.audience))?covered:missing).push('נסיבות/תנאים/קהל');if(u.intent==='historical')(selected.some(e=>e.date)?covered:missing).push('תאריך/תקופה');if(u.intent==='bibliographic')(selected.some(e=>e.source_url||e.provenance||e.witness_provenance)?covered:missing).push('provenance ביבליוגרפי');if(u.intent==='pattern')(new Set(selected.map(familyKey)).size>=2?covered:missing).push('דפוס בין משפחות ראיות עצמאיות');return{covered,missing};}
 const MODE_BUDGETS={regular:{sources:6,claims:5},researcher:{sources:24,claims:32}};
 function presentationFor(mode){const budget=MODE_BUDGETS[mode];return{answer_style:mode==='researcher'?'extended_evidence_analysis':'concise_answer_first',detail_level:mode==='researcher'?'witness_level':'summary',source_limit:36,claim_limit:budget.claims};}
@@ -2256,7 +2256,8 @@ function buildPracticalGuidanceLettersSynthesis(index){
  const sources=[],basis=[],claims=[];
  for(const spec of specs){
   const original=index.find(e=>String(sourceAIDValue(e))===spec.aid);
-  if(!original||original.has_content_evidence!==true||original.proposition_origin!=='source_grounded_paraphrase'||original.proposition_verbatim!==false||original.proposition_verification!=='source_text_inspected'||!['Parsed','Verified'].includes(original.status)||original.independent_witness!==spec.independent)return null;
+  const independent=original&&original.independent_witness!==false&&original._independent_witness!==false&&classifyWitness(original)!=='derived';
+  if(!original||original.has_content_evidence!==true||original.proposition_origin!=='source_grounded_paraphrase'||original.proposition_verbatim!==false||original.proposition_verification!=='source_text_inspected'||!['Parsed','Verified'].includes(original.status)||independent!==spec.independent)return null;
   const proposition=arr(original.response_propositions)[spec.propositionIndex];
   const locator=arr(original.response_proposition_locators)[spec.propositionIndex]||original.proposition_source_locator||null;
   if(!proposition||!locator||!original.verification_scope||original.context_status!=='partial')return null;
@@ -2580,8 +2581,10 @@ export function buildAnswerModel(index,q,{mode='regular'}={}){
   const communityUnityHospitalityQuestion=understanding.query.includes('אורחים')&&understanding.query.includes('אחדות');
  const wellspringsDisseminationQuestion=understanding.query.includes('הפצת המעיינות')&&understanding.query.includes('פנימיות התורה');
  const chassidicPracticeQuestion=isChassidicPracticeQuestion(understanding.query);
- const institutionalEducationQuestion=isInstitutionalEducationQuestion(understanding.query);
  const practicalGuidanceLettersQuestion=isPracticalGuidanceLettersQuestion(understanding.query);
+ // These routes can overlap on education and institutional support. Do not
+ // replace the already selected multi-facet correspondence comparison.
+ const institutionalEducationQuestion=!practicalGuidanceLettersQuestion&&isInstitutionalEducationQuestion(understanding.query);
  const jewishHomeSynthesisQuestion=understanding.query.includes('הבית היהודי')&&(understanding.query.includes('חנוכת הבית')||understanding.query.includes('מזוזה'));
  if(educationPublicationLettersQuestion||cheshvan5711EducationOutreachQuestion||yechidusPeaceMissionQuestion||yechidusUnityMissionQuestion||jaffeMemoirSynthesisQuestion||yudTesKislevLettersQuestion||chassidicPracticeQuestion||institutionalEducationQuestion||practicalGuidanceLettersQuestion||livingTorahIntegrityQuestion||hayomYomPrayerVitalityQuestion||hayomYomBodyRefinementQuestion||hayomYomAdarICommunityQuestion||hayomYomAdarIIStudyActionQuestion||nissanDailyLifeQuestion)understanding.intent='guidance';
  else if((tzedakahSynthesisQuestion||educationYouthGuidanceQuestion||earlyChildhoodEducationQuestion||teshuvahLevelsQuestion||yiddishHayomYomQuestion||livingTorahMultiTopicQuestion||livingTorahIntegrityQuestion||hayomYomHouseholdInfluenceQuestion||hayomYomThoughtPrayerActionQuestion||hayomYomMindHeartQuestion||hayomYomChanukahShabbatQuestion||hayomYomChanukahOverviewQuestion||northAfricaEducationQuestion||hayomYomPrayerVitalityQuestion||hayomYomBodyRefinementQuestion||hayomYomAdarICommunityQuestion||hayomYomAdarIIStudyActionQuestion||nissanDailyLifeQuestion)&&understanding.intent==='pattern')understanding.intent='guidance';

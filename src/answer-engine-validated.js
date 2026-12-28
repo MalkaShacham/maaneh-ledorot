@@ -317,7 +317,7 @@ const norm=s=>String(s||'').toLowerCase().replace(/[?.,!״׳:'"()\[\]]/g,' ').re
 const arr=v=>Array.isArray(v)?v:(v==null||v===''?[]:[v]);
 const propositionText=e=>norm(arr(e?._supporting_propositions).concat(arr(e?.response_propositions)).join(' '));
 const topicSupported=(claims,topic)=>{const aliases=TOPIC_ALIASES[topic]||[topic];return claims.some(claim=>{const body=norm(claim?.text);return aliases.some(a=>body.includes(norm(a)));});};
-const isDerived=e=>{const s=norm([e?.primary_secondary_status,e?.source_class,e?.witness_type].join(' ')).replace(/no translation notice|translation not indicated|original language not independently established|not a translation/g,'');return /translation|תרגום|translated|derived|copy of original|transcribed copy|transcription of (?:a )?copy|העתק של|מעתק/.test(s);};
+const isDerived=e=>{const s=norm([e?.primary_secondary_status,e?.source_class,e?.witness_type].join(' ')).replace(/no translation\/transcription notice|no translation notice|translation not indicated|original language not independently established|not a translation/g,'');return /translation|תרגום|translated|derived|copy of original|transcribed copy|transcription of (?:a )?copy|העתק של|מעתק/.test(s);};
 // An index entry establishes the letter's identity/locator, not what the Rebbe said.
 const isLocatorOnly=e=>/bibliographic_locator_verified_only|identity\/locator|bibliographic identity|index[- ]first|metadata[_ -]and[_ -]locator[_ -]only/.test(norm([e?.context_status,e?.verification_scope,e?.rights_status].join(' ')));
 // Non-verbatim text is answer evidence only when it is an explicit source-grounded
