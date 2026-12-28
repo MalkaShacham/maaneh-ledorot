@@ -1770,7 +1770,7 @@ function supportsHayomYomGreekDivinityProposition(p){
  const t=norm(p);return t.includes('מאבק היוונים')&&t.includes('האלוקות')&&t.includes('תורה')&&t.includes('מצוות');
 }
 function supportsHayomYomRoshChodeshRitualProposition(p){
- const t=norm(p);return t.includes('הלל')||(t.includes('תפילין')&&t.includes('מוסף'));
+ const t=norm(p);return (/(?:^| )הלל(?: |$)/.test(t)&&/(?:ברכ|לברך|גומרים)/.test(t))||(t.includes('תפילין')&&t.includes('מוסף'));
 }
 function buildHayomYomChanukahOverviewSynthesis(selected){
  const specs=[
