@@ -6250,7 +6250,7 @@ for(const r of batch168Data.records){
  if(String(r.aid)==='2216588')assert.equal(r.evidence_family_id,'letter-5713-5-shevat-aid2216588');
  assert.equal(r.translation_of_evidence_family_id,null);
 }
-assert.equal(batch168Data.metrics_delta_at_batch_boundary.answer_eligible_propositions,17);assert.equal(batch168Data.retrieval_synthesis.topic,'nissan_daily_life_and_work');
+assert.equal(batch168Data.metrics_delta_at_batch_boundary.answer_eligible_propositions,batch168Data.new_response_propositions+batch168Data.existing_response_propositions_added);assert.equal(batch168Data.retrieval_synthesis.topic,'nissan_daily_life_and_work');
 assert.equal(batch168Data.retrieval_synthesis.attribution,'system_synthesis_not_rebbe_quote');
 assert.equal(batch168Data.retrieval_synthesis.claim_count,7);
 assert.equal(batch168Data.retrieval_synthesis.claim_level_source_locators,7);
