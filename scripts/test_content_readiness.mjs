@@ -5873,9 +5873,17 @@ if(['reconciled','reconciled_with_variance'].includes(batch156Data.reconciliatio
  assert.equal(new Set(indexedBatch156.map(e=>e.evidence_family_id)).size,8);
  const batch156Question='מה מתועד באיגרות על חינוך בקהילה, התאמת מסגרות חינוך, ביקורי מורים בבתים ואחריות ההורים?';
  const batch156Model=buildAnswerModel(idx.entries,batch156Question,{mode:'researcher'});
- const batch156ModelAids=new Set(batch156Model.sources.map(sourceAID));
  assert(batch156Model.answerable);
- assert([2277173,1889610,2076262,1923078].filter(a=>batch156ModelAids.has(String(a))).length>=2);
+ // Corpus growth may change which families support a facet. Require the
+ // requested substance in located correspondence claims, not a fixed AID list.
+ const batch156LetterClaims=batch156Model.claims.filter(c=>c.source_locators?.length&&
+   c.source_numbers.some(n=>/correspondence|letter/i.test(batch156Model.sources[n-1]?.source_class||'')));
+ for(const [facet,pattern] of [
+   ['community education',/חינוך.{0,65}(קהיל|פריז|במץ)|קהיל.{0,65}חינוך/],
+   ['adapted setting',/מסגרות המשך|נורמות מקומיות|להתאים את הפנייה החינוכית/],
+   ['teacher home visits',/ביקורי מורים|מורים.{0,35}בבתיהם/],
+   ['parental responsibility',/אחריות.{0,32}ההורים|ההורים.{0,32}אחריות/],
+ ]) assert(batch156LetterClaims.some(c=>pattern.test(c.text)),'missing located correspondence claim for '+facet);
  assert(batch156Model.claims.length>0&&batch156Model.claims.every(c=>c.source_numbers.length));
  assert(batch156Model.citation_entailment.every(x=>x.valid));assert(batch156Model.context_boundary.every(x=>x.valid));
  assert(batch156Model.research&&batch156Model.research.evidence_map.length>=2);
