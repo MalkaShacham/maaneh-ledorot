@@ -2569,7 +2569,7 @@ export function buildAnswerModel(index,q,{mode='regular'}={}){
  const hayomYomAdarIIStudyActionQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('אדר ב')&&!understanding.query.includes('ניסן')&&(understanding.query.includes('לימוד')||understanding.query.includes('הכנה')||understanding.query.includes('עבודה מעשית'));
  const nissanDailyLifeQuestion=understanding.query.includes('היום יום')&&(understanding.query.includes('אדר ב')||understanding.query.includes('ניסן'))&&(understanding.query.includes('חיי היום יום')||understanding.query.includes('עבודה'))&&understanding.query.includes('שפה');
   const hayomYomChanukahShabbatQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('חנוכה')&&understanding.topics.includes('מנהגי חנוכה ושבת מברכים בערכי היום יום');
- const hayomYomChanukahOverviewQuestion=understanding.query.includes('היום יום')&&understanding.query.includes('חנוכה')&&understanding.topics.includes('ערכי היום יום על חנוכה');
+ const hayomYomChanukahOverviewQuestion=!hayomYomChanukahShabbatQuestion&&understanding.query.includes('היום יום')&&understanding.query.includes('חנוכה')&&understanding.topics.includes('ערכי היום יום על חנוכה');
  const northAfricaEducationQuestion=isNorthAfricaEducationQuestion(understanding.query);
  const educationPublicationLettersQuestion=isEducationPublicationLettersQuestion(understanding.query);
  const cheshvan5711EducationOutreachQuestion=isCheshvan5711EducationOutreachQuestion(understanding.query);

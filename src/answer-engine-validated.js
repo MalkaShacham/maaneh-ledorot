@@ -393,6 +393,21 @@ function supportsTzedakahSynthesisProposition(p){
 function patternSynthesisIntegrity(model){
  const s=model?.synthesis;if(!s)return{valid:true,required:false};
  const sources=model?.sources||[],numbers=arr(s.source_numbers).map(Number).filter(Number.isInteger),families=new Set(),allFamilies=new Set(),unsupported=[],nonIndependent=[];
+ if(s.topic==='hayom_yom_chanukah_and_shabbat_mevorchim'){
+  const predicates={
+   chanukah_lighting_custom:p=>{const t=norm(p);return t.includes('נרות חנוכה')&&t.includes('מנחה')&&(t.includes('הנרות הללו')||t.includes('חמישים דקות'));},
+   shabbat_mevorchim_gathering:p=>{const t=norm(p);return t.includes('שבת מברכים')&&t.includes('תהילים')&&t.includes('מאמר חסידות');}
+  };
+  const claims=arr(s.claims),used=new Set();
+  const valid=s.attribution==='system_synthesis_not_rebbe_quote'&&claims.length===2&&Object.keys(predicates).every(topic=>{
+   const c=claims.find(x=>x.topic===topic),n=c?.source_numbers?.[0],e=sources[n-1];
+   if(c?.source_numbers?.length!==1||!numbers.includes(n)||!e?.evidence_family_id||e.source_class!=='Hayom Yom'||e._independent_witness===false||isDerived(e)||e.proposition_verification!=='source_text_inspected'||!c.source_locators?.length)return false;
+   used.add(n);families.add(e.evidence_family_id);
+   return c.source_locators.every(ref=>ref.source_number===n&&arr(e.response_propositions).some((p,i)=>
+    p===ref.proposition_text&&predicates[topic](p)&&ref.locator&&(arr(e.response_proposition_locators)[i]||e.proposition_source_locator)===ref.locator));
+  })&&families.size===2&&numbers.length===used.size;
+  return {valid,required:true,source_numbers:numbers,evidence_families:families.size,attribution:s.attribution};
+ }
  if(s.topic==='jaffe_memoir_practical_guidance'){
   const groups=new Set(), used=new Set();
   for(const c of arr(s.claims)){
@@ -662,6 +677,7 @@ export function buildAnswerModel(index,q,options={}){
   }
   if(options.mode==='researcher'&&model.research&&model.synthesis?.topic==='hayom_yom_adar_i_inner_work_community_and_prayer')model.research.synthesis_constraints.rule='Bounded comparison across five distinct dated Adar I Hayom Yom entry families. Preserve five claim-local original-language body locators and internal attribution boundaries; entries are not independent archival corroboration and the system synthesis is not a Rebbe quotation.';
   if(options.mode==='researcher'&&model.research&&model.synthesis?.topic==='hayom_yom_prayer_vitality_community_practice')model.research.synthesis_constraints.rule='Bounded comparison across five distinct dated Hayom Yom entry families. Preserve five claim-local original-language body locators and internal attribution boundaries; entries are not independent archival corroboration and the system synthesis is not a Rebbe quotation.';
+  if(options.mode==='researcher'&&model.research&&model.synthesis?.topic==='hayom_yom_chanukah_and_shabbat_mevorchim')model.research.synthesis_constraints.rule='Two distinct original-language anthology entries; translations are not independent witnesses. Keep the customs and their attributions separate.';
   const coverage=comparativeCoverage(model);if(!coverage)return model;model.comparative_coverage=coverage;
   if(model.reason==='comparative_missing_side'&&coverage.scope==='displayed_claims_with_explicit_source_sides'&&coverage.missing_topics.length===0&&!citationFailures.length&&!contextFailures.length&&(model.claims||[]).length){model={...model,answerable:true,reason:null,answered_well:coverage.supported_topics,insufficient_evidence:(model.insufficient_evidence||[]).filter(s=>!String(s).includes('חסרה ראיית גוף כשירה לצד ההשוואה')&&!String(s).includes('אין די ראיות ברמת proposition לצד'))};model.comparative_coverage=coverage;}
   if(!coverage.enforceable)return {...model,answerable:false,reason:'comparative_sides_unresolved',claims:[],answered_well:[],insufficient_evidence:[...(model.insufficient_evidence||[]),'לא ניתן לזהות בביטחון את שני צדי ההשוואה; אין להסיק הבדל.']};
