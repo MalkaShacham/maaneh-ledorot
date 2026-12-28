@@ -74,7 +74,8 @@ for fp in items:
                 if key and (st or x.get("source_url") or x.get("aid") or isinstance(x.get("locator"),dict)):
                     old=seen.get(key); rank={"Discovered":1,"Indexed":2,"Parsed":3,"Linked":4,"Verified":5,None:0}
                     if old is None or rank.get(st,0)>rank.get(old,0): seen[key]=st
-            for v in x.values():
+            for field,v in x.items():
+                if field in ("blocked_candidates","excluded_candidates"): continue
                 if isinstance(v,(dict,list)): stack.append(v)
         elif isinstance(x,list): stack.extend(x)
 canonical_identity_keys=set()
@@ -87,7 +88,8 @@ for fp in items:
         if isinstance(x,dict):
             if is_source_record(x):
                 canonical_identity_keys.update(identity_keys(x))
-            for v in x.values():
+            for field,v in x.items():
+                if field in ("blocked_candidates","excluded_candidates"): continue
                 if isinstance(v,(dict,list)): stack.append(v)
         elif isinstance(x,list): stack.extend(x)
 
@@ -168,7 +170,8 @@ def candidate_dicts(obj):
                 or ("identity_key" in x and "canonical_records_found" in x)
             )
             if not audit_descriptor and is_source_record(x) and stable_key(x) and (x.get("title") or x.get("summary_researcher") or x.get("source_url") or isinstance(x.get("provenance"),dict)):out.append(x)
-            for v in x.values():
+            for field,v in x.items():
+                if field in ("blocked_candidates","excluded_candidates"): continue
                 if isinstance(v,(dict,list)):stack.append(v)
         elif isinstance(x,list):stack.extend(x)
     return out
