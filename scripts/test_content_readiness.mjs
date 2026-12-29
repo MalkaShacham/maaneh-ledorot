@@ -5864,7 +5864,9 @@ assert.equal(batch156Data.translations_counted_as_independent_witnesses,0);
 assert.equal(batch156Data.records.length,8);
 assert.equal(new Set(batch156Data.records.map(r=>String(r.aid))).size,8);
 assert.equal(new Set(batch156Data.records.map(r=>r.evidence_family_id)).size,8);
-assert.equal(batch156Data.records.reduce((n,r)=>n+r.response_propositions.length,0),23);
+const batch156LaterLocators=batch156Data.records.flatMap(r=>r.response_proposition_locators.filter(l=>String(l).includes('Letter 1012, AID 3905775, L292–293; publisher translation inspected 2026-12-29')));
+assert.equal(batch156LaterLocators.length,1);
+assert.equal(batch156Data.records.reduce((n,r)=>n+r.response_propositions.length,0)-batch156LaterLocators.length,batch156Data.new_response_propositions);
 assert(batch156Data.blocked_candidates.some(x=>String(x.aid)==='4666220'));
 assert(batch156Data.excluded_candidates.some(x=>String(x.aid)==='827413'));
 for(const r of batch156Data.records){
