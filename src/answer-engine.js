@@ -3,6 +3,7 @@ const STOP=new Set('מה למה מדוע הרבי אמר אומר אומרים �
 // Normalize Hebrew clitic prefixes so "מפרה" and "באיגרת" match documented content.
 const queryToken=s=>{if(!/^[א-ת]+$/.test(s)||STOP.has(s)||s==='מספר'||s==='משיח')return s;const articleStripped=s.replace(/^[ובכלמש]ה(?=.{3,})/,'');if(articleStripped!==s)return articleStripped;let t=s;if(t.length>3&&/^[ובכלמשה]/.test(t)){const first=t[0];t=t.slice(1);if(first==='ו'&&t.length>3&&/^[בכלמשה]/.test(t))t=t.slice(1);}return t;};
 const TOPICS={
+ 'עייפות וערנות':['עייפות','עייף','עייפה','עייפים','ישנוניות','שעות שינה','drowsiness','tiredness','fatigue'],
  'משיח וגאולה':['משיח','המשיח','ביאת המשיח','ימות המשיח','mashiach','moshiach','messiah','messianic redemption'],
  'לימוד חסידות ומעשה בפועל':['לימוד חסידות ומעשה בפועל','חסידות למעשה','לידי מעשה','בברכת הפסח','לימוד לידי מעשה','חירות בפסח','קיום המצוות מתוך חיות','הפצת המעיינות כמעשה','practical Chassidus and action'],
  חינוך:['חינוך','ילד','ילדים','תלמיד','מורה','education','child','children','school','teacher','chinuch','קינדער'],
