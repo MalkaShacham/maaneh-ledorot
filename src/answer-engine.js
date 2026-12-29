@@ -1,8 +1,9 @@
 /* Maaneh Ledorot evidence-grounded answer engine core. Precision > recall. */
 const STOP=new Set('מה למה מדוע הרבי אמר אומר אומרים כתב כותב נכתב מתועד תועד על ועל של את עם או וגם לגבי האם לי יש היה היא הוא זה זו אותו אני אנחנו מתוך בנושא בעניין אגרות איגרות רוצה לדעת כיצד איך אילו איזה מהו מהי מהם מהן מי מתי צריך צריכה צריכים כדאי כדי לפני מחדש לשם כך לפי the a an of to and or on about what how when did does is are rebbe say says said saying teach teaches taught teaching advise advises advised guidance recommend recommends recommended documented person has strong letter way life'.split(' '));
 // Normalize Hebrew clitic prefixes so "מפרה" and "באיגרת" match documented content.
-const queryToken=s=>{if(!/^[א-ת]+$/.test(s)||STOP.has(s)||s==='מספר')return s;const articleStripped=s.replace(/^[ובכלמש]ה(?=.{3,})/,'');if(articleStripped!==s)return articleStripped;let t=s;if(t.length>3&&/^[ובכלמשה]/.test(t)){const first=t[0];t=t.slice(1);if(first==='ו'&&t.length>3&&/^[בכלמשה]/.test(t))t=t.slice(1);}return t;};
+const queryToken=s=>{if(!/^[א-ת]+$/.test(s)||STOP.has(s)||s==='מספר'||s==='משיח')return s;const articleStripped=s.replace(/^[ובכלמש]ה(?=.{3,})/,'');if(articleStripped!==s)return articleStripped;let t=s;if(t.length>3&&/^[ובכלמשה]/.test(t)){const first=t[0];t=t.slice(1);if(first==='ו'&&t.length>3&&/^[בכלמשה]/.test(t))t=t.slice(1);}return t;};
 const TOPICS={
+ 'משיח וגאולה':['משיח','המשיח','ביאת המשיח','ימות המשיח','mashiach','moshiach','messiah','messianic redemption'],
  'לימוד חסידות ומעשה בפועל':['לימוד חסידות ומעשה בפועל','חסידות למעשה','לידי מעשה','בברכת הפסח','לימוד לידי מעשה','חירות בפסח','קיום המצוות מתוך חיות','הפצת המעיינות כמעשה','practical Chassidus and action'],
  חינוך:['חינוך','ילד','ילדים','תלמיד','מורה','education','child','children','school','teacher','chinuch','קינדער'],
  דאגה:['דאג','חרד','חרדה','פחד','בטחון','anxiety','worry','fear','bitachon'],
