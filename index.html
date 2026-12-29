@@ -107,11 +107,45 @@ function researcher(model){
   '<h3>גבולות הידע</h3><p class="smallnote">כיסוי: '+arr(coverage.covered).map(esc).join(' · ')+(arr(coverage.missing).length?' | חסר: '+arr(coverage.missing).map(esc).join(' · '):'')+'. תרגום נגזר אינו נספר כעד עצמאי; context=partial אינו מורחב; Verified אינו חורג מ-verification_scope.</p>'+
   '<h3>מקורות ו-provenance</h3>'+sources(model);
 }
-function tryUniverse(){
+function modelAnswer(model){
+ if(!model.answerable)return '<p>'+arr(model.limitations).map(esc).join(' · ')+'</p>';
+ const citations=new Map();
+ const paragraphs=model.claims.map(claim=>{
+  const refs=claim.citations.map(c=>{
+   if(!citations.has(c.id))citations.set(c.id,{...c,number:citations.size+1});
+   return '<a href="#model-source-'+citations.get(c.id).number+'">['+citations.get(c.id).number+']</a>';
+  }).join(' ');
+  return '<p>'+esc(claim.text)+' '+refs+'</p>';
+ });
+ const sources=[...citations.values()].map(c=>'<li id="model-source-'+c.number+'"><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+
+  esc(c.title||'למקור')+'</a> · '+esc(c.locator)+(c.date?' · '+esc(c.date):'')+'</li>');
+ return '<h3>מה אמר או כתב הרבי</h3>'+paragraphs.join('')+
+  (model.limitations.length?'<p class="smallnote">'+model.limitations.map(esc).join(' · ')+'</p>':'')+
+  '<h3>מקורות</h3><ol>'+sources.join('')+'</ol>';
+}
+let answerRequest;
+async function tryUniverse(){
  const q=document.getElementById('q').value.trim(),a=document.getElementById('alphaAnswer');
+ answerRequest?.abort();
  if(!q){a.innerHTML='<b>כתבי שאלה.</b>';a.classList.add('show');return;}
  if(!SEARCH.length){a.innerHTML='<b>האינדקס עדיין לא נטען. נסי שוב בעוד רגע.</b>';a.classList.add('show');return;}
  const mode=document.getElementById('researchMode').checked?'researcher':'regular';
+ if(document.querySelector('meta[name="answer-service"]')){
+  const request=new AbortController();
+  answerRequest=request;
+  a.textContent='מאתר מקורות ובודק את התשובה…';
+  a.classList.add('show');
+  try{
+   const response=await fetch('api/answer',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({question:q,mode}),signal:request.signal});
+   if(!response.ok)throw new Error('Answer service unavailable');
+   const result=await response.json();
+   if(!request.signal.aborted)a.innerHTML=modelAnswer(result);
+  }catch{
+   if(!request.signal.aborted)a.textContent='שירות התשובות של מודל השפה אינו זמין כרגע.';
+  }
+  return;
+ }
  const model=buildAnswerModel(SEARCH,q,{mode});
  a.innerHTML=mode==='researcher'?researcher(model):regular(model);
  a.classList.add('show');
