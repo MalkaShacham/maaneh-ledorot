@@ -1,7 +1,11 @@
-import {answerQuestion} from '../server/answer.mjs';
+import {answerQuestion} from '../server/answer.mjs?v=20261229-query-rewrite';
 
 const runtime = 'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.87/+esm';
-const modelId = 'Qwen2.5-1.5B-Instruct-q4f32_1-MLC';
+const models = {
+  compact: 'Qwen2.5-1.5B-Instruct-q4f32_1-MLC',
+  expanded: 'Qwen2.5-3B-Instruct-q4f32_1-MLC'
+};
+let activeModel;
 let enginePromise;
 let queue = Promise.resolve();
 
@@ -10,16 +14,17 @@ export async function localModelSupport(gpu = globalThis.navigator?.gpu) {
   catch { return false; }
 }
 
-async function loadEngine(onProgress) {
+async function loadEngine(modelId, onProgress) {
   const {CreateWebWorkerMLCEngine} = await import(runtime);
   const worker = new Worker(new URL('./local-model-worker.mjs', import.meta.url), {type: 'module'});
   try {
-    return await Promise.race([
+    const engine = await Promise.race([
       CreateWebWorkerMLCEngine(worker, modelId, {
         initProgressCallback: report => onProgress(Math.round(report.progress * 100))
       }),
       new Promise((_, reject) => worker.addEventListener('error', reject, {once: true}))
     ]);
+    return {engine, worker};
   } catch (error) {
     worker.terminate();
     throw error;
@@ -42,18 +47,25 @@ export function createLocalCompletion(engine, signal) {
   };
 }
 
-export function answerLocally(entries, question, mode, {signal, onProgress, onReady} = {}) {
+export function answerLocally(entries, question, mode, {signal, onProgress, onReady, model = 'compact'} = {}) {
   const task = queue.then(async () => {
     signal?.throwIfAborted();
     let complete;
     return answerQuestion(entries, question, mode, async (...args) => {
       signal?.throwIfAborted();
       if (!complete) {
-        enginePromise ??= loadEngine(onProgress || (() => {})).catch(error => {
+        const modelId = models[model] || models.compact;
+        if (enginePromise && activeModel !== modelId) {
+          const previous = await enginePromise;
+          previous.worker.terminate();
+          enginePromise = undefined;
+        }
+        activeModel = modelId;
+        enginePromise ??= loadEngine(modelId, onProgress || (() => {})).catch(error => {
           enginePromise = undefined;
           throw error;
         });
-        const engine = await enginePromise;
+        const {engine} = await enginePromise;
         signal?.throwIfAborted();
         onReady?.();
         complete = createLocalCompletion(engine, signal);
