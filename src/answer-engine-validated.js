@@ -4,9 +4,10 @@
    translations from being counted as independent witnesses/families.
    Citation validation is claim-local: a citation may support only a proposition
    actually present in that witness, and contextual fields may not leak across witnesses. */
-import {buildAnswerModel as buildCoreAnswerModel,supportsDifficultyPattern,hayomYomThoughtPrayerActionCategory,cheshvan5711EducationOutreachCategory,yechidusUnityMissionCategory,yudTesKislevLettersCategory,supportsCovenantUnity} from './answer-engine.js?v=20261227-covenant-evidence';
+import {buildAnswerModel as buildCoreAnswerModel,supportsDifficultyPattern,hayomYomThoughtPrayerActionCategory,cheshvan5711EducationOutreachCategory,yechidusUnityMissionCategory,yudTesKislevLettersCategory,supportsCovenantUnity} from './answer-engine.js?v=20261229-mashiach';
 
 const TOPIC_ALIASES={
+ 'משיח וגאולה':['משיח','גאולה','mashiach','moshiach','messiah'],
  'מוח ולב בשיטת חב״ד':['מוח ולב בשיטת חב״ד','מוח ולב','המוח והלב','המוח ללב','מוח שליט על הלב','לשעבד את הלב','השגה שכלית ורגש הלב','mind and heart in Chabad','mind rules the heart'],
   'מעכה לפי רש״י והמדרש':['רש״י והמדרש','פירוש רש״י והמדרש','מעכה היה בן נחור','rashi and midrash maacah'],
   'מעכה לפי הספורנו':['לפי הספורנו','הספורנו','מעכה יכולה להיקרא אשה','sforno maacah'],
