@@ -5874,7 +5874,8 @@ for(const r of batch156Data.records){
  assert.equal(r.proposition_origin,'source_grounded_paraphrase');assert.equal(r.proposition_verbatim,false);assert.equal(r.proposition_verification,'source_text_inspected');
  assert(r.proposition_source_locator&&r.provenance&&r.verification_scope&&r.context_status==='partial'&&r.has_content_evidence);
  const expectedBatch156Props={'2277173':3,'3907042':3,'3905775':2,'2022588':3,'2278280':4,'1923078':3,'2076262':3,'1889610':2};
- assert.equal(r.response_propositions.length,expectedBatch156Props[String(r.aid)]);assert.equal(r.response_propositions.length,r.response_proposition_locators.length);
+ const laterCount=r.response_proposition_locators.filter(l=>batch156LaterLocators.includes(l)).length;
+ assert.equal(r.response_propositions.length-laterCount,expectedBatch156Props[String(r.aid)]);assert.equal(r.response_propositions.length,r.response_proposition_locators.length);
  assert(r.response_proposition_locators.every(Boolean));assert.equal(r.independent_witness,false);
 }
 const enriched2282999=JSON.parse(await readFile(new URL('data/items/chabad-letter-2282999.json',root),'utf8'));
