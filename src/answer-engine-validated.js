@@ -630,6 +630,39 @@ function explicitSubjectCoverage(q,claims){
   });
 }
 
+// Connect validated propositions without transferring a source's qualifications
+// or attribution to a different source.
+function withIssueSynthesis(model){
+  if(!model.answerable||model.synthesis)return model;
+  const sourceFor=n=>model.sources[n-1];
+  const familyFor=n=>sourceFor(n)?.evidence_family_id;
+  const claims=model.claims.filter(claim=>claim.source_numbers.every(n=>
+    claim.source_locators?.some(x=>x.source_number===n&&x.locator)));
+  const families=new Set(claims.flatMap(c=>c.source_numbers.map(familyFor)).filter(Boolean));
+  if(families.size<2)return model;
+
+  const shared=[], remaining=[];
+  for(const claim of claims){
+    const independentGroups=new Set(claim.source_numbers.map(sourceFor)
+      .filter(e=>e?.evidence_family_id&&e._independent_witness!==false)
+      .map(e=>e.witness_group_id||e.evidence_family_id));
+    (independentGroups.size>1?shared:remaining).push(claim);
+  }
+  const sections=[];
+  if(shared.length)sections.push({label:'נקודות החוזרות במקורות',claims:shared});
+  for(const topic of model.understanding.topics||[]){
+    const matches=remaining.filter(c=>topicSupported([c],topic));
+    if(!matches.length)continue;
+    sections.push({label:topic,claims:matches});
+    for(const claim of matches)remaining.splice(remaining.indexOf(claim),1);
+  }
+  if(remaining.length)sections.push({
+    label:sections.length?'היבטים נוספים בסוגיה':'התייחסויות מתועדות לסוגיה',
+    claims:remaining
+  });
+  return {...model,issue_synthesis:{sections}};
+}
+
 export function buildAnswerModel(index,q,options={}){
   const normalized=normalizeEvidenceIntegrity(index);let model=buildCoreAnswerModel(normalized,q,options);
   // A Lag BaOmer + youth question requires the event-specific, inspected campaign family.
@@ -678,10 +711,10 @@ export function buildAnswerModel(index,q,options={}){
   if(options.mode==='researcher'&&model.research&&model.synthesis?.topic==='hayom_yom_adar_i_inner_work_community_and_prayer')model.research.synthesis_constraints.rule='Bounded comparison across five distinct dated Adar I Hayom Yom entry families. Preserve five claim-local original-language body locators and internal attribution boundaries; entries are not independent archival corroboration and the system synthesis is not a Rebbe quotation.';
   if(options.mode==='researcher'&&model.research&&model.synthesis?.topic==='hayom_yom_prayer_vitality_community_practice')model.research.synthesis_constraints.rule='Bounded comparison across five distinct dated Hayom Yom entry families. Preserve five claim-local original-language body locators and internal attribution boundaries; entries are not independent archival corroboration and the system synthesis is not a Rebbe quotation.';
   if(options.mode==='researcher'&&model.research&&model.synthesis?.topic==='hayom_yom_chanukah_and_shabbat_mevorchim')model.research.synthesis_constraints.rule='Two distinct original-language anthology entries; translations are not independent witnesses. Keep the customs and their attributions separate.';
-  const coverage=comparativeCoverage(model);if(!coverage)return model;model.comparative_coverage=coverage;
+  const coverage=comparativeCoverage(model);if(!coverage)return withIssueSynthesis(model);model.comparative_coverage=coverage;
   if(model.reason==='comparative_missing_side'&&coverage.scope==='displayed_claims_with_explicit_source_sides'&&coverage.missing_topics.length===0&&!citationFailures.length&&!contextFailures.length&&(model.claims||[]).length){model={...model,answerable:true,reason:null,answered_well:coverage.supported_topics,insufficient_evidence:(model.insufficient_evidence||[]).filter(s=>!String(s).includes('חסרה ראיית גוף כשירה לצד ההשוואה')&&!String(s).includes('אין די ראיות ברמת proposition לצד'))};model.comparative_coverage=coverage;}
   if(!coverage.enforceable)return {...model,answerable:false,reason:'comparative_sides_unresolved',claims:[],answered_well:[],insufficient_evidence:[...(model.insufficient_evidence||[]),'לא ניתן לזהות בביטחון את שני צדי ההשוואה; אין להסיק הבדל.']};
   if(coverage.missing_topics.length)return {...model,answerable:false,reason:'comparative_missing_side',claims:[],answered_well:coverage.supported_topics.map(t=>`נמצאו ראיות לצד: ${t}`),insufficient_evidence:[...(model.insufficient_evidence||[]),...coverage.missing_topics.map(t=>`אין די ראיות ברמת proposition לצד: ${t}`)]};
-  if(options.mode==='researcher'){model.research=model.research||{};model.research.comparative_coverage=coverage;}return model;
+  if(options.mode==='researcher'){model.research=model.research||{};model.research.comparative_coverage=coverage;}return withIssueSynthesis(model);
 }
 
