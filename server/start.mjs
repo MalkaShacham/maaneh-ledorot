@@ -7,6 +7,9 @@ const root = new URL('../', import.meta.url);
 const files = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/src/answer-engine-validated.js', ['src/answer-engine-validated.js', 'text/javascript; charset=utf-8']],
+  ['/src/local-model.mjs', ['src/local-model.mjs', 'text/javascript; charset=utf-8']],
+  ['/src/local-model-worker.mjs', ['src/local-model-worker.mjs', 'text/javascript; charset=utf-8']],
+  ['/server/answer.mjs', ['server/answer.mjs', 'text/javascript; charset=utf-8']],
   ['/src/answer-engine.js', ['src/answer-engine.js', 'text/javascript; charset=utf-8']],
   ['/data/public-metrics.json', ['data/public-metrics.json', 'application/json']],
   ['/data/public-search-index.json', ['data/public-search-index.json', 'application/json']]
