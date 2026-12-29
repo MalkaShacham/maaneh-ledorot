@@ -3695,7 +3695,16 @@ assert.equal(batch116Data.answer_eligible_source_families_added,10);assert.equal
 assert.equal(batch116Data.reviewed_item_count,11);assert.equal(batch116Data.source_bodies_inspected,11);assert.equal(batch116Data.source_body_pages_opened,15);assert.equal(batch116Data.source_body_review.length,11);
 assert(batch116Data.source_body_review.every(r=>r.inspected_original_language_body===true&&r.body_locator));
 assert.deepEqual(batch116Data.language_distribution,{Hebrew:9,Yiddish:1});assert.deepEqual(batch116Data.original_language_distribution,{Hebrew:9,Yiddish:1});
-assert.equal(batch116Data.records.reduce((n,r)=>n+r.response_propositions.length,0),11);assert.equal(new Set(batch116Data.records.map(r=>String(r.aid))).size,10);assert.equal(new Set(batch116Data.records.map(r=>r.evidence_family_id)).size,10);
+// The November manifest counts its original propositions, not located follow-up additions.
+const batch116FollowupAids=new Set([528691,528692,528693]);
+let batch116Followups=0;
+for(const r of batch116Data.records){
+  const followup=r.response_proposition_locators.filter(l=>String(l).includes('נבדק 2026-12-29: https://www.chabad.org/therebbe/article_cdo/aid/'));
+  assert.equal(followup.length,Number(batch116FollowupAids.has(r.aid)),'only documented December enrichments are excluded from the historical total');
+  batch116Followups+=followup.length;
+}
+assert.equal(batch116Data.records.reduce((n,r)=>n+r.response_propositions.length,0)-batch116Followups,batch116Data.new_response_propositions);
+assert.equal(new Set(batch116Data.records.map(r=>String(r.aid))).size,10);assert.equal(new Set(batch116Data.records.map(r=>r.evidence_family_id)).size,10);
 assert.equal(batch116Data.blocked_candidate_count,4);assert.deepEqual(batch116Data.blocked_candidates.map(x=>x.aid),[4666265,4666267,4666269,5413540]);
 assert.equal(batch116Data.fallback_source_attempted,true);assert.equal(batch116Data.fallback_source_results.body_text_inspected,true);assert.equal(batch116Data.fallback_source_results.accessible_item_level_bodies,10);assert.equal(batch116Data.fallback_source_results.existing_identity_bodies,1);
 assert.equal(batch116Data.crawler_retry,false);assert.equal(batch116Data.access_control_bypassed,false);assert.equal(batch116Data.full_text_copied,false);assert.equal(batch116Data.scan_only_verification_used,false);assert.equal(batch116Data.translations_counted_as_independent_witnesses,0);
@@ -3725,7 +3734,16 @@ assert.equal(batch117Data.answer_eligible_source_families_added,11);assert.equal
 assert.equal(batch117Data.reviewed_item_count,12);assert.equal(batch117Data.source_bodies_inspected,12);assert.equal(batch117Data.source_body_pages_opened,13);assert.equal(batch117Data.source_body_review.length,12);
 assert(batch117Data.source_body_review.every(r=>r.inspected_original_language_body===true&&r.body_locator));
 assert.deepEqual(batch117Data.language_distribution,{Hebrew:7,Yiddish:4});assert.deepEqual(batch117Data.original_language_distribution,{Hebrew:7,Yiddish:4});
-assert.equal(batch117Data.records.reduce((n,r)=>n+r.response_propositions.length,0),11);assert.equal(new Set(batch117Data.records.map(r=>String(r.aid))).size,11);assert.equal(new Set(batch117Data.records.map(r=>r.evidence_family_id)).size,11);
+// The November manifest counts its original propositions, not located follow-up additions.
+const batch117FollowupAids=new Set([528697,528699,528700,528704]);
+let batch117Followups=0;
+for(const r of batch117Data.records){
+  const followup=r.response_proposition_locators.filter(l=>String(l).includes('נבדק 2026-12-29: https://www.chabad.org/therebbe/article_cdo/aid/'));
+  assert.equal(followup.length,Number(batch117FollowupAids.has(r.aid)),'only documented December enrichments are excluded from the historical total');
+  batch117Followups+=followup.length;
+}
+assert.equal(batch117Data.records.reduce((n,r)=>n+r.response_propositions.length,0)-batch117Followups,batch117Data.new_response_propositions);
+assert.equal(new Set(batch117Data.records.map(r=>String(r.aid))).size,11);assert.equal(new Set(batch117Data.records.map(r=>r.evidence_family_id)).size,11);
 assert.equal(batch117Data.blocked_candidate_count,1);assert.equal(batch117Data.blocked_candidates[0].aid,528698);
 assert.equal(batch117Data.fallback_source_attempted,true);assert.equal(batch117Data.fallback_source_results.body_text_inspected,true);assert.equal(batch117Data.fallback_source_results.accessible_item_level_bodies,11);assert.equal(batch117Data.fallback_source_results.existing_identity_bodies,1);
 assert.equal(batch117Data.crawler_retry,false);assert.equal(batch117Data.access_control_bypassed,false);assert.equal(batch117Data.full_text_copied,false);assert.equal(batch117Data.scan_only_verification_used,false);assert.equal(batch117Data.translations_counted_as_independent_witnesses,0);
