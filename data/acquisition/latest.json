@@ -39,13 +39,13 @@
     "metrics_actual_after": {
       "answer_eligible_unique_sources": 1953,
       "content_verified_unique_sources": 854,
-      "answer_eligible_propositions": 4926,
+      "answer_eligible_propositions": 4927,
       "content_readiness_note": "Re-derived from the corpus with same-identity proposition merging."
     },
     "metrics_delta_actual": {
       "answer_eligible_unique_sources": 291,
       "content_verified_unique_sources": 0,
-      "answer_eligible_propositions": 838
+      "answer_eligible_propositions": 839
     },
     "reconciliation_variance": null,
     "new_aids": [
@@ -1248,13 +1248,13 @@
     "metrics_actual_after": {
       "answer_eligible_unique_sources": 1953,
       "content_verified_unique_sources": 854,
-      "answer_eligible_propositions": 4926,
+      "answer_eligible_propositions": 4927,
       "content_readiness_note": "Re-derived from the corpus with same-identity proposition merging."
     },
     "metrics_delta_actual": {
       "answer_eligible_unique_sources": 291,
       "content_verified_unique_sources": 0,
-      "answer_eligible_propositions": 838
+      "answer_eligible_propositions": 839
     },
     "reconciliation_variance": null,
     "new_aids": [
@@ -3190,16 +3190,16 @@
       "metrics_actual_after": {
         "answer_eligible_unique_sources": 1224,
         "content_verified_unique_sources": 854,
-        "answer_eligible_propositions": 3610,
+        "answer_eligible_propositions": 3611,
         "content_readiness_note": "Unique sources are Evidence Families; distinct inspected propositions are aggregated across their member items. Bibliographic verification and editorial summaries do not count."
       },
       "metrics_delta_actual": null,
       "reconciliation_variance": {
         "answer_eligible_unique_sources": 294,
         "content_verified_unique_sources": 1,
-        "answer_eligible_propositions": 735
+        "answer_eligible_propositions": 736
       },
-      "reconciled_at": "2026-12-31T05:04:16.996204+00:00",
+      "reconciled_at": "2026-12-31T06:00:43.578023+00:00",
       "batch_file": "data/items/content-research-batch-093-2026-11-15.json"
     },
     {
@@ -5743,7 +5743,7 @@
   "manual_web_review_current_metrics": {
     "answer_eligible_unique_sources": 1953,
     "content_verified_unique_sources": 854,
-    "answer_eligible_propositions": 4926
+    "answer_eligible_propositions": 4927
   },
   "last_run_note": "Batch 168: 11 new source identities / Evidence Families and 16 new propositions; one existing Hebrew identity (AID 528659) enriched in place with one additional atomic proposition; 12 bodies inspected; one blocked item and one navigation page excluded; no Verified promotion. Canonical reconciliation and after-metrics remain pending.",
   "next_action": "Reconcile pending batches contiguously through 168; complete full canonical AID/Evidence Family collision scan; rebuild public-search-index.json and public-metrics.json from inspected source-grounded propositions; run test_content_readiness.mjs including seven-claim regular/researcher Nissan daily-life synthesis and AID 528659 in-place enrichment; inspect Actions and Pages.",
