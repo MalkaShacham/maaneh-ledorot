@@ -1565,3 +1565,7 @@ The full-index audit also exposed three duplicate-AID records whose Evidence Fam
 - Added a seven-claim `nissan_daily_life_and_work` synthesis route with claim-local locators across six dated anthology entries and one separate English correspondence item. The route is explicitly system-authored, not a Rebbe quotation; regular and deep researcher modes are covered by tests.
 - Corrected a stale Batch 167 regression assertion: AID 4422924 is a distinct English published correspondence item, not a translated presentation; it has `independent_witness=true` at the item-family level and `translation_of_evidence_family_id=null`. This still does not claim independent archival corroboration.
 - Batch 168 is pending reconciliation. Do not report an after-count yet. The last committed project-state baseline is 977 answer-eligible unique sources / 870 content-verified unique sources / 2,950 propositions. The public-metrics snapshot remains 977 / 878 / 2,950 and retains the known eight-source Verified mismatch. The CI workspace measurement 1,550 / 854 / 3,918 was not committed and is not authoritative.
+
+### 2027-01-02 — בדיקת מועמדי מדיה מתור הסקירה
+
+נפתחו בכלי הגלישה פריטי המו״ל 550960, 4477459, 550474, 550478, 550482, 550486, 550489 ו־550491. בחלונות שנבדקו לא אותר תמליל שניתן לבסס עליו תמצית. בפריט 4477459 נבדקו גם תיאור הפרסום וחיפוש אחר תמליל; התיאור מזהה את המספר ואת נסיבות המפגש, אך אינו מביא את תוכן העדות. זו מגבלת הגישה בבדיקה זו, לא קביעה שאין תמליל. לא נוספו טענות או משפחות ראיות, ולא הופעל crawler.
